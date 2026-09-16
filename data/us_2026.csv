@@ -1,0 +1,54 @@
+Category,Data Center,Owner,Location,Latitude,Longitude,Current Power MW,Under Construction / Expanding,Planned Final Power MW,Expected Completion Year,Notes
+Operational (>75MW current),Colossus 2,xAI (SpaceXAI),"Memphis, TN",35.1495,-90.049,946,Yes,1531,2027,Actively expanding
+Operational (>75MW current),Anthropic-Amazon New Carlisle (Project Rainier),Amazon,"New Carlisle, IN",41.7014,-86.4881,910,Yes,1925,2028,Permits suggest expansion toward 2300 MW total facility power
+Operational (>75MW current),Microsoft Fairwater Atlanta,Microsoft,"Fayetteville, GA",33.4487,-84.4549,636,Unknown,,,
+Operational (>75MW current),Meta Prometheus,Meta,"New Albany, OH",40.0817,-82.8071,562,Yes,,,Active buildout; final capacity not disclosed
+Operational (>75MW current),Google New Albany,Google,"New Albany, OH",40.0817,-82.8071,453,Unknown,,,
+Operational (>75MW current),OpenAI Stargate Abilene,Oracle,"Abilene, TX",32.4487,-99.7331,421,Yes,1200,2026,Flagship Stargate site; full buildout ~1.2 GW
+Operational (>75MW current),Microsoft Fairwater Wisconsin,Microsoft,"Mount Pleasant, WI",42.7178,-87.8834,369,Yes,2263,2028,
+Operational (>75MW current),Colossus 1,xAI (SpaceXAI),"Memphis, TN",35.1495,-90.049,340,Largely complete,,,
+Operational (>75MW current),Google Columbus,Google,"Columbus, OH",39.9612,-82.9988,303,Unknown,,,
+Operational (>75MW current),Amazon Madison Mega Site (Project Rainier),Amazon,"Canton, MS",32.6134,-90.0362,284,Yes,,,Final capacity not disclosed
+Operational (>75MW current),CoreWeave Denton TX,CoreWeave,"Denton, TX",33.2148,-97.1331,262,Yes,,,Final capacity not disclosed
+Operational (>75MW current),Google Council Bluffs (East),Google,"Council Bluffs, IA",41.2619,-95.8608,237,Unknown,,,
+Operational (>75MW current),Google Omaha,Google,"Omaha, NE",41.2565,-95.9345,237,Unknown,,,
+Operational (>75MW current),QTS Richmond 1,QTS,"Sandston, VA",37.5238,-77.2144,238,Unknown,,,
+Operational (>75MW current),Google Bristow,Google,"Bristow, VA",38.7204,-77.5364,238,Unknown,,,
+Operational (>75MW current),Google Papillion,Google,"Papillion, NE",41.1544,-96.0428,237,Unknown,,,
+Operational (>75MW current),Amazon Ridgeland (Project Rainier),Amazon,"Ridgeland, MS",32.4304,-90.1301,228,Yes,,,Final capacity not disclosed
+Operational (>75MW current),AWS New Albany,Amazon,"New Albany, OH",40.0817,-82.8071,213,Unknown,,,
+Operational (>75MW current),Microsoft Goodyear (PHX-10/11),Microsoft,"Goodyear, AZ",33.4353,-112.3576,202,Unknown,,,
+Operational (>75MW current),Microsoft Project Osmium,Microsoft,"Cumming, IA",41.4478,-93.7616,190,Unknown,,,
+Operational (>75MW current),Google Mesa,Google,"Mesa, AZ",33.4152,-111.8315,183,Yes,,,Building 2 filed
+Operational (>75MW current),QTS Richmond 2,QTS,"Sandston, VA",37.5238,-77.2144,180,Unknown,,,
+Operational (>75MW current),Meta-QTS Hillsboro 2,QTS / Meta,"Hillsboro, OR",45.5228,-122.9898,180,Unknown,,,
+Operational (>75MW current),Meta Rosemount,Meta,"Rosemount, MN",44.7394,-93.1258,178,Unknown,,,
+Operational (>75MW current),Meta Jeffersonville,Meta,"Jeffersonville, IN",38.2773,-85.7372,178,Unknown,,,
+Operational (>75MW current),Google Storey County,Google,"Storey County, NV",39.4021,-119.554,161,Unknown,,,
+Operational (>75MW current),Google The Dalles,Google,"The Dalles, OR",45.5946,-121.1787,154,Unknown,,,
+Operational (>75MW current),Meta Montgomery,Meta,"Montgomery, AL",32.3792,-86.3077,153,Yes,,,Expansion announced; final capacity not disclosed
+Operational (>75MW current),Meta Kuna,Meta,"Kuna, ID",43.4918,-116.4202,152,Unknown,,,
+Operational (>75MW current),Meta Temple,Meta,"Temple, TX",31.0982,-97.3428,152,Yes,,,Building 3 filed
+Operational (>75MW current),Meta Cheyenne,Meta,"Cheyenne, WY",41.14,-104.8202,152,Yes,,2027,Reported operational date
+Operational (>75MW current),QTS Richmond 3,QTS,"Sandston, VA",37.5238,-77.2144,144,Unknown,,,
+Operational (>75MW current),Meta Huntsville,Meta,"Toney, AL",34.8093,-86.7397,146,Yes,,2026,Expansion completing
+Operational (>75MW current),Meta Aiken,Meta,"Trenton, SC",33.7482,-81.8365,142,Unknown,,,
+Operational (>75MW current),Google Lincoln,Google,"Lincoln, NE",40.8136,-96.7026,141,Unknown,,,
+Operational (>75MW current),Google Lancaster,Google,"Lancaster, OH",39.7139,-82.5993,137,Unknown,,,
+Operational (>75MW current),Meta Eagle Mountain,Meta,"Eagle Mountain, UT",40.3147,-112.0119,133,Yes,,,Expansion announced; final capacity not disclosed
+Operational (>75MW current),CoreWeave Helios,CoreWeave (Galaxy),"Afton, TX",33.9662,-100.8629,132,Yes,,,Final capacity not disclosed
+Operational (>75MW current),Google Kansas City East,Google,"Kansas City, MO",39.0997,-94.5786,105,Unknown,,,
+Operational (>75MW current),Google Midlothian,Google,"Midlothian, TX",32.4823,-96.9944,103,Unknown,,,
+Operational (>75MW current),Google Arcola,Google,"Sterling, VA",39.0087,-77.4291,77,Unknown,,,
+Operational (>75MW current),Google Red Oak,Google,"Red Oak, TX",32.5085,-96.8083,77,Unknown,,,
+Under Construction (planned >75MW; current below threshold),OpenAI Stargate New Mexico,Oracle,"Dona Ana County, NM",32.3199,-106.7637,0,Yes,1750,2028,Project Jupiter
+Under Construction (planned >75MW; current below threshold),Meta Hyperion,Meta,"Holly Ridge, LA",32.6304,-91.8296,0,Yes,1676,2028,MISO filings reference up to 1800 MW substation plan
+Under Construction (planned >75MW; current below threshold),OpenAI Stargate Shackelford County (Frontier),Oracle,"Shackelford County, TX",32.7357,-99.3505,0,Yes,1400,2028,First building due late 2026; full 10-building campus later; powered by onsite gas microgrid
+Under Construction (planned >75MW; current below threshold),OpenAI Stargate Michigan (The Barn),Oracle,"Saline Township, MI",42.1573,-83.783,0,Yes,1383,2028,Per Michigan Public Service Commission filing
+Under Construction (planned >75MW; current below threshold),OpenAI Stargate Milam County,Softbank (SB Energy),"Milam County, TX",30.7735,-96.9877,0,Yes,1200,2027,Combined with Lordstown targeted at 1.5 GW by 2027
+Under Construction (planned >75MW; current below threshold),OpenAI Stargate Wisconsin (Lighthouse),Oracle,"Port Washington, WI",43.3886,-87.8756,0,Yes,902,2028,4 buildings on 674 acres; ~1300 MW seeded/total vs 902 MW IT capacity
+Under Construction (planned >75MW; current below threshold),QTS Cedar Rapids,QTS,"Fairfax, IA",41.9339,-91.7893,0,Yes,616,,Per MISO new-load announcement
+Under Construction (planned >75MW; current below threshold),Google Cedar Rapids,Google,"Cedar Rapids, IA",41.9779,-91.6656,0,Yes,600,,Per MISO new-load announcement
+Under Construction (planned >75MW; current below threshold),OpenAI Stargate Lordstown,Softbank / Foxconn JV,"Lordstown, OH",41.1798,-80.8484,0,Yes,300,2027,Estimates range 300-600 MW across sources; primarily an AI server manufacturing site plus data center
+Under Construction (planned >75MW; current below threshold),Anthropic Barber Lake,Cipher Mining,"Colorado City, TX (Mitchell County)",32.3868,-100.8656,0,Yes,300,,10-year AI hosting agreement with Fluidstack for Anthropic; Google-backed
+Under Construction (planned >75MW; current below threshold),CoreWeave Muskogee OK,CoreWeave / Core Scientific,"Muskogee, OK",35.7479,-95.3697,0,Yes,100,,Per project groundbreaking announcement
