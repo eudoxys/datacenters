@@ -116,21 +116,30 @@ def test_errors(kwargs):
     with pytest.raises(ValueError):
         Datacenters(**kwargs)
 
-def test_locations_match_inventory(tmp_path,monkeypatch):
-    """A locations file out of step with the inventory is reported"""
-    locations = pd.read_csv(Datacenters.LOCATIONS,dtype={"FIPS":str})
-    stale = tmp_path / "stale.csv"
-    locations.iloc[:-1].to_csv(stale,index=False)
-    monkeypatch.setattr(Datacenters,"LOCATIONS",str(stale))
+def test_missing_fips(tmp_path,monkeypatch):
+    """A facility with no FIPS code is reported"""
+    inventory = pd.read_csv(Datacenters.INVENTORY,dtype={"FIPS":str})
+    inventory.loc[0,"FIPS"] = None
+    bad = tmp_path / "missing.csv"
+    inventory.to_csv(bad,index=False)
+    monkeypatch.setattr(Datacenters,"INVENTORY",str(bad))
     with pytest.raises(RuntimeError):
         Datacenters.facilities()
 
 def test_unknown_fips(tmp_path,monkeypatch):
     """A FIPS code missing from fips.Counties is reported"""
-    locations = pd.read_csv(Datacenters.LOCATIONS,dtype={"FIPS":str})
-    locations.loc[0,"FIPS"] = "99999"
+    inventory = pd.read_csv(Datacenters.INVENTORY,dtype={"FIPS":str})
+    inventory.loc[0,"FIPS"] = "99999"
     bad = tmp_path / "bad.csv"
-    locations.to_csv(bad,index=False)
-    monkeypatch.setattr(Datacenters,"LOCATIONS",str(bad))
+    inventory.to_csv(bad,index=False)
+    monkeypatch.setattr(Datacenters,"INVENTORY",str(bad))
     with pytest.raises(RuntimeError):
         Datacenters.facilities()
+
+@pytest.mark.parametrize("year",range(2018,2027))
+def test_inventory_fips(year):
+    """Every yearly inventory has a FIPS code in fips.Counties for each row"""
+    path = Datacenters.INVENTORY.replace("us_2026.csv",f"us_{year}.csv")
+    inventory = pd.read_csv(path,dtype={"FIPS":str})
+    assert inventory["FIPS"].notna().all()
+    assert set(inventory["FIPS"]) <= set(Counties()["FIPS"])

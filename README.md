@@ -51,8 +51,15 @@ the Coverage badge above.
 
 ## Update the inventory
 
-Edit `datacenters/data/us_2026.csv`, then regenerate the county FIPS codes
-and update [`datacenters/data/README.md`](datacenters/data/README.md):
+The yearly inventories `datacenters/data/us_YYYY.csv` are generated from the
+Epoch AI *AI data centers* download. Regenerate them and update
+[`datacenters/data/README.md`](datacenters/data/README.md):
+
+    python3 -m datacenters._history --retrieved YYYY-MM-DD
+
+If it names a facility that is not yet in `datacenters/data/facilities.csv`,
+add a row for it with the `FIPS` cell empty, fill in the county code from
+the coordinates, and run the first command again:
 
     python3 -m datacenters._geocode
 
@@ -67,14 +74,17 @@ Nothing is cached.
 outputs
 
     county,elec_baseload_MW,elec_net_MW,elec_total_MW,nonelec_baseload_MW,nonelec_total_MW,elec_heating_MW,elec_cooling_MW,elec_dg_MW,nonelec_heating_MW,nonelec_cooling_MW
-    Bell,152.0,152.0,152.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Denton,262.0,262.0,262.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Ellis,180.0,180.0,180.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Milam,1200.0,1200.0,1200.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Mitchell,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Armstrong,1006.0,1006.0,1006.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Bell,178.0,178.0,178.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Bexar,128.0,128.0,128.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Denton,282.0,282.0,282.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Ellis,257.0,257.0,257.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Hale,168.0,168.0,168.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Milam,857.0,857.0,857.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Mitchell,207.0,207.0,207.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Motley,132.0,132.0,132.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Shackelford,1400.0,1400.0,1400.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Taylor,1200.0,1200.0,1200.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Taylor,1496.0,1496.0,1496.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 
 Select by balancing authority (`-B`, a FERC market region from
 `fips.Counties` `REGION`) or interconnection (`-I`, `fips.Counties`
@@ -86,11 +96,15 @@ outputs
 
     state,county,elec_baseload_MW,elec_net_MW,elec_total_MW,nonelec_baseload_MW,nonelec_total_MW,elec_heating_MW,elec_cooling_MW,elec_dg_MW,nonelec_heating_MW,nonelec_cooling_MW
     OH,Fairfield,137.0,137.0,137.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    OH,Franklin,1531.0,1531.0,1531.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    OH,Trumbull,300.0,300.0,300.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    VA,Henrico,562.0,562.0,562.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    OH,Franklin,2478.0,2478.0,2478.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    OH,Trumbull,214.0,214.0,214.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    OH,Wood,422.0,422.0,422.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    PA,Columbia,169.0,169.0,169.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    PA,Lancaster,92.0,92.0,92.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Chesterfield,113.0,113.0,113.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Henrico,658.0,658.0,658.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     VA,Loudoun,77.0,77.0,77.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    VA,Prince William,238.0,238.0,238.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Prince William,586.0,586.0,586.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 
 ## Python
 
@@ -101,9 +115,9 @@ outputs
 
                              TN
                          Shelby
-    elec_baseload_MW     1496.8
-    elec_net_MW          1496.8
-    elec_total_MW        1496.8
+    elec_baseload_MW     1692.8
+    elec_net_MW          1692.8
+    elec_total_MW        1692.8
     nonelec_baseload_MW     0.0
     nonelec_total_MW        0.0
     elec_heating_MW         0.0

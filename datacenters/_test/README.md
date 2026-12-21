@@ -34,7 +34,8 @@ nonnegative and the others zero; county totals add up to the facility
 loads; facility balancing authority and interconnection match the
 `fips` county; the completion-year rule and the load factor; empty or zero results
 for places without data centers; `ValueError` for invalid arguments; and
-`RuntimeError` for a stale or invalid `us_2026_fips.csv`.
+`RuntimeError` for a missing or unknown `FIPS` code; and a `FIPS` code
+from `fips.Counties` on every row of `us_2018.csv` to `us_2026.csv`.
 
 	pytest datacenters/_test/test_datacenters.py
 

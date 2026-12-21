@@ -1,16 +1,17 @@
-"""@private Assign county FIPS codes to the data center inventory
+"""@private Assign county FIPS codes to the facilities
 
-Maintenance script that regenerates `datacenters/data/us_2026_fips.csv` from
-the latitude and longitude of each facility in
-`datacenters/data/us_2026.csv`, using the US Census Bureau geocoder
-(https://geocoding.geo.census.gov/geocoder/). Run it from the repository root
-only when the inventory changes:
+Maintenance script that fills in the `FIPS` column of the curated
+`datacenters/data/facilities.csv` from the latitude and longitude of each
+facility, using the US Census Bureau geocoder
+(https://geocoding.geo.census.gov/geocoder/). By default only rows with no
+FIPS code are geocoded, so codes corrected by hand are kept; `--refresh`
+geocodes every row. Run it from the repository root after adding
+facilities, then `python3 -m datacenters._history` to copy the codes into
+the yearly inventories:
 
-    python3 -m datacenters._geocode [--debug]
+    python3 -m datacenters._geocode [--refresh] [--debug]
 
-The output has one row per inventory row, in the same order, with the columns
-`Data Center`, `Latitude`, `Longitude`, and `FIPS` (five-digit zero-padded
-county FIPS code as a string).
+`FIPS` is the five-digit zero-padded county FIPS code, kept as a string.
 """
 
 import os
@@ -75,7 +76,7 @@ def county_fips(lat:float,lon:float,retries:int=3) -> str:
     raise RuntimeError(f"{lat=}, {lon=}: geocoder failed after {retries} attempts")
 
 def main(argv:list[str]|None=None) -> int:
-    """Regenerate `us_2026_fips.csv`
+    """Fill in the `FIPS` column of `facilities.csv`
 
     Arguments
     ---------
@@ -89,19 +90,22 @@ def main(argv:list[str]|None=None) -> int:
     """
     parser = argparse.ArgumentParser(prog="python3 -m datacenters._geocode")
     parser.add_argument("-d","--debug",action="store_true",help="enable debug logging and traceback on exceptions")
+    parser.add_argument("-r","--refresh",action="store_true",help="geocode every facility, replacing existing FIPS codes")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.debug else logging.WARNING)
     try:
-        data = pd.read_csv(os.path.join(DATADIR,"us_2026.csv"))
+        path = os.path.join(DATADIR,"facilities.csv")
+        data = pd.read_csv(path,dtype=str,keep_default_na=False)
         lookup = {}
-        fips = []
-        for lat,lon in data[["Latitude","Longitude"]].itertuples(index=False):
-            if (lat,lon) not in lookup:
-                lookup[(lat,lon)] = county_fips(lat,lon)
-            fips.append(lookup[(lat,lon)])
-        result = data[["Data Center","Latitude","Longitude"]].copy()
-        result["FIPS"] = fips
-        result.to_csv(os.path.join(DATADIR,"us_2026_fips.csv"),index=False,header=True)
+        for row in data.index:
+            if data.loc[row,"FIPS"] and not args.refresh:
+                continue
+            key = (float(data.loc[row,"Latitude"]),float(data.loc[row,"Longitude"]))
+            if key not in lookup:
+                lookup[key] = county_fips(*key)
+            data.loc[row,"FIPS"] = lookup[key]
+            _logger.debug(f"{data.loc[row,'Data Center']}: {lookup[key]}")
+        data.to_csv(path,index=False,header=True,lineterminator="\n")
         return 0
     except Exception as err: # pylint: disable=broad-exception-caught
         if args.debug:
