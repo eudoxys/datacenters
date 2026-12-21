@@ -4,6 +4,8 @@
 
 - [x] County loads by state, county, and year (see `datacenters.datacenters.Datacenters`)
 
+- [x] Review notebook by BA, state, county, and year (see `datacenters/_review/README.md`)
+
 - [ ] First release (`26.12.0` or later) after repository settings: GitHub Pages from Actions, delete branches on merge
 
 # Data and model

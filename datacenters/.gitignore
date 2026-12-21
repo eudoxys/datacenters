@@ -2,3 +2,6 @@
 .cache*
 *_errors.csv
 tests/
+
+# marimo notebook session files
+__marimo__/
