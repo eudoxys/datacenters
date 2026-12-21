@@ -24,8 +24,8 @@ Output: `Datacenters(state,county,year,load_factor)`, a `pd.DataFrame`.
 - `MANIFEST.md`: map of every file, a task index, and what not to read.
   Read it first instead of listing folders.
 - `DESIGN.md`: design of the weather-dependent cooling load (#8 part 2),
-  draft 2, with the maintainer's answers of 2026-12-21 as decisions; not
-  implemented. Read it before working on
+  draft 3, with the maintainer's answers of 2026-12-21 as decisions and
+  no open questions; not implemented. Read it before working on
   cooling, weather or PUE, follow its decisions once agreed, and ask
   before departing from one. What exists is described by the docstrings.
 

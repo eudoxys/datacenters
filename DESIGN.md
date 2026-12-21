@@ -1,8 +1,9 @@
-# eudoxys/datacenters — package design (draft 2)
+# eudoxys/datacenters — package design (draft 3)
 
 Status: draft, 2026-12-21; open questions 1-6 of draft 1 answered by the
-maintainer 2026-12-21 (decisions 1, 5b, 5c, 8, 12b, 13, 14). Nothing in it
-is implemented. The flat load, the `loadshape` argument and the
+maintainer 2026-12-21 (decisions 1, 5b, 5c, 8, 12b, 13, 14); open questions
+1-2 of draft 2 answered 2026-12-21 (decisions 1b, 15, liquid-cooling limits
+under Cooling types). Nothing in it is implemented. The flat load, the `loadshape` argument and the
 `COUNTY_ST` column names (#8 part 1, PR #17) are described in the
 docstrings, which are authoritative for what exists.
 
@@ -39,7 +40,7 @@ reversed decision in place and note the date.
 | # | Decision |
 |---|---|
 | 1 | The cooling load is on by default, using the county's actual weather for the load `year` (maintainer, 2026-12-21). `weather` selects other weather; `weather=False` turns cooling off and gives today's IT-only output. Revised from draft 1, which had it opt-in. |
-| 1b | When the load year has no actual weather (every year from 2026 on, until the NSRDB catches up), the default uses the latest year the NSRDB serves. That year is logged at INFO and recorded in the frame's `attrs["weather_year"]` (open question 1). |
+| 1b | When the load year has no actual weather (every year from 2026 on, until the NSRDB catches up), the default uses the latest year the NSRDB serves. That year is logged at INFO and recorded in the frame's `attrs["weather_year"]` (maintainer, 2026-12-21). |
 | 2 | Facility power is IT load times an hourly PUE, $P(t) = I(t)\,\mathrm{PUE}(t)$, where $I(t)$ is the IT load of today's rule (`Datacenters.load_MW` times `load_factor`, times the `loadshape` value if given). |
 | 3 | Columns: `elec_baseload_MW` is $I(t)(1+f)$ (IT plus fixed non-cooling overhead $f$); `elec_cooling_MW` is $I(t)\,c(t)$; `elec_total_MW = elec_net_MW` is their sum. The other columns stay zero. Then `elec_total_MW / IT = PUE(t)`. |
 | 4 | The hourly cooling overhead $c(t)$ is piecewise linear in one weather driver $x(t)$: flat at $c_{\min}$ below the cooling type's free-cooling limit, rising linearly to $c_{\mathrm{peak}}$ at the county's design condition, and flat above it (method step 4). |
@@ -48,6 +49,7 @@ reversed decision in place and note the date.
 | 5c | A facility with no known cooling type takes the type of the nearest facility with a known type, by great-circle distance between inventory coordinates (maintainer, 2026-12-21). `Datacenters.facilities` reports the borrowed type and the facility it came from. If no facility has a known type, raise `RuntimeError`. |
 | 6 | The peak PUE of each facility is Epoch AI's total facility power divided by IT power. `_history.py` carries Epoch AI `Power (MW)` into a new `Facility Power MW` column of `us_YYYY.csv`. Where it is missing, the Epoch AI defaults apply: 1.2 for hyperscalers, 1.4 for other operators. |
 | 7 | The design condition is computed from the weather used: the 99.6th percentile of the driver over the weather year in that county. This needs no ASHRAE design-day table. It is an assumption. |
+| 7b | With weather from a file or frame (decision 15), the design condition still comes from the county's NSRDB weather of the default year (decision 1b). A hotter scenario then raises cooling toward the peak PUE instead of moving the design condition with it. |
 | 8 | Weather comes from `eudoxys/weather` (`Weather(state,county,year)`), which downloads and caches it. `weather` is a required dependency (maintainer, 2026-12-21). NSRDB weather needs the key in `~/.nsrdb/credentials.json`, and CI needs it as a secret. This ends the "nothing is downloaded or cached at run time" rule. |
 | 9 | Weather from another year is placed on the load year's calendar by month, day and hour (UTC). Feb 29 is taken from Feb 28 when the weather year has none, and dropped when the load year has none. |
 | 10 | Hourly output comes from a `loadshape`, as today. Weather is looked up at the load shape's hours on the load-year calendar (decision 9). An index hour with no weather hour is an error. For an hourly frame of a whole year, pass a flat `loadshape` (`{"shape":[1],"start":...,"end":...,"freq":"1h"}`). |
@@ -57,6 +59,7 @@ reversed decision in place and note the date.
 | 12b | $f$ and $c_{\min}$ depend on the operator class (hyperscaler or other), like Epoch AI's peak PUE default. The defaults are lower than draft 1's for hyperscalers, with the sources in the defaults table (maintainer, 2026-12-21). |
 | 13 | `load_factor` applies to IT power only. Cooling and overhead follow from IT power, so the total scales with it (maintainer, 2026-12-21). |
 | 14 | Operator class: Amazon, Google, Meta (including QTS / Meta), Microsoft and Oracle are hyperscalers; all other owners are "other". This follows Epoch AI's hyperscaler default. The list is a class attribute and is reported in `Datacenters.facilities`. |
+| 15 | `weather` also accepts weather supplied by the user, for weather scenarios (maintainer, 2026-12-21). It can be a `pd.DataFrame`, or a path to a CSV file, with a date/time index and the `eudoxys/weather` columns `temperature_degF` and `humidity_pc`. One frame or file applies to every county selected. A `dict` maps `COUNTY_ST` names to frames or paths, and a selected county missing from the dict is a `ValueError`. The weather is placed on the load-year calendar by decision 9 and must cover every hour of the output index. |
 
 ## Conventions inherited
 
@@ -97,15 +100,18 @@ Datacenters(state=None,county=None,year=2026,load_factor=1.0,
     loadshape=None,weather=None)
 ```
 
-- `weather:int|str|bool|None`:
+- `weather:int|str|bool|pd.DataFrame|dict|None`:
   - `None` (default): actual weather of `year`, or the latest year with
     actual weather (decision 1b);
   - an `int`: actual weather of that year;
   - `"reference"`: COMstock AMY2018;
+  - a `pd.DataFrame`, or a `str` path to a CSV file: user weather for
+    every county selected (decision 15);
+  - a `dict` of `COUNTY_ST` to frame or path: user weather by county;
   - `False`: no cooling (IT only, today's output).
 
-The CLI gets `-W|--weather {YEAR,reference,none}` for `print`, with the
-same default.
+The CLI gets `-W|--weather {YEAR,reference,none,FILE}` for `print`, with
+the same default; `FILE` is a CSV file as in decision 15.
 
 ### Contracts
 
@@ -131,7 +137,7 @@ weather.
 | IT power | Epoch AI `IT power (MW)` (today's inventory) | none | none |
 | peak PUE | Epoch AI `Power (MW)` / `IT power (MW)` | Epoch AI defaults 1.2 (hyperscaler) / 1.4 (other) | none |
 | cooling type | curated `Cooling` in `facilities.csv`, from Epoch AI imagery notes, permits and operator statements (`Cooling Source`) | type of the nearest facility with a known type (decision 5c) | none |
-| weather | `eudoxys/weather` NSRDB actual weather | latest NSRDB year (decision 1b); `"reference"` on request | none |
+| weather | `eudoxys/weather` NSRDB actual weather | latest NSRDB year (decision 1b); `"reference"` or a user file or frame on request (decision 15) | none |
 | $f$, $c_{\min}$, free-cooling limits | see defaults table | none | Google campus quarterly and TTM PUE; LBNL AI-specialized annual PUE 1.14 (2023) |
 
 ## Method
@@ -141,14 +147,16 @@ For facility $i$ in county $k$ and hour $t$:
 1. **Cooling type.** Read `Cooling` from `facilities.csv`; if empty, use
    the nearest facility with a known type (decision 5c).
 2. **Weather.** Get $T(t)$ (°F) and $\phi(t)$ (%) for county $k$ from
-   `Weather(state,county,year=Y)`, with $Y$ from decision 1 or 1b, on the
-   load-year calendar (decision 9). For a wet-bulb type the driver is
+   `Weather(state,county,year=Y)`, with $Y$ from decision 1 or 1b, or from
+   the user's weather (decision 15), on the load-year calendar (decision
+   9). For a wet-bulb type the driver is
    Stull's (2011) wet-bulb temperature, converted between °F and °C.
    Stull's fit is valid for 5-99% RH and −20 to 50 °C, so inputs outside
    that range are clipped and the clipping is logged. For a dry-bulb type
    the driver is $T(t)$.
 3. **Design condition.** $x_{\mathrm{design},k}$ is the 99.6th percentile of
-   the driver over the weather year (decision 7).
+   the driver over the weather year (decision 7), or over the default
+   year's NSRDB weather when the user supplies weather (decision 7b).
 4. **Cooling overhead.**
    $$c_i(t) = c_{\min} + (c_{\mathrm{peak},i} - c_{\min})\,
      \mathrm{clip}\!\left(\frac{x(t) - x_{\mathrm{free}}}
@@ -174,10 +182,17 @@ For facility $i$ in county $k$ and hour $t$:
 
 Free-cooling limit $x_{\mathrm{free}}$: the driver at or below which the
 plant needs no compressor cooling. Conventional limits follow ASHRAE 90.1
-(full water-economizer cooling at 50 °F dry bulb / 45 °F wet bulb). The
-liquid-cooled limits follow from the ASHRAE W45 class (facility water up
-to 45 °C, 113 °F), which LBNL uses for AI liquid cooling, minus an
-assumed approach.
+(full water-economizer cooling at 50 °F dry bulb / 45 °F wet bulb).
+
+The liquid-cooled limits are the ASHRAE W45 facility supply water limit
+(45 °C, 113 °F), which LBNL's 2024 model uses for AI liquid cooling, minus
+the approaches of the heat-rejection path. The approaches come from Coles
+et al. (LBNL-5128E, Table 2): open cooling tower 7 °F to wet bulb, dry
+cooler 10 °F to dry bulb, and plate-and-frame heat exchanger 3 °F. The
+coolant distribution unit (CDU) is on the IT side of the facility water
+interface, so its approach (5 °F) is not subtracted. This is the same
+convention LBNL-5128E uses. The 7 °F tower approach agrees with the FEMP
+data center best-practices guidance of 5-7 °F.
 
 | `Cooling` | LBNL Table 4.2 system | driver | $x_{\mathrm{free}}$ | basis |
 |---|---|---|---|---|
@@ -189,8 +204,15 @@ assumed approach.
 | `waterside` | waterside economizer | wet-bulb | 45 °F | ASHRAE 90.1 |
 | `dry_cooler` | dry cooler | dry-bulb | 50 °F | ASHRAE 90.1 |
 | `dry_cooler_adiabatic` | dry cooler with adiabatic assist | wet-bulb | 45 °F | ASHRAE 90.1 |
-| `liquid_dry_cooler` | IT liquid cooling, dry cooler | dry-bulb | 99 °F | W45 (113 °F) minus an assumed 14 °F approach |
-| `liquid_waterside` | IT liquid cooling, waterside economizer | wet-bulb | 92 °F | W45 (113 °F) minus an assumed 21 °F tower and exchanger approach |
+| `liquid_dry_cooler` | IT liquid cooling, dry cooler | dry-bulb | 103 °F | W45 113 °F − dry cooler 10 °F (LBNL-5128E) |
+| `liquid_waterside` | IT liquid cooling, waterside economizer | wet-bulb | 103 °F | W45 113 °F − tower 7 °F − plate exchanger 3 °F (LBNL-5128E) |
+
+A wet-bulb of 103 °F does not occur in US weather, so `liquid_waterside`
+facilities run at $c_{\min}$ in every hour. Their cooling load then varies
+with IT load only. For a facility whose liquid loop is a lower class
+(W32 or W40), `Cooling Source` records the class, and the limit is that
+class's temperature minus the same approaches. These are added as
+`liquid_dry_cooler_w32` and so on when curation finds them (decision 5b).
 
 Epoch AI's imagery types map as: cooling towers → `water_chiller`,
 air-cooled chillers → `air_chiller`, air-cooled condensers → `crac`.
@@ -286,8 +308,12 @@ operator; values are illustrative only):
 - The design condition computed from the weather (decision 7) shifts with
   the weather year. A hot weather year lowers the PUE of its hot hours
   relative to a fixed ASHRAE design day.
-- Liquid-cooled approach temperatures (14 °F, 21 °F) are assumptions with
-  no source yet.
+- The approaches are LBNL-5128E's design values. Tower approach shrinks
+  at part load (Trane reports 9.0 °F at design load and 2.8 °F at 29%
+  load, both at 60 °F wet bulb), so using design approaches understates
+  free cooling slightly.
+- User weather (decision 15) is used as given: no gap filling or range
+  check beyond Stull's clipping; a missing hour is an error.
 
 ## Validation plan
 
@@ -307,12 +333,28 @@ operator; values are illustrative only):
 3. Report bias and range of the seasonal (quarterly) swing. There is no
    pass/fail threshold until the results are reviewed.
 
+## References
+
+- Epoch AI, *AI data centers*, methodology: https://epoch.ai/data/data-centers-documentation/methodology
+- Shehabi, A. et al. (2024), *2024 United States Data Center Energy Usage
+  Report*, LBNL-2001637: https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf
+- Coles, H., Ellsworth, M., Martinez, D. J., Bailey, A.-M., *"Hot" for
+  Warm Water Cooling*, LBNL-5128E: https://eta-publications.lbl.gov/sites/default/files/lbnl-5128e.pdf
+- FEMP, *Best Practices Guide for Energy-Efficient Data Center Design*
+  (cooling tower approach 5-7 °F): https://corpora.tika.apache.org/base/docs/govdocs1/127/127435.pdf
+- Schwedler, M., *Effect of Heat Rejection Load and Wet Bulb on Cooling
+  Tower Performance*, ASHRAE Journal (Trane reprint): https://Www.Trane.com/content/dam/Trane/Commercial/global/learning-center/ashrae-articles/Schwedler-012014--02262015feature.pdf
+- *AI Data Centers Meet Electrical Grids: A Review of Power Challenges and
+  Coordinated Solutions* (distribution and UPS losses): https://arxiv.org/pdf/2610.09060
+- Google, data center efficiency (campus PUE): https://www.datacenters.google/efficiency
+- Data Centre Magazine, February 2026, p. 46 (Google Central Ohio TTM PUE): https://publication.datacentremagazine.com/data-centre-magazine-february-2026-issue-38/0739753001769685783/p46
+- Uptime Institute (2026), *The growing PUE advantage of larger data
+  centers*: https://intelligence.uptimeinstitute.com/pdf-download/node/156402
+- ASHRAE 90.1 economizer requirements, summarized in *HVAC for Data
+  Centers*: https://www.slideshare.net/slideshow/hvac-for-data-centers/33333995
+- Stull, R. (2011), "Wet-Bulb Temperature from Relative Humidity and Air
+  Temperature", *J. Appl. Meteor. Climatol.* 50, 2267-2269.
+
 ## Open questions
 
-1. **Weather for 2026+ load years.** Draft 2 uses the latest NSRDB year
-   (decision 1b). Alternatives are reference weather (AMY2018, no key), or
-   the mean of several recent years by hour of year, which smooths
-   anomalies but also smooths peaks.
-2. **Liquid-cooling approach temperatures.** The 14 °F and 21 °F
-   approaches are placeholders; is there a preferred source (ASHRAE TC9.9
-   liquid cooling guidelines, operator design documents)?
+None at this time.
