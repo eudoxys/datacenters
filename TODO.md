@@ -8,16 +8,4 @@
 
 # Data and model
 
-Tracked as issues:
-
-- [ ] Record the source of the data center inventory (#3)
-
-- [ ] Resolve the county of Meta Hyperion and CoreWeave Helios (#4)
-
-- [ ] Put reported data center power on one basis (#5)
-
-- [ ] Support years before the 2026 inventory vintage (#6)
-
-- [ ] Source the data center load factor and completion ramp (#7)
-
-- [ ] Add an hourly load shape to Datacenters (#8)
+These items are tracked as [issues](https://github.com/eudoxys/datacenters/issues).
