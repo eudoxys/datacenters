@@ -102,6 +102,75 @@ def test_county_without_datacenters():
     assert data.shape == (len(Datacenters.COLUMNS),1)
     assert (data == 0).all().all()
 
+SHAPE = [0.9,1.0,1.1,1.0]
+
+def test_loadshape_frame():
+    """A frame load shape multiplies the county load at each date/time"""
+    index = pd.date_range(start="2028-07-01 00:00:00+0000",periods=4,freq="1h")
+    flat = Datacenters("TN","Shelby",year=2028,load_factor=0.8).iloc[:,0]
+    data = Datacenters("TN","Shelby",year=2028,load_factor=0.8,
+        loadshape=pd.DataFrame(data=SHAPE,index=index))
+    assert list(data.columns) == Datacenters.COLUMNS
+    assert data.index.equals(index)
+    for column in Datacenters.COLUMNS:
+        assert list(data[column]) == pytest.approx([x*flat[column] for x in SHAPE])
+    assert (data["elec_baseload_MW"] == data["elec_total_MW"]).all()
+    assert (data["elec_net_MW"] == data["elec_total_MW"]).all()
+    assert (data[ZERO_COLUMNS] == 0).all().all()
+
+def test_loadshape_frame_column_name():
+    """A frame load shape may have any single column name"""
+    index = pd.date_range(start="2028-07-01",periods=4,freq="1h")
+    one = Datacenters("TN","Shelby",year=2028,loadshape=pd.DataFrame({0:SHAPE},index=index))
+    two = Datacenters("TN","Shelby",year=2028,loadshape=pd.DataFrame({"shape":SHAPE},index=index))
+    assert one.equals(two)
+
+def test_loadshape_dict():
+    """A dict load shape is repeated and truncated over the date/time index"""
+    flat = Datacenters("TN","Shelby",year=2028).loc["elec_total_MW"].iloc[0]
+    data = Datacenters("TN","Shelby",year=2028,loadshape={
+        "shape":SHAPE,
+        "start":"2028-07-01 00:00:00+0000",
+        "end":"2028-07-02 00:00:00+0000",
+        "freq":"1h",
+        })
+    assert len(data) == 25
+    assert str(data.index.tz) == "UTC"
+    assert list(data["elec_total_MW"]) == pytest.approx([SHAPE[n%4]*flat for n in range(25)])
+
+def test_loadshape_flat_matches():
+    """A flat load shape gives the flat county load in every row"""
+    flat = Datacenters("TN","Shelby",year=2030).iloc[:,0]
+    data = Datacenters("TN","Shelby",year=2030,loadshape={
+        "shape":[1.0],"start":"2030-01-01","end":"2030-12-31 23:00","freq":"1h"})
+    assert len(data) == 8760
+    assert (data == flat).all().all()
+
+def test_loadshape_without_datacenters():
+    """A county with no data centers gives zero load at each date/time"""
+    data = Datacenters("CA","Alameda",loadshape={
+        "shape":SHAPE,"start":"2028-01-01","end":"2028-01-01 05:00","freq":"1h"})
+    assert data.shape == (6,len(Datacenters.COLUMNS))
+    assert (data == 0).all().all()
+
+INDEX = pd.date_range(start="2028-01-01",periods=4,freq="1h")
+
+@pytest.mark.parametrize("kwargs",[
+    {"loadshape":{"shape":[1],"start":"2028-01-01","end":"2028-01-02","freq":"1h"}},
+    {"state":"TN","loadshape":{"shape":[1],"start":"2028-01-01","end":"2028-01-02","freq":"1h"}},
+    {"state":"TN","county":"Shelby","loadshape":[1,2,3]},
+    {"state":"TN","county":"Shelby","loadshape":pd.DataFrame({"a":SHAPE,"b":SHAPE},index=INDEX)},
+    {"state":"TN","county":"Shelby","loadshape":pd.DataFrame({0:SHAPE})},
+    {"state":"TN","county":"Shelby","loadshape":pd.DataFrame({0:[1,-1,1,1]},index=INDEX)},
+    {"state":"TN","county":"Shelby","loadshape":pd.DataFrame({0:[1,None,1,1]},index=INDEX)},
+    {"state":"TN","county":"Shelby","loadshape":{"shape":[1],"start":"2028-01-01","end":"2028-01-02"}},
+    {"state":"TN","county":"Shelby","loadshape":{"shape":[],"start":"2028-01-01","end":"2028-01-02","freq":"1h"}},
+    ])
+def test_loadshape_errors(kwargs):
+    """Invalid load shapes, or a load shape without a county, raise ValueError"""
+    with pytest.raises(ValueError):
+        Datacenters(**kwargs)
+
 @pytest.mark.parametrize("kwargs",[
     {"county":"Shelby"},
     {"year":2025},

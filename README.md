@@ -126,6 +126,29 @@ outputs
     nonelec_heating_MW      0.0
     nonelec_cooling_MW      0.0
 
+Roll out the load of one county with a load shape (a one-column frame with
+a date/time index, or a dict of `shape`, `start`, `end`, and `freq`, as in
+`loads.industry.Industry`):
+
+    print(Datacenters("TN","Shelby",year=2028,
+        loadshape=pd.DataFrame(
+            data=[0.9,1.0,1.1,1.0],
+            index=pd.date_range(
+                start="2028-07-01 00:00:00+0000",
+                end="2028-07-01 03:00:00+0000",
+                freq="1h",
+                )))[["elec_baseload_MW","elec_net_MW","elec_total_MW"]])
+
+outputs
+
+                               elec_baseload_MW  elec_net_MW  elec_total_MW
+    2028-07-01 00:00:00+00:00            1904.4       1904.4         1904.4
+    2028-07-01 01:00:00+00:00            2116.0       2116.0         2116.0
+    2028-07-01 02:00:00+00:00            2327.6       2327.6         2327.6
+    2028-07-01 03:00:00+00:00            2116.0       2116.0         2116.0
+
+The package provides no data center load shape; the caller supplies it.
+
 ## Acknowledgments
 
 - This work was authored in part for the U.S. Department of Energy (DOE) by the National Laboratory of the Rockies under Contract No. DE-AC36-08GO28308 through a grant from the Grid Controls and Communications Devision and by Lawrence Livermore National Laboratory under Contract DE-AC52-07NA27344 through a grant from the Advanced Grid Modeling Program.

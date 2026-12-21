@@ -6,8 +6,10 @@ the column layout of the industrial loads of `loads.industry.Industry`
 
 The load of each facility in a year is its reported power in MW (see
 `Datacenters.load_MW` for the rule), times the load factor, applied as a flat
-(constant) load. The non-electric, heating, cooling, and distributed
-generation columns are always zero.
+(constant) load. To impose a load shape on the load of one county, use the
+`loadshape` argument of the `Datacenters` constructor, as for
+`loads.industry.Industry`. The non-electric, heating, cooling, and
+distributed generation columns are always zero.
 
 Examples
 --------
@@ -68,6 +70,50 @@ which outputs the following
     nonelec_heating_MW      0.0
     nonelec_cooling_MW      0.0
 
+Roll out the 2028 load of Shelby County TN with a load shape given as a
+data frame using the command
+
+    print(Datacenters("TN","Shelby",year=2028,
+        loadshape=pd.DataFrame(
+            data=[0.9,1.0,1.1,1.0],
+            index=pd.date_range(
+                start="2028-07-01 00:00:00+0000",
+                end="2028-07-01 03:00:00+0000",
+                freq="1h",
+                )))[["elec_baseload_MW","elec_net_MW","elec_total_MW"]])
+
+which outputs the following (the other columns are zero)
+
+                               elec_baseload_MW  elec_net_MW  elec_total_MW
+    2028-07-01 00:00:00+00:00            1904.4       1904.4         1904.4
+    2028-07-01 01:00:00+00:00            2116.0       2116.0         2116.0
+    2028-07-01 02:00:00+00:00            2327.6       2327.6         2327.6
+    2028-07-01 03:00:00+00:00            2116.0       2116.0         2116.0
+
+The same load shape can be given as a dict, which repeats `shape` over
+the date/time index from `start` to `end` (inclusive) at interval `freq`
+
+    print(Datacenters("TN","Shelby",year=2028,load_factor=0.8,
+        loadshape={
+            "shape": [0.9,1.0,1.1,1.0],
+            "start": "2028-07-01 00:00:00+0000",
+            "end": "2028-07-02 00:00:00+0000",
+            "freq": "1h",
+            })[["elec_total_MW"]])
+
+which outputs the following
+
+                               elec_total_MW
+    2028-07-01 00:00:00+00:00        1523.52
+    2028-07-01 01:00:00+00:00        1692.80
+    2028-07-01 02:00:00+00:00        1862.08
+    .
+    .
+    .
+    2028-07-01 22:00:00+00:00        1862.08
+    2028-07-01 23:00:00+00:00        1692.80
+    2028-07-02 00:00:00+00:00        1523.52
+
 Caveats
 -------
 
@@ -81,6 +127,11 @@ Caveats
   - Reported power is a capacity, not an average demand. The default load
     factor of 1.0 is an assumption with no authoritative source; set
     `load_factor` to change it.
+
+  - No hourly load shape of data centers is provided; the `loadshape`
+    argument only multiplies the county load by a shape supplied by the
+    caller, for the single `year` given. The split of the load into
+    computing and weather-dependent cooling load is not modeled (#8).
 
   - Years before the inventory vintage (`Datacenters.VINTAGE`) are not
     supported. Inventories for 2018-2025 are in `datacenters/data/`, but
@@ -141,6 +192,7 @@ class Datacenters(pd.DataFrame):
         county:str|None=None,
         year:int=VINTAGE,
         load_factor:float=1.0,
+        loadshape:pd.DataFrame|dict|None=None,
         ):
         """Construct a data center load data frame
 
@@ -158,6 +210,20 @@ class Datacenters(pd.DataFrame):
           - `load_factor`: ratio of average load to reported power, in
             $(0,1]$ (default 1.0, an assumption)
 
+          - `loadshape`: load shape to roll out the load of one county
+            (requires `state` and `county`; default none, a flat load), as
+            in `loads.industry.Industry`: either a `pd.DataFrame` with one
+            column and a `pd.DatetimeIndex`, or a `dict` with the keys
+
+              - `shape`: list of load multipliers, repeated and truncated
+                to fit the date/time index
+
+              - `start`: first date/time of the index
+
+              - `end`: last date/time of the index (inclusive)
+
+              - `freq`: interval of the index, e.g., `"1h"`
+
         Returns
         -------
 
@@ -165,7 +231,11 @@ class Datacenters(pd.DataFrame):
         (`state`,`county`) with one row for each county that has a data
         center in the inventory. With `state` only, the rows of that state
         indexed by `county`. With both, a one-column frame whose index is
-        the column names, as `loads.industry.Industry` returns.
+        the column names, as `loads.industry.Industry` returns. With
+        `state`, `county`, and `loadshape`, a frame indexed by the
+        date/time index of the load shape, whose columns are
+        `Datacenters.COLUMNS` and whose rows are the county load times the
+        load shape.
 
         A state or county with no data center in the inventory is not an
         error: it returns an empty frame (`state` only) or zero load
@@ -175,11 +245,28 @@ class Datacenters(pd.DataFrame):
         ----------
 
           - `ValueError`: `county` without `state`, `year` before
-            `Datacenters.VINTAGE`, `load_factor` outside $(0,1]$, or a
-            `state`/`county` that is not in `fips.Counties`
+            `Datacenters.VINTAGE`, `load_factor` outside $(0,1]$, a
+            `state`/`county` that is not in `fips.Counties`, `loadshape`
+            without `state` and `county`, or a `loadshape` that is not a
+            one-column frame with a date/time index or a dict with
+            nonempty `shape`, `start`, `end`, and `freq`, or that has
+            negative or missing values
+
+        Caveats
+        -------
+
+          - The load shape multiplies the county load of `year` in every
+            row, whatever the year of the date/time index; the load does
+            not step at a facility's completion year within the index.
+
+          - The load shape should average 1.0 for the energy of the shaped
+            load to equal that of the flat load; this is not checked.
         """
         if county is not None and state is None:
             raise ValueError("county requires state")
+        if loadshape is not None and county is None:
+            raise ValueError("loadshape requires state and county")
+        shape = None if loadshape is None else self._shape(loadshape)
         if int(year) != year or year < self.VINTAGE:
             raise ValueError(f"year must be an integer no earlier than {self.VINTAGE}, got {year}")
         if not 0 < load_factor <= 1:
@@ -212,11 +299,50 @@ class Datacenters(pd.DataFrame):
                     dtype=float))
             else:
                 super().__init__(data.loc[state])
-        elif (state,county) in data.index:
-            super().__init__(data.loc[(state,county)])
         else:
-            _logger.debug(f"{state=}, {county=}: no data centers")
-            super().__init__(pd.Series(0.0,index=self.COLUMNS,name=(state,county)))
+            if (state,county) in data.index:
+                load = data.loc[(state,county)]
+            else:
+                _logger.debug(f"{state=}, {county=}: no data centers")
+                load = pd.Series(0.0,index=self.COLUMNS,name=(state,county))
+            if shape is None:
+                super().__init__(load)
+            else:
+                super().__init__(pd.DataFrame(
+                    data={column:shape*load[column] for column in self.COLUMNS},
+                    index=shape.index,
+                    ))
+
+    @staticmethod
+    def _shape(loadshape:pd.DataFrame|dict) -> pd.Series:
+        """@private Get the load shape multipliers as a series indexed by date/time"""
+        if isinstance(loadshape,pd.DataFrame):
+            if len(loadshape.columns) != 1:
+                raise ValueError("loadshape must have only one column")
+            if not isinstance(loadshape.index,pd.DatetimeIndex):
+                raise ValueError("loadshape index must be a pd.DatetimeIndex")
+            shape = loadshape.iloc[:,0].astype(float)
+        elif isinstance(loadshape,dict):
+            for key in ("shape","start","end","freq"):
+                if key not in loadshape:
+                    raise ValueError(f"'{key}' required in loadshape")
+            values = list(loadshape["shape"])
+            if not values:
+                raise ValueError("loadshape 'shape' must not be empty")
+            index = pd.date_range(
+                start=loadshape["start"],
+                end=loadshape["end"],
+                freq=loadshape["freq"],
+                )
+            shape = pd.Series(
+                [float(values[n % len(values)]) for n in range(len(index))],
+                index=index,
+                )
+        else:
+            raise ValueError(f"loadshape must be a pd.DataFrame or a dict, got {type(loadshape).__name__}")
+        if shape.isna().any() or (shape < 0).any():
+            raise ValueError("loadshape values must be nonnegative numbers")
+        return shape.rename(None)
 
     @classmethod
     def load_MW(cls,

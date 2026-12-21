@@ -66,8 +66,9 @@ returns a frame that is expected to satisfy:
   1. **Shape.** With no `state`, one row per county that has a data
      center in the inventory, indexed by (`state`,`county`); with `state`,
      that state's rows indexed by `county`; with `state` and `county`, a
-     single column indexed by the column names. The columns are
-     `Datacenters.COLUMNS`.
+     single column indexed by the column names; with `state`, `county`, and
+     `loadshape`, one row per date/time of the load shape, indexed by that
+     date/time index. The columns are `Datacenters.COLUMNS`.
 
   2. **Names.** `state` and `county` are the `ST` and `COUNTY` values of
      `fips.Counties`, so the frame aligns with `loads` frames.
@@ -76,7 +77,9 @@ returns a frame that is expected to satisfy:
      0`; all other columns are zero.
 
   4. **Totals.** The sum of `elec_total_MW` over all counties equals the sum
-     over facilities of `Datacenters.load_MW` times `load_factor`.
+     over facilities of `Datacenters.load_MW` times `load_factor`. With a
+     `loadshape`, each row is the county's flat load times the load shape
+     value of that row.
 
   5. **Repeatability.** The result depends only on the arguments and the
      checked-in inventory; nothing is downloaded or cached.
@@ -110,7 +113,12 @@ What is not promised
     to be reached as a step in the expected completion year, and facilities
     with no completion year stay at their 2026 power.
 
-  - **Shape**: the load is flat over the year; there is no hourly shape.
+  - **Shape**: the load is flat over the year. The `loadshape` argument
+    (one county only, as in `loads.industry.Industry`) multiplies that flat
+    load by a shape the caller supplies; the package provides no data
+    center load shape, does not check that a shape averages 1.0, and
+    applies the load of the single `year` given to every row. Computing
+    and weather-dependent cooling load are not separated.
 
   - **Regions**: the balancing authority and interconnection of a
     facility are those of its county, so a facility in a county served by
@@ -130,7 +138,8 @@ Data
 ----
 
   - `elec_total_MW`: data center electric load (MW), the reported power of
-    the facilities in the county in the given year times `load_factor`.
+    the facilities in the county in the given year times `load_factor`
+    (times the load shape value of the row, with `loadshape`).
 
   - `elec_baseload_MW`, `elec_net_MW`: equal to `elec_total_MW` (no
     weather-sensitive load or distributed generation is modeled).

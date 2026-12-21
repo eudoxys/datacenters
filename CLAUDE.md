@@ -13,7 +13,8 @@ vintage), in the column layout of `loads.industry.Industry`. Python 3.12,
 pre-alpha (version `0.0.0`). Input: `datacenters/data/us_2026.csv`, one of
 the yearly inventories `us_2018.csv` to `us_2026.csv` generated from Epoch
 AI's *AI data centers* database (CC BY 4.0) by `datacenters/_history.py`.
-Output: `Datacenters(state,county,year,load_factor)`, a `pd.DataFrame`.
+Output: `Datacenters(state,county,year,load_factor,loadshape)`, a
+`pd.DataFrame`.
 
 - Docs site: https://www.eudoxys.com/datacenters (pdoc from docstrings)
 - Maintainer: David P. Chassin <dchassin@eudoxys.com>
@@ -48,8 +49,11 @@ is not a dependency.
   authority; say so wherever it is called a balancing authority.
 - The load of a facility in a year is `Datacenters.load_MW`: current power,
   or planned power from the completion year on (a step; an assumption).
-- Flat annual load; no time index. Nothing is downloaded or cached at run
-  time.
+- Flat annual load; no time index unless `loadshape` is given (one county
+  only, as in `loads.industry.Industry`), which multiplies the county load
+  of `year` by a caller-supplied shape. Invalid `loadshape` raises
+  `ValueError` (not `assert`, unlike `loads`). Nothing is downloaded or
+  cached at run time.
 
 ## Style
 
@@ -81,6 +85,9 @@ CI (`validate.yaml`) installs non-editable and runs all tests with coverage.
   derived (#5).
 - The default `load_factor` of 1.0 and the step at the completion year are
   assumptions with no authoritative source (#7).
+- No data center load shape is provided and computing and cooling load
+  are not separated; part 2 of #8 (weather and cooling efficiency) is
+  open.
 - Years before 2026 raise `ValueError`; inventories for 2018-2025 exist
   but `Datacenters` does not read them yet (#6).
 

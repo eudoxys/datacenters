@@ -33,7 +33,8 @@ and county names match `fips.Counties`; electric columns equal and
 nonnegative and the others zero; county totals add up to the facility
 loads; facility balancing authority and interconnection match the
 `fips` county; the completion-year rule and the load factor; empty or zero results
-for places without data centers; `ValueError` for invalid arguments; and
+for places without data centers; `loadshape` rollout from a frame and a
+dict (index, columns, repetition and truncation of `shape`); `ValueError` for invalid arguments; and
 `RuntimeError` for a missing or unknown `FIPS` code; and a `FIPS` code
 from `fips.Counties` on every row of `us_2018.csv` to `us_2026.csv`.
 
