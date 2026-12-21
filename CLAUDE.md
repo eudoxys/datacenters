@@ -35,8 +35,10 @@ is not a dependency.
 
 - `Datacenters` subclasses `pd.DataFrame` and does its work in `__init__`,
   like `loads.industry.Industry`: no selection → index (`state`,`county`);
-  `state` → index `county`; `state` and `county` → one column indexed by
-  the column names.
+  `state` → index `county`; `state` and `county` → one column named
+  `COUNTY_ST` (`Datacenters.column_name`, e.g. `Shelby_TN`) indexed by the
+  column names. Any frame with one column per county names them
+  `COUNTY_ST`.
 - Columns are `Datacenters.COLUMNS`, the `loads` names
   `{elec|nonelec}_{baseload|cooling|heating|total|dg|net}_MW`. Only the
   `elec_baseload/net/total_MW` columns are nonzero, and they are equal.
@@ -49,9 +51,11 @@ is not a dependency.
   authority; say so wherever it is called a balancing authority.
 - The load of a facility in a year is `Datacenters.load_MW`: current power,
   or planned power from the completion year on (a step; an assumption).
-- Flat annual load; no time index unless `loadshape` is given (one county
-  only, as in `loads.industry.Industry`), which multiplies the county load
-  of `year` by a caller-supplied shape. Invalid `loadshape` raises
+- Flat annual load; no time index unless `loadshape` is given (forms as in
+  `loads.industry.Industry`), which multiplies the county load of `year` by
+  a caller-supplied shape: one county gives the `Datacenters.COLUMNS`;
+  otherwise one `elec_total_MW` column per county (`COUNTY_ST`). The CLI
+  reads it from a CSV file (`-L|--loadshape`). Invalid `loadshape` raises
   `ValueError` (not `assert`, unlike `loads`). Nothing is downloaded or
   cached at run time.
 

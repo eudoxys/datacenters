@@ -3,6 +3,7 @@
 import io
 
 import pandas as pd
+import pytest
 
 from datacenters import Datacenters
 from datacenters.cli import main
@@ -72,5 +73,43 @@ def test_regions_errors(capsys):
     for argv in [["print","-B","XX"],["facilities","-I","XX"],
             ["print","-S","TN","-C","Shelby","-B","SERC"],
             ["print","-S","TN","-C","Shelby","-I","EAST"]]:
+        assert main(argv) == 1
+        assert capsys.readouterr().err.startswith("ERROR [datacenters]:")
+
+SHAPE = "datetime,shape\n" + "".join(f"2028-07-01 {h:02d}:00:00+00:00,{x}\n"
+    for h,x in enumerate([0.9,1.0,1.1,1.0]))
+
+def test_print_loadshape_county(capsys,tmp_path):
+    """`print -C -L` writes the county load at each date/time"""
+    shape = tmp_path / "shape.csv"
+    shape.write_text(SHAPE)
+    assert main(["print","-S","TN","-C","Shelby","-y","2028","-L",str(shape),"-f","csv"]) == 0
+    data = pd.read_csv(io.StringIO(capsys.readouterr().out),index_col=0)
+    flat = Datacenters("TN","Shelby",year=2028).loc["elec_total_MW"].iloc[0]
+    assert list(data.columns) == Datacenters.COLUMNS
+    assert list(data["elec_total_MW"]) == pytest.approx([x*flat for x in [0.9,1.0,1.1,1.0]])
+
+def test_print_loadshape_counties(capsys,tmp_path):
+    """`print -L` writes one column per county; `-B` selects the columns"""
+    shape = tmp_path / "shape.csv"
+    shape.write_text(SHAPE)
+    assert main(["print","-S","VA","-B","PJM","-y","2028","-L",str(shape),"-f","csv"]) == 0
+    data = pd.read_csv(io.StringIO(capsys.readouterr().out),index_col=0)
+    flat = Datacenters("VA",year=2028)["elec_total_MW"]
+    assert list(data.columns) == [Datacenters.column_name("VA",x) for x in flat.index]
+    assert len(data) == 4
+    assert main(["print","-S","TX","-B","PJM","-L",str(shape),"-f","csv"]) == 0
+    data = pd.read_csv(io.StringIO(capsys.readouterr().out),index_col=0)
+    assert data.columns.empty
+
+def test_loadshape_errors(capsys,tmp_path):
+    """A bad load shape file, or `-L` with `facilities`, is a one-line error"""
+    bad = tmp_path / "bad.csv"
+    bad.write_text("hour,shape\nfirst,1\nsecond,1\n")
+    good = tmp_path / "shape.csv"
+    good.write_text(SHAPE)
+    for argv in [["print","-S","TN","-C","Shelby","-L",str(bad)],
+            ["print","-S","TN","-C","Shelby","-L",str(tmp_path / "missing.csv")],
+            ["facilities","-L",str(good)]]:
         assert main(argv) == 1
         assert capsys.readouterr().err.startswith("ERROR [datacenters]:")

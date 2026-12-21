@@ -153,11 +153,35 @@ def test_loadshape_without_datacenters():
     assert data.shape == (6,len(Datacenters.COLUMNS))
     assert (data == 0).all().all()
 
+def test_county_column_name():
+    """The single county column is named COUNTY_ST"""
+    assert Datacenters.column_name("TN","Shelby") == "Shelby_TN"
+    assert list(Datacenters("TN","Shelby",year=2028).columns) == ["Shelby_TN"]
+    assert list(Datacenters("CA","Alameda").columns) == ["Alameda_CA"]
+
+@pytest.mark.parametrize("state",[None,"TX"])
+def test_loadshape_counties(state):
+    """Without a county, a load shape gives one elec_total_MW column per county"""
+    loadshape = {"shape":SHAPE,"start":"2028-07-01 00:00:00+0000",
+        "end":"2028-07-01 05:00:00+0000","freq":"1h"}
+    flat = Datacenters(state,year=2028)["elec_total_MW"]
+    data = Datacenters(state,year=2028,loadshape=loadshape)
+    places = flat.index if state is None else [(state,x) for x in flat.index]
+    assert list(data.columns) == [Datacenters.column_name(x,y) for x,y in places]
+    assert len(data) == 6
+    for (st,county),load in zip(places,flat):
+        assert list(data[Datacenters.column_name(st,county)]) == pytest.approx(
+            [SHAPE[n%4]*load for n in range(6)])
+
+def test_loadshape_state_without_datacenters():
+    """A state with no data centers gives rows and no columns"""
+    data = Datacenters("CA",loadshape={"shape":[1],"start":"2028-01-01",
+        "end":"2028-01-01 03:00","freq":"1h"})
+    assert data.shape == (4,0)
+
 INDEX = pd.date_range(start="2028-01-01",periods=4,freq="1h")
 
 @pytest.mark.parametrize("kwargs",[
-    {"loadshape":{"shape":[1],"start":"2028-01-01","end":"2028-01-02","freq":"1h"}},
-    {"state":"TN","loadshape":{"shape":[1],"start":"2028-01-01","end":"2028-01-02","freq":"1h"}},
     {"state":"TN","county":"Shelby","loadshape":[1,2,3]},
     {"state":"TN","county":"Shelby","loadshape":pd.DataFrame({"a":SHAPE,"b":SHAPE},index=INDEX)},
     {"state":"TN","county":"Shelby","loadshape":pd.DataFrame({0:SHAPE})},
@@ -167,7 +191,7 @@ INDEX = pd.date_range(start="2028-01-01",periods=4,freq="1h")
     {"state":"TN","county":"Shelby","loadshape":{"shape":[],"start":"2028-01-01","end":"2028-01-02","freq":"1h"}},
     ])
 def test_loadshape_errors(kwargs):
-    """Invalid load shapes, or a load shape without a county, raise ValueError"""
+    """Invalid load shapes raise ValueError"""
     with pytest.raises(ValueError):
         Datacenters(**kwargs)
 

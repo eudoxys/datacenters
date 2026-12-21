@@ -5,7 +5,7 @@ Syntax
 
     datacenters COMMAND [-h] [-d] [-w] [-S STATE] [-C COUNTY]
                 [-B BALANCING_AUTHORITY] [-I INTERCONNECTION] [-y YEAR]
-                [-l LOAD_FACTOR] [-f {table,csv}]
+                [-l LOAD_FACTOR] [-L LOADSHAPE] [-f {table,csv}]
 
 Positional arguments
 --------------------
@@ -43,6 +43,14 @@ Optional arguments
   - `-l|--load_factor LOAD_FACTOR`: ratio of average load to reported power
     (default 1.0)
 
+  - `-L|--loadshape LOADSHAPE`: CSV file of a load shape (`print`
+    only; default none, a flat load): a header row, then a date/time
+    column and one column of load multipliers, passed to `Datacenters` as
+    `loadshape`. With `--county` the output has one row per date/time and
+    the columns `Datacenters.COLUMNS`; otherwise one `elec_total_MW`
+    column per county, named `COUNTY_ST` (e.g., `Shelby_TN`), which `-B`
+    and `-I` select.
+
   - `-S|--state STATE`: state abbreviation, e.g., `TX` (default all states)
 
   - `-w|--warning`: enable warning messages from python
@@ -66,9 +74,12 @@ returns a frame that is expected to satisfy:
   1. **Shape.** With no `state`, one row per county that has a data
      center in the inventory, indexed by (`state`,`county`); with `state`,
      that state's rows indexed by `county`; with `state` and `county`, a
-     single column indexed by the column names; with `state`, `county`, and
+     single column named `COUNTY_ST` (e.g., `Shelby_TN`) indexed by the
+     column names. Otherwise the columns are `Datacenters.COLUMNS`. With
      `loadshape`, one row per date/time of the load shape, indexed by that
-     date/time index. The columns are `Datacenters.COLUMNS`.
+     date/time index; the columns are `Datacenters.COLUMNS` with `state`
+     and `county`, and otherwise one `elec_total_MW` column per county
+     with a data center, named `COUNTY_ST`.
 
   2. **Names.** `state` and `county` are the `ST` and `COUNTY` values of
      `fips.Counties`, so the frame aligns with `loads` frames.
@@ -114,7 +125,7 @@ What is not promised
     with no completion year stay at their 2026 power.
 
   - **Shape**: the load is flat over the year. The `loadshape` argument
-    (one county only, as in `loads.industry.Industry`) multiplies that flat
+    (in the forms of `loads.industry.Industry`) multiplies that flat
     load by a shape the caller supplies; the package provides no data
     center load shape, does not check that a shape averages 1.0, and
     applies the load of the single `year` given to every row. Computing

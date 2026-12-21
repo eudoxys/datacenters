@@ -33,8 +33,9 @@ and county names match `fips.Counties`; electric columns equal and
 nonnegative and the others zero; county totals add up to the facility
 loads; facility balancing authority and interconnection match the
 `fips` county; the completion-year rule and the load factor; empty or zero results
-for places without data centers; `loadshape` rollout from a frame and a
-dict (index, columns, repetition and truncation of `shape`); `ValueError` for invalid arguments; and
+for places without data centers; the `COUNTY_ST` column name of a single county;
+`loadshape` rollout from a frame and a dict (index, columns, repetition
+and truncation of `shape`) for one county and as one column per county; `ValueError` for invalid arguments; and
 `RuntimeError` for a missing or unknown `FIPS` code; and a `FIPS` code
 from `fips.Counties` on every row of `us_2018.csv` to `us_2026.csv`.
 
@@ -44,7 +45,9 @@ test_cli.py
 -----------
 
 Fast, offline. Checks the `print` and `facilities` commands, the
-`-B|--balancing-authority` and `-I|--interconnection` selections, the CSV
+`-B|--balancing-authority` and `-I|--interconnection` selections, the
+`-L|--loadshape` file (one county, one column per county, region
+selection of columns, bad files), the CSV
 and table formats, and the one-line error message and exit code.
 
 	pytest datacenters/_test/test_cli.py

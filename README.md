@@ -106,6 +106,12 @@ outputs
     VA,Loudoun,77.0,77.0,77.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     VA,Prince William,586.0,586.0,586.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 
+Roll out the loads with a load shape from a CSV file (a date/time column
+and one column of multipliers); without `-C`, there is one column per
+county, named `COUNTY_ST`:
+
+    datacenters print -S VA -B PJM -y 2028 -L shape.csv
+
 ## Python
 
     from datacenters import Datacenters
@@ -113,18 +119,17 @@ outputs
 
 outputs
 
-                             TN
-                         Shelby
-    elec_baseload_MW     1692.8
-    elec_net_MW          1692.8
-    elec_total_MW        1692.8
-    nonelec_baseload_MW     0.0
-    nonelec_total_MW        0.0
-    elec_heating_MW         0.0
-    elec_cooling_MW         0.0
-    elec_dg_MW              0.0
-    nonelec_heating_MW      0.0
-    nonelec_cooling_MW      0.0
+                         Shelby_TN
+    elec_baseload_MW        1692.8
+    elec_net_MW             1692.8
+    elec_total_MW           1692.8
+    nonelec_baseload_MW        0.0
+    nonelec_total_MW           0.0
+    elec_heating_MW            0.0
+    elec_cooling_MW            0.0
+    elec_dg_MW                 0.0
+    nonelec_heating_MW         0.0
+    nonelec_cooling_MW         0.0
 
 Roll out the load of one county with a load shape (a one-column frame with
 a date/time index, or a dict of `shape`, `start`, `end`, and `freq`, as in
@@ -147,7 +152,9 @@ outputs
     2028-07-01 02:00:00+00:00            2327.6       2327.6         2327.6
     2028-07-01 03:00:00+00:00            2116.0       2116.0         2116.0
 
-The package provides no data center load shape; the caller supplies it.
+Without a county, the result has one `elec_total_MW` column per county,
+named `COUNTY_ST` (e.g., `Shelby_TN`). The package provides no data center
+load shape; the caller supplies it.
 
 ## Acknowledgments
 
