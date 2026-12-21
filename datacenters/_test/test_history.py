@@ -38,3 +38,35 @@ def test_cooling_check(capsys):
     """The curated cooling types are valid and cited"""
     assert _cooling.main() == 0
     assert "have a curated cooling type" in capsys.readouterr().out
+
+import pytest
+
+def _source(tmp_path,facilities,timelines):
+    """Write a synthetic Epoch AI folder"""
+    source = tmp_path / "source"
+    source.mkdir(exist_ok=True)
+    pd.DataFrame(facilities).to_csv(source / "data_centers.csv",index=False)
+    pd.DataFrame(timelines).to_csv(source / "data_center_timelines.csv",index=False)
+    return source
+
+TIMELINE = {"Data center":["Colossus 1"],"Date":["2025-01-01"],"IT power (MW)":[150]}
+
+@pytest.mark.parametrize("facilities,timelines,message",[
+    ({"Name":["Colossus 1"],"Country":["USA"]},TIMELINE,"Country values are ['USA']"),
+    ({"Name":["Colossus One"]},TIMELINE,"'Name' values are ['Colossus One']"),
+    ({"Name":["Colossus 1"]},{"Data center":["Colossus 1"],"Date":["2025-01-01"],
+        "IT Power (MW)":[150]},"no column(s) ['IT power (MW)']"),
+    ({"Name":["Colossus 1"]},{"Data center":["Colossus 1"],"Date":["2025-01-01"],
+        "IT power (MW)":[50]},"no facility is listed in any year"),
+    ])
+def test_history_writes_nothing_on_bad_source(tmp_path,facilities,timelines,message):
+    """A download that yields no facility is an error, and no file is written"""
+    output = tmp_path / "output"
+    output.mkdir()
+    (output / "us_2026.csv").write_text("kept\n")
+    source = _source(tmp_path,facilities,timelines)
+    with pytest.raises(RuntimeError,match=message.replace("(","\\(").replace(")","\\)").replace("[","\\[").replace("]","\\]")):
+        _history.main(["--source",str(source),"--years","2025","2026",
+            "--retrieved","2026-12-21","--output",str(output)])
+    assert (output / "us_2026.csv").read_text() == "kept\n"
+    assert not (output / "us_2025.csv").exists()
