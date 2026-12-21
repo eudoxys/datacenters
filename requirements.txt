@@ -1,6 +1,8 @@
 # third-party packages (unpinned unless a pin is needed)
+numpy
 pandas
 requests
 
 # sibling Eudoxys packages
 fips @ git+https://github.com/eudoxys/fips
+weather @ git+https://github.com/eudoxys/weather

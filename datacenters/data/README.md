@@ -62,9 +62,10 @@ license does not apply to these data files.
   year (72 rows). Columns: `Epoch AI Name` (key into the Epoch AI data),
   `Data Center`, `Owner`, `Location`, `Latitude`, `Longitude`, `FIPS`
   (copied into the yearly files), `Coordinates` (where the coordinates
-  come from), and
+  come from),
   `Remarks` (notes from the first `us_2026.csv`, not copied into the yearly
-  files because they describe 2026).
+  files because they describe 2026), and `Cooling` and `Cooling Source`
+  (see below).
 
 `FIPS` in `facilities.csv` is filled in by `python3 -m datacenters._geocode`
 from the coordinates (US Census Bureau geocoder, benchmark and vintage
@@ -88,6 +89,33 @@ The yearly files have these columns, in this order:
 | `Planned Final Power MW` | Highest IT power in the timeline (MW), if above current; else blank |
 | `Expected Completion Year` | Year of the first record at that power; blank with no planned power |
 | `Notes` | The date of the Epoch AI record used, or the date tracking began |
+| `Facility Power MW` | Epoch AI total facility power (`Power (MW)`: IT power times Epoch AI's peak PUE) of the same record (MW), or blank |
+| `Planned Facility Power MW` | Epoch AI total facility power of the record that reaches the planned IT power (MW), or blank |
+
+The two facility power columns were added to `_history.py` for the cooling
+load (#8, `DESIGN.md` decision 6). The checked-in files predate that
+change and do not have them yet: they are filled in the next time the
+files are regenerated from an Epoch AI download. Until then
+`Datacenters.facilities` uses Epoch AI's default peak PUE (1.2 for
+hyperscalers, 1.4 for other operators).
+
+### Cooling types in `facilities.csv`
+
+`facilities.csv` also has two curated columns, filled by hand and checked
+by `python3 -m datacenters._cooling`:
+
+- `Cooling` - cooling type, a key of `datacenters.cooling.COOLING_TYPES`
+  (the nine systems of LBNL 2024 Table 4.2), or empty when unknown. A
+  facility with no type takes the type of the nearest facility with one
+  (`DESIGN.md` decision 5c).
+- `Cooling Source` - the citation for the type: an operator statement, or
+  an Epoch AI satellite note.
+
+Curated 2026-12-21: 20 of 72 facilities. Liquid-cooled sites whose
+facility water class is not published are recorded as W45
+(`liquid_dry_cooler`), and this is noted in `Cooling Source`. Three of the
+sources (Meta, QTS, Google's 2012 cooling-tower note) are fleet statements,
+not site-specific ones; `Cooling Source` says so.
 
 ## Method
 

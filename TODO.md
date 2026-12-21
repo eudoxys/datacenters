@@ -6,7 +6,11 @@
 
 - [x] Review notebook by BA, state, county, and year (see `datacenters/_review/README.md`)
 
-- [ ] Weather-dependent cooling load, #8 part 2 (design in `DESIGN.md`, draft)
+- [x] Weather-dependent cooling load, #8 part 2 (see `datacenters.cooling` and `DESIGN.md`)
+
+- [ ] Regenerate the inventories with Epoch AI facility power (`python3 -m datacenters._history`)
+
+- [ ] Curate cooling types for more facilities, starting with Google's sites (`datacenters/_validate/README.md`)
 
 - [ ] First release (`26.12.0` or later) after repository settings: GitHub Pages from Actions, delete branches on merge
 

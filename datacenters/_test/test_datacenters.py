@@ -33,7 +33,7 @@ def test_facility_regions():
 def test_invariants():
     """Electric columns are equal and nonnegative; the others are zero"""
     for year in (2026,2027,2028,2035):
-        data = Datacenters(year=year)
+        data = Datacenters(year=year,weather=False)
         assert (data["elec_total_MW"] >= 0).all()
         assert (data["elec_baseload_MW"] == data["elec_total_MW"]).all()
         assert (data["elec_net_MW"] == data["elec_total_MW"]).all()
@@ -43,7 +43,7 @@ def test_totals():
     """County totals add up to the facility loads"""
     for year,load_factor in [(2026,1.0),(2028,0.6)]:
         facilities = Datacenters.facilities(year,load_factor)
-        data = Datacenters(year=year,load_factor=load_factor)
+        data = Datacenters(year=year,load_factor=load_factor,weather=False)
         assert data["elec_total_MW"].sum() == pytest.approx(facilities["elec_total_MW"].sum())
         assert facilities["elec_total_MW"].sum() == pytest.approx(load_factor*sum(
             Datacenters.load_MW(x,y,z,year) for x,y,z in facilities[[
@@ -107,8 +107,8 @@ SHAPE = [0.9,1.0,1.1,1.0]
 def test_loadshape_frame():
     """A frame load shape multiplies the county load at each date/time"""
     index = pd.date_range(start="2028-07-01 00:00:00+0000",periods=4,freq="1h")
-    flat = Datacenters("TN","Shelby",year=2028,load_factor=0.8).iloc[:,0]
-    data = Datacenters("TN","Shelby",year=2028,load_factor=0.8,
+    flat = Datacenters("TN","Shelby",year=2028,load_factor=0.8,weather=False).iloc[:,0]
+    data = Datacenters("TN","Shelby",year=2028,load_factor=0.8,weather=False,
         loadshape=pd.DataFrame(data=SHAPE,index=index))
     assert list(data.columns) == Datacenters.COLUMNS
     assert data.index.equals(index)
@@ -127,8 +127,8 @@ def test_loadshape_frame_column_name():
 
 def test_loadshape_dict():
     """A dict load shape is repeated and truncated over the date/time index"""
-    flat = Datacenters("TN","Shelby",year=2028).loc["elec_total_MW"].iloc[0]
-    data = Datacenters("TN","Shelby",year=2028,loadshape={
+    flat = Datacenters("TN","Shelby",year=2028,weather=False).loc["elec_total_MW"].iloc[0]
+    data = Datacenters("TN","Shelby",year=2028,weather=False,loadshape={
         "shape":SHAPE,
         "start":"2028-07-01 00:00:00+0000",
         "end":"2028-07-02 00:00:00+0000",
@@ -140,8 +140,8 @@ def test_loadshape_dict():
 
 def test_loadshape_flat_matches():
     """A flat load shape gives the flat county load in every row"""
-    flat = Datacenters("TN","Shelby",year=2030).iloc[:,0]
-    data = Datacenters("TN","Shelby",year=2030,loadshape={
+    flat = Datacenters("TN","Shelby",year=2030,weather=False).iloc[:,0]
+    data = Datacenters("TN","Shelby",year=2030,weather=False,loadshape={
         "shape":[1.0],"start":"2030-01-01","end":"2030-12-31 23:00","freq":"1h"})
     assert len(data) == 8760
     assert (data == flat).all().all()
@@ -164,8 +164,8 @@ def test_loadshape_counties(state):
     """Without a county, a load shape gives one elec_total_MW column per county"""
     loadshape = {"shape":SHAPE,"start":"2028-07-01 00:00:00+0000",
         "end":"2028-07-01 05:00:00+0000","freq":"1h"}
-    flat = Datacenters(state,year=2028)["elec_total_MW"]
-    data = Datacenters(state,year=2028,loadshape=loadshape)
+    flat = Datacenters(state,year=2028,weather=False)["elec_total_MW"]
+    data = Datacenters(state,year=2028,weather=False,loadshape=loadshape)
     places = flat.index if state is None else [(state,x) for x in flat.index]
     assert list(data.columns) == [Datacenters.column_name(x,y) for x,y in places]
     assert len(data) == 6
@@ -236,3 +236,163 @@ def test_inventory_fips(year):
     inventory = pd.read_csv(path,dtype={"FIPS":str})
     assert inventory["FIPS"].notna().all()
     assert set(inventory["FIPS"]) <= set(Counties()["FIPS"])
+
+# weather-dependent cooling load (DESIGN.md; synthetic weather from conftest.py)
+
+from datacenters import cooling
+
+def test_cooling_invariants():
+    """With weather: total = net = baseload + cooling, cooling >= 0, others zero"""
+    data = Datacenters(year=2028)
+    assert list(data.columns) == Datacenters.COLUMNS
+    assert (data["elec_cooling_MW"] >= 0).all()
+    assert data["elec_total_MW"].values == pytest.approx(
+        (data["elec_baseload_MW"] + data["elec_cooling_MW"]).values)
+    assert (data["elec_net_MW"] == data["elec_total_MW"]).all()
+    others = [x for x in ZERO_COLUMNS if x != "elec_cooling_MW"]
+    assert (data[others] == 0).all().all()
+    assert data.attrs["weather_year"] == cooling.NSRDB_LATEST_YEAR
+
+def test_cooling_shapes():
+    """Without a load shape, the frames keep the IT-only shapes"""
+    for args in [(),("TX",),("TN","Shelby")]:
+        with_weather = Datacenters(*args,year=2028)
+        without = Datacenters(*args,year=2028,weather=False)
+        assert with_weather.shape == without.shape
+        assert with_weather.index.equals(without.index)
+
+def test_cooling_baseload():
+    """Baseload is IT load times 1 + fixed overhead of each facility"""
+    facilities = Datacenters.facilities(2028,weather=False)
+    data = Datacenters(year=2028)
+    expected = (facilities["elec_total_MW"]
+        * (1 + facilities["operator"].map(cooling.OVERHEAD_PU))).sum()
+    assert data["elec_baseload_MW"].sum() == pytest.approx(expected)
+
+def test_cooling_annual_pue():
+    """A county's total over its IT load is the IT-weighted annual PUE"""
+    facilities = Datacenters.facilities(2028)
+    shelby = facilities[(facilities["state"]=="TN")&(facilities["county"]=="Shelby")]
+    load = Datacenters("TN","Shelby",year=2028).loc["elec_total_MW"].iloc[0]
+    assert load == pytest.approx((shelby["elec_total_MW"]*shelby["annual_pue"]).sum())
+    assert (facilities["annual_pue"] >= 1).all()
+    assert (facilities["annual_pue"] <= facilities["peak_pue"] + 1e-12).all()
+
+def test_cooling_load_factor_it_only():
+    """The load factor scales IT load, so the total scales with it"""
+    one = Datacenters("TN","Shelby",year=2028).iloc[:,0]
+    half = Datacenters("TN","Shelby",year=2028,load_factor=0.5).iloc[:,0]
+    assert half.values == pytest.approx(0.5 * one.values)
+
+def test_cooling_hourly_county():
+    """A flat load shape gives hourly loads whose mean is the annual average"""
+    loadshape = {"shape":[1.0],"start":"2028-01-01 00:00:00+0000",
+        "end":"2028-12-31 23:00:00+0000","freq":"1h"}
+    hourly = Datacenters("TN","Shelby",year=2028,loadshape=loadshape)
+    annual = Datacenters("TN","Shelby",year=2028).iloc[:,0]
+    assert len(hourly) == 8784
+    assert list(hourly.columns) == Datacenters.COLUMNS
+    for column in ("elec_baseload_MW","elec_cooling_MW","elec_total_MW"):
+        assert hourly[column].mean() == pytest.approx(annual[column])
+    assert hourly["elec_cooling_MW"].std() > 0
+    assert (hourly["elec_baseload_MW"] == hourly["elec_baseload_MW"].iloc[0]).all()
+
+def test_cooling_hourly_counties():
+    """Without a county, each column is that county's hourly total"""
+    loadshape = {"shape":SHAPE,"start":"2028-07-01 00:00:00+0000",
+        "end":"2028-07-01 23:00:00+0000","freq":"1h"}
+    data = Datacenters("TX",year=2028,loadshape=loadshape)
+    one = Datacenters("TX","Milam",year=2028,loadshape=loadshape)
+    assert data["Milam_TX"].values == pytest.approx(one["elec_total_MW"].values)
+
+def test_cooling_loadshape_scales_it():
+    """The load shape multiplies IT load; cooling follows each hour's weather"""
+    index = pd.date_range("2028-07-01 00:00:00+0000",periods=4,freq="1h")
+    flat = Datacenters("TN","Shelby",year=2028,loadshape=pd.DataFrame({0:[1.0]*4},index=index))
+    shaped = Datacenters("TN","Shelby",year=2028,loadshape=pd.DataFrame({0:SHAPE},index=index))
+    assert shaped["elec_total_MW"].values == pytest.approx(flat["elec_total_MW"].values*SHAPE)
+
+def test_cooling_caller_weather(tmp_path):
+    """Caller weather from a frame, a file, or a dict by county"""
+    weather = cooling.get_weather("TN","Shelby",2024).copy()
+    weather["temperature_degF"] += 15
+    path = tmp_path / "hot.csv"
+    weather.to_csv(path)
+    base = Datacenters("TN","Shelby",year=2028).iloc[:,0]
+    frame = Datacenters("TN","Shelby",year=2028,weather=weather).iloc[:,0]
+    assert frame["elec_cooling_MW"] > base["elec_cooling_MW"]
+    assert frame["elec_baseload_MW"] == pytest.approx(base["elec_baseload_MW"])
+    assert Datacenters("TN","Shelby",year=2028,weather=str(path)).iloc[:,0].values \
+        == pytest.approx(frame.values)
+    assert Datacenters("TN","Shelby",year=2028,weather={"Shelby_TN":weather}).iloc[:,0].values \
+        == pytest.approx(frame.values)
+    assert Datacenters("TN","Shelby",year=2028,weather=weather).attrs["weather_year"] is None
+
+def test_cooling_reference_and_year():
+    """Reference weather and a weather year give the year in attrs"""
+    assert Datacenters("TN","Shelby",year=2028,weather="reference").attrs["weather_year"] is None
+    data = Datacenters("TN","Shelby",year=2028,weather=2020)
+    assert data.attrs["weather_year"] == 2020
+    assert Datacenters("TN","Shelby",year=2028,weather=False).attrs["weather_year"] is None
+
+@pytest.mark.parametrize("weather",[True,1.5,["x"],{"Nowhere_TN":"x.csv"}])
+def test_cooling_weather_errors(weather):
+    """Invalid weather, or a dict without the selected county, is a ValueError"""
+    with pytest.raises(ValueError):
+        Datacenters("TN","Shelby",year=2028,weather=weather)
+
+def test_cooling_no_weather_without_facilities(monkeypatch):
+    """No weather is read for places without data centers"""
+    def fail(*args):
+        raise AssertionError("weather read")
+    monkeypatch.setattr(cooling,"get_weather",fail)
+    assert (Datacenters("CA","Alameda").iloc[:,0] == 0).all()
+    assert Datacenters("CA").empty
+
+def test_facility_cooling_types():
+    """Curated types are kept; others take the nearest curated facility's type"""
+    facilities = Datacenters.facilities(2028,weather=False)
+    curated = pd.read_csv(Datacenters.FACILITIES,dtype=str,keep_default_na=False)
+    known = curated[curated["Cooling"]!=""].set_index("Data Center")
+    assert set(facilities["cooling"]) <= set(cooling.COOLING_TYPES)
+    for name,row in facilities.iterrows():
+        if name in known.index:
+            assert row["cooling"] == known.loc[name,"Cooling"]
+            assert row["cooling_from"] == ""
+        else:
+            assert row["cooling_from"] in known.index
+            assert row["cooling"] == known.loc[row["cooling_from"],"Cooling"]
+    assert facilities.loc["Google Omaha","cooling_from"] == "Google Council Bluffs (East)"
+
+def test_facility_peak_pue_default():
+    """Without facility power in the inventory, the peak PUE is the class default"""
+    facilities = Datacenters.facilities(2028,weather=False)
+    assert (facilities["peak_pue"] == facilities["operator"].map(cooling.PEAK_PUE)).all()
+
+def test_facility_peak_pue_inventory(tmp_path,monkeypatch):
+    """With facility power, the peak PUE is facility over IT power"""
+    inventory = pd.read_csv(Datacenters.INVENTORY,dtype={"FIPS":str})
+    inventory["Facility Power MW"] = inventory["Current Power MW"] * 1.3
+    inventory["Planned Facility Power MW"] = inventory["Planned Final Power MW"] * 1.25
+    path = tmp_path / "us_2026.csv"
+    inventory.to_csv(path,index=False)
+    monkeypatch.setattr(Datacenters,"INVENTORY",str(path))
+    facilities = Datacenters.facilities(2026,weather=False)
+    running = facilities[(facilities["Current Power MW"] > 0)
+        & ~(facilities["Expected Completion Year"] <= 2026)]
+    assert running["peak_pue"].values == pytest.approx(1.3)
+    later = Datacenters.facilities(2040,weather=False)
+    planned = later[later["Planned Final Power MW"].notna()]
+    assert planned["peak_pue"].values == pytest.approx(1.25)
+
+def test_facility_cooling_errors(tmp_path,monkeypatch):
+    """No known cooling type, or an unknown one, is a RuntimeError"""
+    curated = pd.read_csv(Datacenters.FACILITIES,dtype=str,keep_default_na=False)
+    for values in ("","bogus"):
+        bad = curated.copy()
+        bad["Cooling"] = values
+        path = tmp_path / f"facilities_{values or 'empty'}.csv"
+        bad.to_csv(path,index=False)
+        monkeypatch.setattr(Datacenters,"FACILITIES",str(path))
+        with pytest.raises(RuntimeError):
+            Datacenters.facilities(2028,weather=False)

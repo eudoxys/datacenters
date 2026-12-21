@@ -38,10 +38,12 @@ records $(t_k, P_k)$ (date, IT power in MW) is listed when it has at least
 one record with $t_k \le d$. Then
 
   - current power $P_i(d)$ is the IT power of the latest record with
-    $t_k \le d$;
+    $t_k \le d$, and `Facility Power MW` is that record's total facility
+    power (Epoch AI `Power (MW)`: IT power times Epoch AI's peak PUE);
   - planned final power is $\max_k P_k$ over all records, given only when a
     record after $d$ exceeds $P_i(d)$; its completion year is the year of
-    the first record that reaches it;
+    the first record that reaches it, and `Planned Facility Power MW` is
+    that record's total facility power;
   - the category is `Operational (>75MW current)` when $P_i(d) > 75$, and
     `Under Construction (planned >75MW; current below threshold)` when
     $P_i(d) \le 75$ and $\max_k P_k > 75$; other facilities are not listed.
@@ -90,6 +92,7 @@ COLUMNS = [
     "Category", "Data Center", "Owner", "Location", "Latitude", "Longitude",
     "FIPS", "Current Power MW", "Under Construction / Expanding",
     "Planned Final Power MW", "Expected Completion Year", "Notes",
+    "Facility Power MW", "Planned Facility Power MW",
 ]
 """Columns of the inventory files"""
 
@@ -126,6 +129,8 @@ def read_source(source):
     timelines = timelines[timelines["Data center"].isin(names)].copy()
     timelines["Date"] = pd.to_datetime(timelines["Date"])
     timelines["IT power (MW)"] = timelines["IT power (MW)"].fillna(0.0)
+    if "Power (MW)" not in timelines.columns:
+        timelines["Power (MW)"] = float("nan")
     return timelines
 
 
@@ -158,11 +163,12 @@ def snapshot(timelines, asof):  # pylint: disable=too-many-locals
             category = CONSTRUCTION
         else:
             continue
-        planned = year = ""
+        planned = year = planned_facility = ""
         if expanding:
             first = records[records["IT power (MW)"] >= peak].iloc[0]
             planned = _number(peak)
             year = first["Date"].year
+            planned_facility = _facility(first["Power (MW)"])
         start = records.iloc[0]["Date"].date()
         if current > 0:
             note = f"IT power per Epoch AI record of {last['Date'].date()}"
@@ -175,8 +181,15 @@ def snapshot(timelines, asof):  # pylint: disable=too-many-locals
             "Planned Final Power MW": planned,
             "Expected Completion Year": year,
             "Notes": note,
+            "Facility Power MW": _facility(last["Power (MW)"]),
+            "Planned Facility Power MW": planned_facility,
         }
     return rows
+
+
+def _facility(value):
+    """Format a total facility power, or blank if Epoch AI gives none"""
+    return "" if pd.isna(value) else _number(float(value))
 
 
 def table(rows, facilities):

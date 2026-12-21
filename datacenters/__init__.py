@@ -5,7 +5,7 @@ Syntax
 
     datacenters COMMAND [-h] [-d] [-w] [-S STATE] [-C COUNTY]
                 [-B BALANCING_AUTHORITY] [-I INTERCONNECTION] [-y YEAR]
-                [-l LOAD_FACTOR] [-L LOADSHAPE] [-f {table,csv}]
+                [-l LOAD_FACTOR] [-L LOADSHAPE] [-W WEATHER] [-f {table,csv}]
 
 Positional arguments
 --------------------
@@ -53,6 +53,15 @@ Optional arguments
 
   - `-S|--state STATE`: state abbreviation, e.g., `TX` (default all states)
 
+  - `-W|--weather WEATHER`: weather of the cooling load (`print` and
+    `facilities`): a year (NSRDB actual weather), `reference` (COMstock
+    AMY2018, no key needed), `none` (no cooling: the IT load only), or a
+    CSV file with a date/time column and the columns `temperature_degF`
+    and `humidity_pc`. The default is the NSRDB weather of the year, or
+    of the latest NSRDB year for later years (needs an NSRDB key, see
+    `eudoxys/weather`). With `facilities`, it sets the `annual_pue`
+    column, which `none` leaves out.
+
   - `-w|--warning`: enable warning messages from python
 
   - `-y|--year YEAR`: year of the load (default 2026, the inventory vintage)
@@ -84,16 +93,24 @@ returns a frame that is expected to satisfy:
   2. **Names.** `state` and `county` are the `ST` and `COUNTY` values of
      `fips.Counties`, so the frame aligns with `loads` frames.
 
-  3. **Invariants.** `elec_baseload_MW == elec_net_MW == elec_total_MW >=
-     0`; all other columns are zero.
+  3. **Invariants.** `elec_total_MW == elec_net_MW == elec_baseload_MW +
+     elec_cooling_MW`, with `elec_cooling_MW >= 0`; the other columns are
+     zero. With `weather=False`, `elec_cooling_MW` is zero, so
+     `elec_baseload_MW == elec_net_MW == elec_total_MW`.
 
-  4. **Totals.** The sum of `elec_total_MW` over all counties equals the sum
-     over facilities of `Datacenters.load_MW` times `load_factor`. With a
-     `loadshape`, each row is the county's flat load times the load shape
-     value of that row.
+  4. **Totals.** Let $I$ be the sum over a county's facilities of
+     `Datacenters.load_MW` times `load_factor` (the IT load). Then
+     `elec_baseload_MW` is $\\sum_i I_i (1 + f_i)$ and `elec_total_MW` is
+     $\\sum_i I_i\\,\\mathrm{PUE}_i$, the annual PUE of each facility
+     (`Datacenters.facilities` `annual_pue`) over the hours of `year`
+     (`datacenters.cooling`). With `weather=False`, `elec_total_MW` is $I$.
+     With a `loadshape`, each row multiplies the IT load by the load shape
+     value of that row, and cooling uses the weather of that hour.
 
-  5. **Repeatability.** The result depends only on the arguments and the
-     checked-in inventory; nothing is downloaded or cached.
+  5. **Repeatability.** The result depends only on the arguments, the
+     checked-in inventory, and the weather from `eudoxys/weather`, which
+     is downloaded and cached by that package (nothing is downloaded with
+     `weather=False`, or for counties with no data center).
 
 What is not promised
 --------------------
@@ -115,21 +132,41 @@ What is not promised
     that year, and a facility appears only from its first Epoch AI record,
     which can be later than the start of the site.
 
-  - **Basis**: power is IT power capacity (total facility power is
-    typically 20-50% higher) and a capacity, not an average demand; the
-    default `load_factor` of 1.0 is an assumption.
+  - **Basis**: power is IT power capacity and a capacity, not an average
+    demand; the default `load_factor` of 1.0 is an assumption, and it
+    scales the IT load only (cooling follows from the IT load). The
+    facility load adds modeled overhead and cooling: a piecewise-linear
+    function of one weather driver per cooling type, anchored to a peak
+    PUE (Epoch AI's total facility power over IT power where the inventory
+    has it, else Epoch AI's defaults of 1.2 for hyperscalers and 1.4
+    otherwise), with assumed fixed overhead, minimum cooling, and
+    free-cooling limits (see `datacenters.cooling` for the values and
+    their sources). The model is not fitted to measured PUE; see
+    `datacenters/_validate/README.md` for a comparison with Google's
+    published campus PUE.
+
+  - **Cooling types**: curated for some facilities only (`Cooling` in
+    `datacenters/data/facilities.csv`, with citations); the others take
+    the type of the nearest facility with a curated type, which can differ
+    from their real design.
 
   - **Time**: `Datacenters` uses only the 2026 inventory, so years before
     2026 are rejected; the planned power is assumed
     to be reached as a step in the expected completion year, and facilities
     with no completion year stay at their 2026 power.
 
-  - **Shape**: the load is flat over the year. The `loadshape` argument
-    (in the forms of `loads.industry.Industry`) multiplies that flat
-    load by a shape the caller supplies; the package provides no data
-    center load shape, does not check that a shape averages 1.0, and
-    applies the load of the single `year` given to every row. Computing
-    and weather-dependent cooling load are not separated.
+  - **Shape**: without a `loadshape`, the frames hold annual averages.
+    The `loadshape` argument (in the forms of `loads.industry.Industry`)
+    multiplies the IT load by a shape the caller supplies; the package
+    provides no IT load shape, does not check that a shape averages 1.0,
+    and applies the load of the single `year` given to every row.
+
+  - **Weather**: one point per county (`eudoxys/weather`). Load years from
+    2026 have no actual weather, so the default places the latest NSRDB
+    year (`datacenters.cooling.NSRDB_LATEST_YEAR`) on the load year's
+    calendar by month, day, and hour; reference weather is AMY2018. With
+    weather supplied by the caller, the design condition still comes from
+    the default NSRDB year.
 
   - **Regions**: the balancing authority and interconnection of a
     facility are those of its county, so a facility in a county served by
@@ -148,16 +185,19 @@ What is not promised
 Data
 ----
 
-  - `elec_total_MW`: data center electric load (MW), the reported power of
-    the facilities in the county in the given year times `load_factor`
-    (times the load shape value of the row, with `loadshape`).
+  - `elec_baseload_MW`: IT load (reported IT power in the given year times
+    `load_factor`, times the load shape value of the row with `loadshape`)
+    plus fixed overhead (power distribution and UPS losses) (MW).
 
-  - `elec_baseload_MW`, `elec_net_MW`: equal to `elec_total_MW` (no
-    weather-sensitive load or distributed generation is modeled).
+  - `elec_cooling_MW`: weather-dependent cooling load (MW); zero with
+    `weather=False`.
 
-  - `elec_heating_MW`, `elec_cooling_MW`, `elec_dg_MW`,
-    `nonelec_baseload_MW`, `nonelec_total_MW`, `nonelec_heating_MW`,
-    `nonelec_cooling_MW`: always zero.
+  - `elec_total_MW`, `elec_net_MW`: `elec_baseload_MW` plus
+    `elec_cooling_MW` (no distributed generation is modeled) (MW).
+
+  - `elec_heating_MW`, `elec_dg_MW`, `nonelec_baseload_MW`,
+    `nonelec_total_MW`, `nonelec_heating_MW`, `nonelec_cooling_MW`: always
+    zero.
 
 ```mermaid
 flowchart LR
@@ -165,8 +205,11 @@ flowchart LR
     geocoder[("Census geocoder")] -.->|"python3 -m datacenters._geocode"| facilitiescsv[("data/facilities.csv")]
     facilitiescsv -.-> inventory
     inventory --> facilities["Datacenters.facilities"]
+    facilitiescsv -->|"Cooling"| facilities
     counties[("fips.Counties")] --> facilities
+    weather[("eudoxys/weather")] --> cooling["datacenters.cooling"]
     facilities --> Datacenters --> output["County loads"]
+    cooling --> Datacenters
 ```
 """
 
@@ -178,4 +221,5 @@ except Exception: # pylint: disable=broad-exception-caught
 
 # re-export the public API
 from datacenters.datacenters import Datacenters
+from datacenters.cooling import Cooling
 from datacenters.cli import main

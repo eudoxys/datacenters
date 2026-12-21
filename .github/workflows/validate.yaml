@@ -49,7 +49,13 @@ jobs:
         pylint --fail-under 0 *.py
 
     - name: Run tests
+      env:
+        NSRDB_CREDENTIALS: ${{ secrets.NSRDB_CREDENTIALS }} # as in eudoxys/loads; NSRDB tests skip without it
       run: |
+        if [ -n "$NSRDB_CREDENTIALS" ]; then
+          mkdir -p $HOME/.nsrdb
+          echo "$NSRDB_CREDENTIALS" > $HOME/.nsrdb/credentials.json
+        fi
         # coverage settings are in pyproject.toml ([tool.coverage.*]); informational only
         pytest --durations=10 --cov --cov-report=term --cov-report=xml --cov-report=html
 
