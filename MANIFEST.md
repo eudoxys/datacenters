@@ -58,6 +58,7 @@ Update this file in the same PR that adds, moves, or deletes a file.
 | `requirements.txt` | dependencies | |
 | `Makefile` | `make docs`, `make test` | |
 | `LICENSE` | MIT | |
+| `COPYRIGHT.md` | copyright holders | |
 | `.gitignore` | GitHub Python template | |
 | `.gitattributes` | line endings | |
 | `.github/workflows/*.yaml` | CI: tests, docs, approved-issue check, issue assignment | |

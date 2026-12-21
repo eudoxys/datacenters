@@ -6,18 +6,18 @@
 
 - [ ] First release (`26.12.0` or later) after repository settings: GitHub Pages from Actions, delete branches on merge
 
-# Data
+# Data and model
 
-- [ ] Record the source URL and retrieval date of `datacenters/data/us_2026.csv`
+Tracked as issues:
 
-- [ ] Resolve the county of Meta Hyperion and CoreWeave Helios (coordinates fall outside the reported county)
+- [ ] Record the source of the data center inventory (#3)
 
-- [ ] Put reported power on one basis (IT load or total facility power)
+- [ ] Resolve the county of Meta Hyperion and CoreWeave Helios (#4)
 
-- [ ] Inventory vintages other than 2026, or construction history for earlier years
+- [ ] Put reported data center power on one basis (#5)
 
-# Model
+- [ ] Support years before the 2026 inventory vintage (#6)
 
-- [ ] Load factor and completion ramp from a documented source instead of the 1.0 and step assumptions
+- [ ] Source the data center load factor and completion ramp (#7)
 
-- [ ] Hourly load shape (`loadshape`, as in `loads.industry.Industry`)
+- [ ] Add an hourly load shape to Datacenters (#8)

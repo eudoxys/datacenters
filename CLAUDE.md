@@ -66,13 +66,14 @@ CI (`validate.yaml`) installs non-editable and runs all tests with coverage.
 ## Known rough edges (don't "fix" silently; mention or ask)
 
 - The inventory source URL and retrieval date are not recorded
-  (`datacenters/data/README.md`, `TODO.md`).
+  (`datacenters/data/README.md`, #3).
 - Two facilities geocode to a county other than the one reported (Meta
-  Hyperion, CoreWeave Helios); `us_2026_fips.csv` keeps the geocoded county.
-- Reported power mixes IT load and total facility power; no conversion.
+  Hyperion, CoreWeave Helios); `us_2026_fips.csv` keeps the geocoded county
+  (#4).
+- Reported power mixes IT load and total facility power; no conversion (#5).
 - The default `load_factor` of 1.0 and the step at the completion year are
-  assumptions with no authoritative source.
-- Years before 2026 raise `ValueError` (no construction history).
+  assumptions with no authoritative source (#7).
+- Years before 2026 raise `ValueError` (no construction history; #6).
 
 ## Working rules
 

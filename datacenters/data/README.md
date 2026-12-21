@@ -2,7 +2,7 @@
 
 Source: not recorded. The inventory was added to the repository by David P.
 Chassin on 2026-11-24 (commit `63e8e19`, as `data/us_2026.csv`) without a
-source URL or retrieval date. Recording them is an open item in `TODO.md`.
+source URL or retrieval date. Recording them is issue #3.
 
 ## Files
 
@@ -39,13 +39,13 @@ source URL or retrieval date. Recording them is an open item in `TODO.md`.
 ## Known issues
 
 - Coordinates that locate only a town can put a facility in the wrong
-  county. Two cases are reported, not corrected:
+  county. Two cases are reported, not corrected (issue #4):
   - `Meta Hyperion` ("Holly Ridge, LA") geocodes to Morehouse Parish;
     the site is reported to be in Richland Parish.
   - `CoreWeave Helios` ("Afton, TX") geocodes to Motley County; Afton is
     in Dickens County.
 - Reported power is not on a uniform basis (IT load vs total facility
-  power; see `Notes`).
+  power; see `Notes`; issue #5).
 
 ## Summary
 
