@@ -1,0 +1,54 @@
+Testing
+-------
+
+From the repository root:
+
+	python3.12 -m venv .venv
+	. .venv/bin/activate
+	python3 -m pip install --upgrade pip
+	pip install -e . pytest
+	pytest
+
+Coverage (settings in `pyproject.toml` under `[tool.coverage.*]`):
+
+	pip install pytest-cov
+	pytest --cov --cov-report=term --cov-report=html   # report in htmlcov/
+
+CI runs the tests with coverage; the report for `main` is published at
+https://www.eudoxys.com/datacenters/coverage/. Coverage is informational.
+
+No credentials are needed and nothing is cached. All tests but one use the
+checked-in inventory and run in a few seconds. `test_geocode.py` calls the
+US Census Bureau geocoder once and is marked `network`; skip it offline
+with
+
+	pytest -m "not network"
+
+test_datacenters.py
+-------------------
+
+Fast, offline. Checks the `Datacenters` contract on the checked-in
+inventory: index and columns for all, state, and county selections; state
+and county names match `fips.Counties`; electric columns equal and
+nonnegative and the others zero; county totals add up to the facility
+loads; the completion-year rule and the load factor; empty or zero results
+for places without data centers; `ValueError` for invalid arguments; and
+`RuntimeError` for a stale or invalid `us_2026_fips.csv`.
+
+	pytest datacenters/_test/test_datacenters.py
+
+test_cli.py
+-----------
+
+Fast, offline. Checks the `print` and `facilities` commands, the CSV and
+table formats, and the one-line error message and exit code.
+
+	pytest datacenters/_test/test_cli.py
+
+test_geocode.py
+---------------
+
+Networked (`network` marker). Checks that the Census geocoder puts Memphis
+TN in Shelby County (`47157`).
+
+	pytest datacenters/_test/test_geocode.py

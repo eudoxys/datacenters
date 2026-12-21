@@ -1,0 +1,6 @@
+# third-party packages (unpinned unless a pin is needed)
+pandas
+requests
+
+# sibling Eudoxys packages
+fips @ git+https://github.com/eudoxys/fips
