@@ -2,8 +2,8 @@ r"""@private Generate annual US data center inventories from Epoch AI timelines
 
 Maintenance script that regenerates `datacenters/data/us_YYYY.csv` from the
 Epoch AI download. Run it from the repository root only when refreshing the
-inventories, then run `python3 -m datacenters._geocode` and update
-`datacenters/data/README.md`.
+inventories, after `python3 -m datacenters._geocode` has filled in the FIPS
+code of any new facility, then update `datacenters/data/README.md`.
 
 Syntax
 ------
@@ -46,9 +46,11 @@ one record with $t_k \le d$. Then
     `Under Construction (planned >75MW; current below threshold)` when
     $P_i(d) \le 75$ and $\max_k P_k > 75$; other facilities are not listed.
 
-Names, owners, locations and coordinates come from `data/facilities.csv`, keyed
-by the Epoch AI name. A facility missing from it stops the script with a
-message naming it, so it can be added there.
+Names, owners, locations, coordinates and county FIPS codes come from
+`data/facilities.csv`, keyed by the Epoch AI name. A facility missing from
+it, or without a FIPS code, stops the script with a message naming it, so
+it can be added there (`python3 -m datacenters._geocode` fills in missing
+FIPS codes).
 
 What is not promised
 --------------------
@@ -86,12 +88,13 @@ THRESHOLD_MW = 75
 
 COLUMNS = [
     "Category", "Data Center", "Owner", "Location", "Latitude", "Longitude",
-    "Current Power MW", "Under Construction / Expanding",
+    "FIPS", "Current Power MW", "Under Construction / Expanding",
     "Planned Final Power MW", "Expected Completion Year", "Notes",
 ]
 """Columns of the inventory files"""
 
-DESCRIPTION = ["Data Center", "Owner", "Location", "Latitude", "Longitude"]
+DESCRIPTION = ["Data Center", "Owner", "Location", "Latitude", "Longitude",
+               "FIPS"]
 """Columns taken from `facilities.csv`"""
 
 OPERATIONAL = "Operational (>75MW current)"
@@ -181,6 +184,10 @@ def table(rows, facilities):
     missing = sorted(set(rows) - set(facilities.index))
     if missing:
         raise KeyError(f"add {missing} to facilities.csv")
+    nofips = sorted(x for x in rows if not facilities.loc[x, "FIPS"])
+    if nofips:
+        raise KeyError(f"no FIPS code for {nofips} in facilities.csv; "
+                       "run `python3 -m datacenters._geocode`")
     result = []
     for epoch, row in rows.items():
         described = facilities.loc[epoch, DESCRIPTION].to_dict()
@@ -215,7 +222,8 @@ def main(argv=None):
 
     timelines = read_source(args.source)
     facilities = pd.read_csv(os.path.join(FOLDER, "facilities.csv"),
-                             index_col="Epoch AI Name")
+                             index_col="Epoch AI Name", dtype={"FIPS": str},
+                             keep_default_na=False)
     retrieved = datetime.date.fromisoformat(args.retrieved)
 
     for year in range(args.years[0], args.years[1] + 1):

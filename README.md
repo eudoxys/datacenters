@@ -52,13 +52,16 @@ the Coverage badge above.
 ## Update the inventory
 
 The yearly inventories `datacenters/data/us_YYYY.csv` are generated from the
-Epoch AI *AI data centers* download. Regenerate them, then the county FIPS
-codes, and update [`datacenters/data/README.md`](datacenters/data/README.md):
+Epoch AI *AI data centers* download. Regenerate them and update
+[`datacenters/data/README.md`](datacenters/data/README.md):
 
     python3 -m datacenters._history --retrieved YYYY-MM-DD
-    python3 -m datacenters._geocode
 
-Add any facility the first command names to `datacenters/data/facilities.csv`.
+If it names a facility that is not yet in `datacenters/data/facilities.csv`,
+add a row for it with the `FIPS` cell empty, fill in the county code from
+the coordinates, and run the first command again:
+
+    python3 -m datacenters._geocode
 
 Nothing is cached.
 

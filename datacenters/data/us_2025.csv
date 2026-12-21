@@ -1,72 +1,72 @@
-Category,Data Center,Owner,Location,Latitude,Longitude,Current Power MW,Under Construction / Expanding,Planned Final Power MW,Expected Completion Year,Notes
-Operational (>75MW current),Anthropic-Amazon New Carlisle (Project Rainier),Amazon,"New Carlisle, IN",41.7014,-86.4881,626,Yes,1925,2028,IT power per Epoch AI record of 2025-12-23
-Operational (>75MW current),Colossus 1,xAI (SpaceXAI),"Memphis, TN",35.1495,-90.049,340,No,,,IT power per Epoch AI record of 2025-11-07
-Operational (>75MW current),Google New Albany,Google,"New Albany, OH",40.0817,-82.8071,333,No,,,IT power per Epoch AI record of 2025-10-14
-Operational (>75MW current),Microsoft Fairwater Atlanta,Microsoft,"Fayetteville, GA",33.4487,-84.4549,321,Yes,636,2026,IT power per Epoch AI record of 2025-10-14
-Operational (>75MW current),Meta Prometheus,Meta,"New Albany, OH",40.0817,-82.8071,306,Yes,1421,2027,IT power per Epoch AI record of 2025-10-14
-Operational (>75MW current),Amazon Madison Mega Site (Project Rainier),Amazon,"Canton, MS",32.6134,-90.0362,284,Yes,683,2028,IT power per Epoch AI record of 2025-10-04
-Operational (>75MW current),Colossus 2,xAI (SpaceXAI),"Memphis, TN",35.1495,-90.049,239,Yes,1776,2027,IT power per Epoch AI record of 2025-10-19
-Operational (>75MW current),QTS Richmond 1,QTS,"Sandston, VA",37.5238,-77.2144,238,No,,,IT power per Epoch AI record of 2025-12-31
-Operational (>75MW current),Google Papillion,Google,"Papillion, NE",41.1544,-96.0428,237,No,,,IT power per Epoch AI record of 2025-11-03
-Operational (>75MW current),Google Columbus,Google,"Columbus, OH",39.9612,-82.9988,216,Yes,386,2027,IT power per Epoch AI record of 2025-10-01
-Operational (>75MW current),OpenAI Stargate Abilene,Oracle,"Abilene, TX",32.4487,-99.7331,206,Yes,824,2026,IT power per Epoch AI record of 2025-12-24
-Operational (>75MW current),Microsoft Goodyear (PHX-10/11),Microsoft,"Goodyear, AZ",33.4353,-112.3576,202,No,,,IT power per Epoch AI record of 2025-11-12
-Operational (>75MW current),Microsoft Project Osmium,Microsoft,"Cumming, IA",41.4478,-93.7616,190,No,,,IT power per Epoch AI record of 2025-10-08
-Operational (>75MW current),Meta-QTS Hillsboro 2,QTS / Meta,"Hillsboro, OR",45.5228,-122.9898,180,No,,,IT power per Epoch AI record of 2025-04-14
-Operational (>75MW current),Google Bristow,Google,"Bristow, VA",38.7204,-77.5364,174,Yes,238,2026,IT power per Epoch AI record of 2025-04-29
-Operational (>75MW current),Google Storey County,Google,"Storey County, NV",39.4021,-119.554,161,Yes,300,2027,IT power per Epoch AI record of 2025-09-28
-Operational (>75MW current),Google Omaha,Google,"Omaha, NE",41.2565,-95.9345,158,Yes,395,2028,IT power per Epoch AI record of 2025-10-21
-Operational (>75MW current),Google Council Bluffs (East),Google,"Council Bluffs, IA",41.2619,-95.8608,158,Yes,237,2026,IT power per Epoch AI record of 2025-07-19
-Operational (>75MW current),Meta Temple,Meta,"Temple, TX",31.0982,-97.3428,152,Yes,178,2026,IT power per Epoch AI record of 2025-12-09
-Operational (>75MW current),QTS Richmond 2,QTS,"Sandston, VA",37.5238,-77.2144,144,Yes,180,2026,IT power per Epoch AI record of 2025-12-31
-Operational (>75MW current),Google Lancaster,Google,"Lancaster, OH",39.7139,-82.5993,137,No,,,IT power per Epoch AI record of 2025-10-31
-Operational (>75MW current),Meta Eagle Mountain,Meta,"Eagle Mountain, UT",40.3147,-112.0119,133,No,,,IT power per Epoch AI record of 2025-12-07
-Operational (>75MW current),AWS New Albany,Amazon,"New Albany, OH",40.0817,-82.8071,113,Yes,338,2027,IT power per Epoch AI record of 2024-12-01
-Operational (>75MW current),Google Mesa,Google,"Mesa, AZ",33.4152,-111.8315,90,Yes,183,2026,IT power per Epoch AI record of 2025-09-07
-Operational (>75MW current),STACK Infrastructure NVA02,STACK Infrastructure,"Manassas, VA",38.7498,-77.5358,85,Yes,348,2028,IT power per Epoch AI record of 2024-10-01
-Operational (>75MW current),Google Red Oak,Google,"Red Oak, TX",32.5085,-96.8083,77,Yes,154,2026,IT power per Epoch AI record of 2025-08-25
-Operational (>75MW current),Google The Dalles,Google,"The Dalles, OR",45.5946,-121.1787,77,Yes,154,2026,IT power per Epoch AI record of 2025-03-07
-Under Construction (planned >75MW; current below threshold),CoreWeave Ellendale ND,CoreWeave,"Ellendale, ND",46.0061,-98.5687,68,Yes,400,2027,IT power per Epoch AI record of 2025-11-24
-Under Construction (planned >75MW; current below threshold),CoreWeave Denton TX,CoreWeave,"Denton, TX",33.2148,-97.1331,67,Yes,282,2027,IT power per Epoch AI record of 2025-12-31
-Under Construction (planned >75MW; current below threshold),Google Pryor (North),Google,"Pryor, OK",36.2997,-95.3113,53,Yes,368,2026,IT power per Epoch AI record of 2025-10-19
-Under Construction (planned >75MW; current below threshold),AWS Berwick,Amazon,"Berwick, PA",41.055,-76.251,47,Yes,169,2027,IT power per Epoch AI record of 2025-09-09
-Under Construction (planned >75MW; current below threshold),CoreWeave Chester VA,CoreWeave,"Chester, VA",37.3617,-77.3253,27,Yes,113,2027,IT power per Epoch AI record of 2025-01-22
-Under Construction (planned >75MW; current below threshold),Microsoft Fairwater Wisconsin,Microsoft,"Mount Pleasant, WI",42.7178,-87.8834,0,Yes,2347,2030,Tracked by Epoch AI since 2023-07-14; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Hyperion,Meta,"Holly Ridge, LA",32.6304,-91.8296,0,Yes,2064,2029,Tracked by Epoch AI since 2024-12-20; no IT power yet
-Under Construction (planned >75MW; current below threshold),OpenAI Stargate New Mexico,Oracle,"Dona Ana County, NM",32.3199,-106.7637,0,Yes,1750,2028,Tracked by Epoch AI since 2025-10-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),OpenAI Stargate Shackelford County (Frontier),Oracle,"Shackelford County, TX",32.7357,-99.3505,0,Yes,1400,2028,Tracked by Epoch AI since 2025-08-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),QTS Cedar Rapids,QTS,"Fairfax, IA",41.9339,-91.7893,0,Yes,1133,2027,Tracked by Epoch AI since 2024-12-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Goodnight,Google,"Claude, TX",35.1074,-101.3629,0,Yes,1006,2027,Tracked by Epoch AI since 2025-05-19; no IT power yet
-Under Construction (planned >75MW; current below threshold),OpenAI Stargate Michigan (The Barn),Oracle,"Saline Township, MI",42.1573,-83.783,0,Yes,988,2028,Tracked by Epoch AI since 2025-12-04; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Fort Wayne,Google,"Fort Wayne, IN",41.0312,-85.0578,0,Yes,863,2028,Tracked by Epoch AI since 2024-03-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),OpenAI Stargate Milam County,Softbank (SB Energy),"Milam County, TX",30.7735,-96.9877,0,Yes,857,2028,Tracked by Epoch AI since 2025-09-27; no IT power yet
-Under Construction (planned >75MW; current below threshold),Amazon Ridgeland (Project Rainier),Amazon,"Ridgeland, MS",32.4304,-90.1301,0,Yes,840,2028,Tracked by Epoch AI since 2024-02-24; no IT power yet
-Under Construction (planned >75MW; current below threshold),Crusoe Abilene Expansion,Microsoft,"Abilene, TX",32.4487,-99.7331,0,Yes,672,2027,Tracked by Epoch AI since 2025-11-02; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Cedar Rapids,Google,"Cedar Rapids, IA",41.9779,-91.6656,0,Yes,582,2029,Tracked by Epoch AI since 2024-05-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),CoreWeave Helios,CoreWeave (Galaxy),"Afton, TX",33.9662,-100.8629,0,Yes,528,2029,Tracked by Epoch AI since 2025-05-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Bowling Green,Meta,"Bowling Green, OH",41.4583,-83.6362,0,Yes,422,2028,Tracked by Epoch AI since 2024-11-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Anthropic Lake Mariner,AI XPV Platform,"Barker, NY",43.3489,-78.6034,0,Yes,378,2027,Tracked by Epoch AI since 2025-06-11; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Montgomery,Meta,"Montgomery, AL",32.3792,-86.3077,0,Yes,358,2027,Tracked by Epoch AI since 2024-03-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),QTS Eagle Mountain,QTS,"Eagle Mountain, UT",40.3143,-112.0117,0,Yes,304,2027,Tracked by Epoch AI since 2024-04-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Lincoln,Google,"Lincoln, NE",40.8136,-96.7026,0,Yes,283,2027,Tracked by Epoch AI since 2023-06-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Anthropic River Bend,AI XPV Platform,"St. Francisville, LA",30.7842,-91.3764,0,Yes,245,2027,Tracked by Epoch AI since 2025-09-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),QTS Richmond 3,QTS,"Sandston, VA",37.5238,-77.2144,0,Yes,240,2027,Tracked by Epoch AI since 2024-04-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Stream Phoenix,Stream,"Goodyear, AZ",33.4793,-112.3593,0,Yes,220,2030,Tracked by Epoch AI since 2023-08-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Los Lunas,Meta,"Los Lunas, NM",34.8009,-106.7887,0,Yes,218,2028,Tracked by Epoch AI since 2024-07-24; no IT power yet
-Under Construction (planned >75MW; current below threshold),OpenAI Stargate Lordstown,Softbank / Foxconn JV,"Lordstown, OH",41.1798,-80.8484,0,Yes,214,2027,Tracked by Epoch AI since 2025-10-12; no IT power yet
-Under Construction (planned >75MW; current below threshold),Anthropic Barber Lake,Cipher Mining,"Colorado City, TX (Mitchell County)",32.3868,-100.8656,0,Yes,207,2027,Tracked by Epoch AI since 2025-09-18; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Cheyenne,Meta,"Cheyenne, WY",41.14,-104.8202,0,Yes,207,2027,Tracked by Epoch AI since 2024-05-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Jeffersonville,Meta,"Jeffersonville, IN",38.2773,-85.7372,0,Yes,178,2026,Tracked by Epoch AI since 2024-02-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Rosemount,Meta,"Rosemount, MN",44.7394,-93.1258,0,Yes,178,2026,Tracked by Epoch AI since 2024-02-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Anthropic Abernathy,AI XPV Platform,"Abernathy, TX",33.8762,-101.8518,0,Yes,168,2026,Tracked by Epoch AI since 2025-12-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),CoreWeave Muskogee OK,CoreWeave / Core Scientific,"Muskogee, OK",35.7479,-95.3697,0,Yes,153,2027,Tracked by Epoch AI since 2024-11-18; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Kuna,Meta,"Kuna, ID",43.4918,-116.4202,0,Yes,152,2026,Tracked by Epoch AI since 2022-07-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Huntsville,Meta,"Toney, AL",34.8093,-86.7397,0,Yes,146,2026,Tracked by Epoch AI since 2021-12-13; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Aiken,Meta,"Trenton, SC",33.7482,-81.8365,0,Yes,129,2026,Tracked by Epoch AI since 2024-03-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Vantage TX1,Vantage,"San Antonio, TX",29.4167,-98.7886,0,Yes,128,2027,Tracked by Epoch AI since 2023-12-15; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Kansas City East,Google,"Kansas City, MO",39.0997,-94.5786,0,Yes,105,2026,Tracked by Epoch AI since 2023-12-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Midlothian,Google,"Midlothian, TX",32.4823,-96.9944,0,Yes,103,2026,Tracked by Epoch AI since 2023-11-28; no IT power yet
-Under Construction (planned >75MW; current below threshold),CoreWeave Lancaster Greenfield site,CoreWeave,"Lancaster, PA",40.0487,-76.2561,0,Yes,92,2027,Tracked by Epoch AI since 2025-07-15; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Gallatin,Meta,"Gallatin, TN",36.3815,-86.467,0,Yes,87,2026,Tracked by Epoch AI since 2023-09-11; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Sarpy,Meta,"Springfield, NE",41.1036,-96.1479,0,Yes,80,2026,Tracked by Epoch AI since 2024-08-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Arcola,Google,"Sterling, VA",39.0087,-77.4291,0,Yes,77,2026,Tracked by Epoch AI since 2024-10-01; no IT power yet
+Category,Data Center,Owner,Location,Latitude,Longitude,FIPS,Current Power MW,Under Construction / Expanding,Planned Final Power MW,Expected Completion Year,Notes
+Operational (>75MW current),Anthropic-Amazon New Carlisle (Project Rainier),Amazon,"New Carlisle, IN",41.7014,-86.4881,18141,626,Yes,1925,2028,IT power per Epoch AI record of 2025-12-23
+Operational (>75MW current),Colossus 1,xAI (SpaceXAI),"Memphis, TN",35.1495,-90.049,47157,340,No,,,IT power per Epoch AI record of 2025-11-07
+Operational (>75MW current),Google New Albany,Google,"New Albany, OH",40.0817,-82.8071,39049,333,No,,,IT power per Epoch AI record of 2025-10-14
+Operational (>75MW current),Microsoft Fairwater Atlanta,Microsoft,"Fayetteville, GA",33.4487,-84.4549,13113,321,Yes,636,2026,IT power per Epoch AI record of 2025-10-14
+Operational (>75MW current),Meta Prometheus,Meta,"New Albany, OH",40.0817,-82.8071,39049,306,Yes,1421,2027,IT power per Epoch AI record of 2025-10-14
+Operational (>75MW current),Amazon Madison Mega Site (Project Rainier),Amazon,"Canton, MS",32.6134,-90.0362,28089,284,Yes,683,2028,IT power per Epoch AI record of 2025-10-04
+Operational (>75MW current),Colossus 2,xAI (SpaceXAI),"Memphis, TN",35.1495,-90.049,47157,239,Yes,1776,2027,IT power per Epoch AI record of 2025-10-19
+Operational (>75MW current),QTS Richmond 1,QTS,"Sandston, VA",37.5238,-77.2144,51087,238,No,,,IT power per Epoch AI record of 2025-12-31
+Operational (>75MW current),Google Papillion,Google,"Papillion, NE",41.1544,-96.0428,31153,237,No,,,IT power per Epoch AI record of 2025-11-03
+Operational (>75MW current),Google Columbus,Google,"Columbus, OH",39.9612,-82.9988,39049,216,Yes,386,2027,IT power per Epoch AI record of 2025-10-01
+Operational (>75MW current),OpenAI Stargate Abilene,Oracle,"Abilene, TX",32.4487,-99.7331,48441,206,Yes,824,2026,IT power per Epoch AI record of 2025-12-24
+Operational (>75MW current),Microsoft Goodyear (PHX-10/11),Microsoft,"Goodyear, AZ",33.4353,-112.3576,04013,202,No,,,IT power per Epoch AI record of 2025-11-12
+Operational (>75MW current),Microsoft Project Osmium,Microsoft,"Cumming, IA",41.4478,-93.7616,19181,190,No,,,IT power per Epoch AI record of 2025-10-08
+Operational (>75MW current),Meta-QTS Hillsboro 2,QTS / Meta,"Hillsboro, OR",45.5228,-122.9898,41067,180,No,,,IT power per Epoch AI record of 2025-04-14
+Operational (>75MW current),Google Bristow,Google,"Bristow, VA",38.7204,-77.5364,51153,174,Yes,238,2026,IT power per Epoch AI record of 2025-04-29
+Operational (>75MW current),Google Storey County,Google,"Storey County, NV",39.4021,-119.554,32029,161,Yes,300,2027,IT power per Epoch AI record of 2025-09-28
+Operational (>75MW current),Google Omaha,Google,"Omaha, NE",41.2565,-95.9345,31055,158,Yes,395,2028,IT power per Epoch AI record of 2025-10-21
+Operational (>75MW current),Google Council Bluffs (East),Google,"Council Bluffs, IA",41.2619,-95.8608,19155,158,Yes,237,2026,IT power per Epoch AI record of 2025-07-19
+Operational (>75MW current),Meta Temple,Meta,"Temple, TX",31.0982,-97.3428,48027,152,Yes,178,2026,IT power per Epoch AI record of 2025-12-09
+Operational (>75MW current),QTS Richmond 2,QTS,"Sandston, VA",37.5238,-77.2144,51087,144,Yes,180,2026,IT power per Epoch AI record of 2025-12-31
+Operational (>75MW current),Google Lancaster,Google,"Lancaster, OH",39.7139,-82.5993,39045,137,No,,,IT power per Epoch AI record of 2025-10-31
+Operational (>75MW current),Meta Eagle Mountain,Meta,"Eagle Mountain, UT",40.3147,-112.0119,49049,133,No,,,IT power per Epoch AI record of 2025-12-07
+Operational (>75MW current),AWS New Albany,Amazon,"New Albany, OH",40.0817,-82.8071,39049,113,Yes,338,2027,IT power per Epoch AI record of 2024-12-01
+Operational (>75MW current),Google Mesa,Google,"Mesa, AZ",33.4152,-111.8315,04013,90,Yes,183,2026,IT power per Epoch AI record of 2025-09-07
+Operational (>75MW current),STACK Infrastructure NVA02,STACK Infrastructure,"Manassas, VA",38.7498,-77.5358,51153,85,Yes,348,2028,IT power per Epoch AI record of 2024-10-01
+Operational (>75MW current),Google Red Oak,Google,"Red Oak, TX",32.5085,-96.8083,48139,77,Yes,154,2026,IT power per Epoch AI record of 2025-08-25
+Operational (>75MW current),Google The Dalles,Google,"The Dalles, OR",45.5946,-121.1787,41065,77,Yes,154,2026,IT power per Epoch AI record of 2025-03-07
+Under Construction (planned >75MW; current below threshold),CoreWeave Ellendale ND,CoreWeave,"Ellendale, ND",46.0061,-98.5687,38021,68,Yes,400,2027,IT power per Epoch AI record of 2025-11-24
+Under Construction (planned >75MW; current below threshold),CoreWeave Denton TX,CoreWeave,"Denton, TX",33.2148,-97.1331,48121,67,Yes,282,2027,IT power per Epoch AI record of 2025-12-31
+Under Construction (planned >75MW; current below threshold),Google Pryor (North),Google,"Pryor, OK",36.2997,-95.3113,40097,53,Yes,368,2026,IT power per Epoch AI record of 2025-10-19
+Under Construction (planned >75MW; current below threshold),AWS Berwick,Amazon,"Berwick, PA",41.055,-76.251,42037,47,Yes,169,2027,IT power per Epoch AI record of 2025-09-09
+Under Construction (planned >75MW; current below threshold),CoreWeave Chester VA,CoreWeave,"Chester, VA",37.3617,-77.3253,51041,27,Yes,113,2027,IT power per Epoch AI record of 2025-01-22
+Under Construction (planned >75MW; current below threshold),Microsoft Fairwater Wisconsin,Microsoft,"Mount Pleasant, WI",42.7178,-87.8834,55101,0,Yes,2347,2030,Tracked by Epoch AI since 2023-07-14; no IT power yet
+Under Construction (planned >75MW; current below threshold),Meta Hyperion,Meta,"Holly Ridge, LA",32.6304,-91.8296,22067,0,Yes,2064,2029,Tracked by Epoch AI since 2024-12-20; no IT power yet
+Under Construction (planned >75MW; current below threshold),OpenAI Stargate New Mexico,Oracle,"Dona Ana County, NM",32.3199,-106.7637,35013,0,Yes,1750,2028,Tracked by Epoch AI since 2025-10-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),OpenAI Stargate Shackelford County (Frontier),Oracle,"Shackelford County, TX",32.7357,-99.3505,48417,0,Yes,1400,2028,Tracked by Epoch AI since 2025-08-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),QTS Cedar Rapids,QTS,"Fairfax, IA",41.9339,-91.7893,19113,0,Yes,1133,2027,Tracked by Epoch AI since 2024-12-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Goodnight,Google,"Claude, TX",35.1074,-101.3629,48011,0,Yes,1006,2027,Tracked by Epoch AI since 2025-05-19; no IT power yet
+Under Construction (planned >75MW; current below threshold),OpenAI Stargate Michigan (The Barn),Oracle,"Saline Township, MI",42.1573,-83.783,26161,0,Yes,988,2028,Tracked by Epoch AI since 2025-12-04; no IT power yet
+Under Construction (planned >75MW; current below threshold),Google Fort Wayne,Google,"Fort Wayne, IN",41.0312,-85.0578,18003,0,Yes,863,2028,Tracked by Epoch AI since 2024-03-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),OpenAI Stargate Milam County,Softbank (SB Energy),"Milam County, TX",30.7735,-96.9877,48331,0,Yes,857,2028,Tracked by Epoch AI since 2025-09-27; no IT power yet
+Under Construction (planned >75MW; current below threshold),Amazon Ridgeland (Project Rainier),Amazon,"Ridgeland, MS",32.4304,-90.1301,28089,0,Yes,840,2028,Tracked by Epoch AI since 2024-02-24; no IT power yet
+Under Construction (planned >75MW; current below threshold),Crusoe Abilene Expansion,Microsoft,"Abilene, TX",32.4487,-99.7331,48441,0,Yes,672,2027,Tracked by Epoch AI since 2025-11-02; no IT power yet
+Under Construction (planned >75MW; current below threshold),Google Cedar Rapids,Google,"Cedar Rapids, IA",41.9779,-91.6656,19113,0,Yes,582,2029,Tracked by Epoch AI since 2024-05-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),CoreWeave Helios,CoreWeave (Galaxy),"Afton, TX",33.9662,-100.8629,48345,0,Yes,528,2029,Tracked by Epoch AI since 2025-05-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Meta Bowling Green,Meta,"Bowling Green, OH",41.4583,-83.6362,39173,0,Yes,422,2028,Tracked by Epoch AI since 2024-11-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Anthropic Lake Mariner,AI XPV Platform,"Barker, NY",43.3489,-78.6034,36063,0,Yes,378,2027,Tracked by Epoch AI since 2025-06-11; no IT power yet
+Under Construction (planned >75MW; current below threshold),Meta Montgomery,Meta,"Montgomery, AL",32.3792,-86.3077,01101,0,Yes,358,2027,Tracked by Epoch AI since 2024-03-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),QTS Eagle Mountain,QTS,"Eagle Mountain, UT",40.3143,-112.0117,49049,0,Yes,304,2027,Tracked by Epoch AI since 2024-04-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Google Lincoln,Google,"Lincoln, NE",40.8136,-96.7026,31109,0,Yes,283,2027,Tracked by Epoch AI since 2023-06-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Anthropic River Bend,AI XPV Platform,"St. Francisville, LA",30.7842,-91.3764,22125,0,Yes,245,2027,Tracked by Epoch AI since 2025-09-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),QTS Richmond 3,QTS,"Sandston, VA",37.5238,-77.2144,51087,0,Yes,240,2027,Tracked by Epoch AI since 2024-04-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Stream Phoenix,Stream,"Goodyear, AZ",33.4793,-112.3593,04013,0,Yes,220,2030,Tracked by Epoch AI since 2023-08-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Meta Los Lunas,Meta,"Los Lunas, NM",34.8009,-106.7887,35061,0,Yes,218,2028,Tracked by Epoch AI since 2024-07-24; no IT power yet
+Under Construction (planned >75MW; current below threshold),OpenAI Stargate Lordstown,Softbank / Foxconn JV,"Lordstown, OH",41.1798,-80.8484,39155,0,Yes,214,2027,Tracked by Epoch AI since 2025-10-12; no IT power yet
+Under Construction (planned >75MW; current below threshold),Anthropic Barber Lake,Cipher Mining,"Colorado City, TX (Mitchell County)",32.3868,-100.8656,48335,0,Yes,207,2027,Tracked by Epoch AI since 2025-09-18; no IT power yet
+Under Construction (planned >75MW; current below threshold),Meta Cheyenne,Meta,"Cheyenne, WY",41.14,-104.8202,56021,0,Yes,207,2027,Tracked by Epoch AI since 2024-05-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Meta Jeffersonville,Meta,"Jeffersonville, IN",38.2773,-85.7372,18019,0,Yes,178,2026,Tracked by Epoch AI since 2024-02-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Meta Rosemount,Meta,"Rosemount, MN",44.7394,-93.1258,27037,0,Yes,178,2026,Tracked by Epoch AI since 2024-02-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Anthropic Abernathy,AI XPV Platform,"Abernathy, TX",33.8762,-101.8518,48189,0,Yes,168,2026,Tracked by Epoch AI since 2025-12-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),CoreWeave Muskogee OK,CoreWeave / Core Scientific,"Muskogee, OK",35.7479,-95.3697,40101,0,Yes,153,2027,Tracked by Epoch AI since 2024-11-18; no IT power yet
+Under Construction (planned >75MW; current below threshold),Meta Kuna,Meta,"Kuna, ID",43.4918,-116.4202,16001,0,Yes,152,2026,Tracked by Epoch AI since 2022-07-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Meta Huntsville,Meta,"Toney, AL",34.8093,-86.7397,01089,0,Yes,146,2026,Tracked by Epoch AI since 2021-12-13; no IT power yet
+Under Construction (planned >75MW; current below threshold),Meta Aiken,Meta,"Trenton, SC",33.7482,-81.8365,45037,0,Yes,129,2026,Tracked by Epoch AI since 2024-03-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Vantage TX1,Vantage,"San Antonio, TX",29.4167,-98.7886,48029,0,Yes,128,2027,Tracked by Epoch AI since 2023-12-15; no IT power yet
+Under Construction (planned >75MW; current below threshold),Google Kansas City East,Google,"Kansas City, MO",39.0997,-94.5786,29095,0,Yes,105,2026,Tracked by Epoch AI since 2023-12-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Google Midlothian,Google,"Midlothian, TX",32.4823,-96.9944,48139,0,Yes,103,2026,Tracked by Epoch AI since 2023-11-28; no IT power yet
+Under Construction (planned >75MW; current below threshold),CoreWeave Lancaster Greenfield site,CoreWeave,"Lancaster, PA",40.0487,-76.2561,42071,0,Yes,92,2027,Tracked by Epoch AI since 2025-07-15; no IT power yet
+Under Construction (planned >75MW; current below threshold),Meta Gallatin,Meta,"Gallatin, TN",36.3815,-86.467,47165,0,Yes,87,2026,Tracked by Epoch AI since 2023-09-11; no IT power yet
+Under Construction (planned >75MW; current below threshold),Meta Sarpy,Meta,"Springfield, NE",41.1036,-96.1479,31153,0,Yes,80,2026,Tracked by Epoch AI since 2024-08-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),Google Arcola,Google,"Sterling, VA",39.0087,-77.4291,51107,0,Yes,77,2026,Tracked by Epoch AI since 2024-10-01; no IT power yet

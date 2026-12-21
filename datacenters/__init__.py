@@ -142,10 +142,9 @@ Data
 ```mermaid
 flowchart LR
     epoch[("Epoch AI download")] -.->|"python3 -m datacenters._history"| inventory[("data/us_2026.csv")]
-    facilitiescsv[("data/facilities.csv")] -.-> inventory
+    geocoder[("Census geocoder")] -.->|"python3 -m datacenters._geocode"| facilitiescsv[("data/facilities.csv")]
+    facilitiescsv -.-> inventory
     inventory --> facilities["Datacenters.facilities"]
-    geocoder[("Census geocoder")] -.->|"python3 -m datacenters._geocode"| fipscsv[("data/us_2026_fips.csv")]
-    fipscsv --> facilities
     counties[("fips.Counties")] --> facilities
     facilities --> Datacenters --> output["County loads"]
 ```
