@@ -17,6 +17,7 @@ Update this file in the same PR that adds, moves, or deletes a file.
 - Add a CLI option: `datacenters/cli.py`, `datacenters/__init__.py` Syntax section; test in `datacenters/_test/test_cli.py`
 - Update the inventories: run `python3 -m datacenters._history --retrieved YYYY-MM-DD` (add new facilities to `datacenters/data/facilities.csv` and fill their `FIPS` with `python3 -m datacenters._geocode` first), update `datacenters/data/README.md`
 - Review results by BA, state, county, and year: `marimo run datacenters/_review/review.py`
+- Work on the cooling load, weather, or PUE: `DESIGN.md` first
 - Release: `pyproject.toml` version; see the eudoxys-package skill checklist
 
 ## Package
@@ -60,6 +61,7 @@ Update this file in the same PR that adds, moves, or deletes a file.
 |---|---|---|
 | `README.md` | user overview | |
 | `CLAUDE.md` | assistant guidance | |
+| `DESIGN.md` | proposed cooling-load design (#8 part 2) | draft; not implemented |
 | `MANIFEST.md` | this file | |
 | `CONTRIBUTING.md` | contributor guide | approved-issue rule |
 | `TODO.md` | roadmap | |

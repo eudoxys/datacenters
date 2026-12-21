@@ -6,6 +6,8 @@
 
 - [x] Review notebook by BA, state, county, and year (see `datacenters/_review/README.md`)
 
+- [ ] Weather-dependent cooling load, #8 part 2 (design in `DESIGN.md`, draft)
+
 - [ ] First release (`26.12.0` or later) after repository settings: GitHub Pages from Actions, delete branches on merge
 
 # Data and model
