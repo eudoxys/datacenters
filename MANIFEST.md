@@ -16,6 +16,7 @@ Update this file in the same PR that adds, moves, or deletes a file.
 - Change the load rule or columns: `datacenters/datacenters.py`; its docstring example, `datacenters/__init__.py` Description and Data sections, `README.md`; test in `datacenters/_test/test_datacenters.py`
 - Add a CLI option: `datacenters/cli.py`, `datacenters/__init__.py` Syntax section; test in `datacenters/_test/test_cli.py`
 - Update the inventory: edit `datacenters/data/us_2026.csv`, run `python3 -m datacenters._geocode`, update `datacenters/data/README.md`
+- Review results by BA, state, county, and year: `marimo run datacenters/_review/review.py`
 - Release: `pyproject.toml` version; see the eudoxys-package skill checklist
 
 ## Package
@@ -36,6 +37,13 @@ Update this file in the same PR that adds, moves, or deletes a file.
 | `datacenters/_test/test_datacenters.py` | `Datacenters` contract | fast, offline |
 | `datacenters/_test/test_cli.py` | CLI | fast, offline |
 | `datacenters/_test/test_geocode.py` | Census geocoder | marked `network` |
+
+## Review
+
+| Path | Purpose | Notes |
+|---|---|---|
+| `datacenters/_review/README.md` | how to run the review notebooks | |
+| `datacenters/_review/review.py` | marimo notebook: facilities and loads by BA, state, county, year | needs `marimo`, `plotly`; not run by CI |
 
 ## Data
 
@@ -66,4 +74,4 @@ Update this file in the same PR that adds, moves, or deletes a file.
 
 ## Don't read
 
-`docs/` (generated), `.venv/`, `htmlcov/`.
+`docs/` (generated), `.venv/`, `htmlcov/`, `__marimo__/` (notebook session files).
