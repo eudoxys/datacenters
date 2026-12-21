@@ -1,3 +1,101 @@
+[![Validation](https://github.com/eudoxys/datacenters/actions/workflows/validate.yaml/badge.svg)](https://github.com/eudoxys/datacenters/actions/workflows/validate.yaml)
+[![Documentation](https://github.com/eudoxys/datacenters/actions/workflows/deploy-pages.yaml/badge.svg)](https://github.com/eudoxys/datacenters/actions/workflows/deploy-pages.yaml)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fwww.eudoxys.com%2Fdatacenters%2Fcoverage%2Fbadge.json)](https://www.eudoxys.com/datacenters/coverage/)
+
+Data center industrial loads by US county
+
+`datacenters` tracks the location and size of large (over 75 MW) US data
+centers and provides their electric load by county and year, in the column
+layout of the industrial loads of [`loads`](https://github.com/eudoxys/loads),
+which does not include data centers. It is meant for power-system planning
+studies that need to add large data center loads to county loads.
+
+# Documentation
+
+See https://www.eudoxys.com/datacenters
+
+# Installation
+
+Install using Eudoxys Package Manager:
+
+    pip install --upgrade eudoxys
+    epm install datacenters
+
+Install using `pip`:
+
+    pip install git+https://github.com/eudoxys/datacenters
+
+# Maintenance
+
+## Update docs
+
+    make docs
+
+## Run tests
+
+    pip install -e . pytest
+    pytest
+
+No credentials are needed. One test calls the US Census Bureau geocoder;
+see [`datacenters/_test/README.md`](datacenters/_test/README.md).
+
+## Test coverage
+
+    pip install pytest-cov
+    pytest --cov --cov-report=html   # report in htmlcov/
+
+CI measures coverage on every push and pull request to `main` (job summary
+and `coverage-report` artifact of the Validation workflow). The report for
+`main` is published at https://www.eudoxys.com/datacenters/coverage/ and feeds
+the Coverage badge above.
+
+## Update the inventory
+
+Edit `datacenters/data/us_2026.csv`, then regenerate the county FIPS codes
+and update [`datacenters/data/README.md`](datacenters/data/README.md):
+
+    python3 -m datacenters._geocode
+
+Nothing is cached.
+
+# Examples
+
+## Command line
+
+    datacenters print -S TX -y 2028 -f csv
+
+outputs
+
+    county,elec_baseload_MW,elec_net_MW,elec_total_MW,nonelec_baseload_MW,nonelec_total_MW,elec_heating_MW,elec_cooling_MW,elec_dg_MW,nonelec_heating_MW,nonelec_cooling_MW
+    Bell,152.0,152.0,152.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Denton,262.0,262.0,262.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Ellis,180.0,180.0,180.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Milam,1200.0,1200.0,1200.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Mitchell,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Motley,132.0,132.0,132.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Shackelford,1400.0,1400.0,1400.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Taylor,1200.0,1200.0,1200.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+
+## Python
+
+    from datacenters import Datacenters
+    print(Datacenters("TN","Shelby",year=2028,load_factor=0.8))
+
+outputs
+
+                             TN
+                         Shelby
+    elec_baseload_MW     1496.8
+    elec_net_MW          1496.8
+    elec_total_MW        1496.8
+    nonelec_baseload_MW     0.0
+    nonelec_total_MW        0.0
+    elec_heating_MW         0.0
+    elec_cooling_MW         0.0
+    elec_dg_MW              0.0
+    nonelec_heating_MW      0.0
+    nonelec_cooling_MW      0.0
+
 ## Acknowledgments
 
 - This work was authored in part for the U.S. Department of Energy (DOE) by the National Laboratory of the Rockies under Contract No. DE-AC36-08GO28308 through a grant from the Grid Controls and Communications Devision and by Lawrence Livermore National Laboratory under Contract DE-AC52-07NA27344 through a grant from the Advanced Grid Modeling Program.

@@ -1,0 +1,128 @@
+"""Tests of `datacenters.datacenters` (fast, offline)"""
+
+import pandas as pd
+import pytest
+
+from fips import Counties
+from datacenters import Datacenters
+
+ZERO_COLUMNS = [x for x in Datacenters.COLUMNS
+    if x not in ("elec_baseload_MW","elec_net_MW","elec_total_MW")]
+
+def test_all_shape():
+    """All counties: (state,county) index, standard columns, unique rows"""
+    data = Datacenters()
+    assert list(data.index.names) == ["state","county"]
+    assert list(data.columns) == Datacenters.COLUMNS
+    assert data.index.is_unique
+    assert len(data) > 0
+
+def test_names_match_fips():
+    """Every (state,county) is a fips county"""
+    counties = set(Counties()[["ST","COUNTY"]].itertuples(index=False,name=None))
+    assert set(Datacenters().index) <= counties
+
+def test_invariants():
+    """Electric columns are equal and nonnegative; the others are zero"""
+    for year in (2026,2027,2028,2035):
+        data = Datacenters(year=year)
+        assert (data["elec_total_MW"] >= 0).all()
+        assert (data["elec_baseload_MW"] == data["elec_total_MW"]).all()
+        assert (data["elec_net_MW"] == data["elec_total_MW"]).all()
+        assert (data[ZERO_COLUMNS] == 0).all().all()
+
+def test_totals():
+    """County totals add up to the facility loads"""
+    for year,load_factor in [(2026,1.0),(2028,0.6)]:
+        facilities = Datacenters.facilities(year,load_factor)
+        data = Datacenters(year=year,load_factor=load_factor)
+        assert data["elec_total_MW"].sum() == pytest.approx(facilities["elec_total_MW"].sum())
+        assert facilities["elec_total_MW"].sum() == pytest.approx(load_factor*sum(
+            Datacenters.load_MW(x,y,z,year) for x,y,z in facilities[[
+                "Current Power MW","Planned Final Power MW","Expected Completion Year"
+                ]].itertuples(index=False)))
+
+def test_vintage_is_current_power():
+    """In the vintage year the load is the current power, unless the
+    planned power is due that year"""
+    facilities = Datacenters.facilities(Datacenters.VINTAGE)
+    due = (facilities["Expected Completion Year"] == Datacenters.VINTAGE) \
+        & facilities["Planned Final Power MW"].notna()
+    assert (facilities.loc[~due,"elec_total_MW"] == facilities.loc[~due,"Current Power MW"]).all()
+    assert (facilities.loc[due,"elec_total_MW"] == facilities.loc[due,"Planned Final Power MW"]).all()
+
+def test_load_factor_scales():
+    """The load factor scales the load"""
+    one = Datacenters(year=2028)["elec_total_MW"]
+    half = Datacenters(year=2028,load_factor=0.5)["elec_total_MW"]
+    assert (half == one * 0.5).all()
+
+def test_load_rule():
+    """Planned power is reached as a step in the completion year"""
+    nan = float("nan")
+    assert Datacenters.load_MW(100,500,2028,2027) == 100
+    assert Datacenters.load_MW(100,500,2028,2028) == 500
+    assert Datacenters.load_MW(100,500,2028,2040) == 500
+    assert Datacenters.load_MW(100,nan,2028,2040) == 100
+    assert Datacenters.load_MW(100,500,nan,2040) == 100
+
+def test_state():
+    """State selection is indexed by county and equals the state's rows"""
+    data = Datacenters("TX",year=2028)
+    assert data.index.name == "county"
+    assert list(data.columns) == Datacenters.COLUMNS
+    assert data["elec_total_MW"].sum() == pytest.approx(
+        Datacenters(year=2028).loc["TX","elec_total_MW"].sum())
+
+def test_state_without_datacenters():
+    """A state with no data centers gives an empty frame"""
+    data = Datacenters("CA")
+    assert data.empty
+    assert list(data.columns) == Datacenters.COLUMNS
+
+def test_county():
+    """County selection is one column indexed by the column names"""
+    data = Datacenters("TN","Shelby",year=2028,load_factor=0.8)
+    assert data.shape == (len(Datacenters.COLUMNS),1)
+    assert list(data.index) == Datacenters.COLUMNS
+    assert data.loc["elec_total_MW"].iloc[0] == pytest.approx(
+        Datacenters(year=2028,load_factor=0.8).loc[("TN","Shelby"),"elec_total_MW"])
+
+def test_county_without_datacenters():
+    """A county with no data centers gives zero load"""
+    data = Datacenters("CA","Alameda")
+    assert data.shape == (len(Datacenters.COLUMNS),1)
+    assert (data == 0).all().all()
+
+@pytest.mark.parametrize("kwargs",[
+    {"county":"Shelby"},
+    {"year":2025},
+    {"year":2026.5},
+    {"load_factor":0.0},
+    {"load_factor":1.5},
+    {"state":"XX"},
+    {"state":"TN","county":"Nowhere"},
+    ])
+def test_errors(kwargs):
+    """Invalid arguments raise ValueError"""
+    with pytest.raises(ValueError):
+        Datacenters(**kwargs)
+
+def test_locations_match_inventory(tmp_path,monkeypatch):
+    """A locations file out of step with the inventory is reported"""
+    locations = pd.read_csv(Datacenters.LOCATIONS,dtype={"FIPS":str})
+    stale = tmp_path / "stale.csv"
+    locations.iloc[:-1].to_csv(stale,index=False)
+    monkeypatch.setattr(Datacenters,"LOCATIONS",str(stale))
+    with pytest.raises(RuntimeError):
+        Datacenters.facilities()
+
+def test_unknown_fips(tmp_path,monkeypatch):
+    """A FIPS code missing from fips.Counties is reported"""
+    locations = pd.read_csv(Datacenters.LOCATIONS,dtype={"FIPS":str})
+    locations.loc[0,"FIPS"] = "99999"
+    bad = tmp_path / "bad.csv"
+    locations.to_csv(bad,index=False)
+    monkeypatch.setattr(Datacenters,"LOCATIONS",str(bad))
+    with pytest.raises(RuntimeError):
+        Datacenters.facilities()
