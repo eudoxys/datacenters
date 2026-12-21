@@ -30,6 +30,27 @@ outputs
     VA,Henrico,658.0,658.0,658.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     VA,Loudoun,77.0,77.0,77.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     VA,Prince William,586.0,586.0,586.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+
+With the load shape file `shape.csv`
+
+    datetime,shape
+    2028-07-01 00:00:00+00:00,0.9
+    2028-07-01 01:00:00+00:00,1.0
+    2028-07-01 02:00:00+00:00,1.1
+    2028-07-01 03:00:00+00:00,1.0
+
+the command
+
+    datacenters print -S VA -B PJM -y 2028 -L shape.csv
+
+outputs one column per county
+
+                               Chesterfield_VA  Henrico_VA  Loudoun_VA  Prince William_VA
+    datetime
+    2028-07-01 00:00:00+00:00            101.7       592.2        69.3              527.4
+    2028-07-01 01:00:00+00:00            113.0       658.0        77.0              586.0
+    2028-07-01 02:00:00+00:00            124.3       723.8        84.7              644.6
+    2028-07-01 03:00:00+00:00            113.0       658.0        77.0              586.0
 """
 
 import sys
@@ -73,6 +94,8 @@ def main(argv:list[str]|None=None) -> int:
         help=f"year of the load (default {Datacenters.VINTAGE})")
     parser.add_argument("-l","--load_factor",type=float,default=1.0,
         help="ratio of average load to reported power (default 1.0)")
+    parser.add_argument("-L","--loadshape",
+        help="CSV file of a load shape: a date/time column then one column of multipliers (print only; default flat)")
     parser.add_argument("-f","--format",choices=["table","csv"],default="table",
         help="output format (default table)")
     parser.add_argument("-d","--debug",action="store_true",help="enable debug logging and traceback on exceptions")
@@ -86,17 +109,10 @@ def main(argv:list[str]|None=None) -> int:
     try:
         regions = _regions(args.balancing_authority,args.interconnection)
         if args.command == "print":
-            if regions and args.county is not None:
-                raise ValueError("county cannot be combined with "
-                    "balancing authority or interconnection")
-            data = Datacenters(state=args.state,county=args.county,
-                year=args.year,load_factor=args.load_factor)
-            if regions:
-                counties = _counties(regions)
-                places = data.index if args.state is None \
-                    else pd.MultiIndex.from_product([[args.state],data.index])
-                data = data[places.isin(counties)]
+            data = _print(args,regions)
         else:
+            if args.loadshape is not None:
+                raise ValueError("loadshape is accepted only by the print command")
             data = Datacenters.facilities(year=args.year,load_factor=args.load_factor)
             if args.county is not None and args.state is None:
                 raise ValueError("county requires state")
@@ -139,6 +155,37 @@ def _regions(balancing_authority:str|None,interconnection:str|None) -> dict:
                 f"(valid values are {', '.join(valid)})")
         result[column] = value.upper()
     return result
+
+def _print(args:argparse.Namespace,regions:dict) -> pd.DataFrame:
+    """@private Get the county loads for the `print` command"""
+    if regions and args.county is not None:
+        raise ValueError("county cannot be combined with "
+            "balancing authority or interconnection")
+    loadshape = None if args.loadshape is None else _loadshape(args.loadshape)
+    data = Datacenters(state=args.state,county=args.county,
+        year=args.year,load_factor=args.load_factor,loadshape=loadshape)
+    if regions and loadshape is not None:
+        names = {Datacenters.column_name(x,y) for x,y in _counties(regions)}
+        data = data[[x for x in data.columns if x in names]]
+    elif regions:
+        counties = _counties(regions)
+        places = data.index if args.state is None \
+            else pd.MultiIndex.from_product([[args.state],data.index])
+        data = data[places.isin(counties)]
+    return data
+
+def _loadshape(pathname:str) -> pd.DataFrame:
+    """@private Read a load shape CSV file
+
+    The first column is the date/time index and the second the load
+    multipliers; a header row is required.
+    """
+    data = pd.read_csv(pathname,index_col=0)
+    try:
+        data.index = pd.to_datetime(data.index)
+    except (ValueError,TypeError) as err:
+        raise ValueError(f"loadshape '{pathname}' first column is not a date/time: {err}") from err
+    return data
 
 def _counties(regions:dict) -> pd.MultiIndex:
     """@private Get the (`state`,`county`) index of the counties in the regions"""
