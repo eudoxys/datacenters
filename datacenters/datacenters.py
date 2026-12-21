@@ -268,8 +268,18 @@ class Datacenters(pd.DataFrame):
 
           - `pd.DataFrame`: one row per inventory row, indexed by `Data
             Center`, with the inventory columns plus `FIPS`, `state`,
-            `county`, and `elec_total_MW` (reported power in `year` times
+            `county`, `balancing_authority` (`fips.Counties` `REGION` of
+            the county), `interconnection` (`fips.Counties` `SYSTEM` of the
+            county), and `elec_total_MW` (reported power in `year` times
             `load_factor`)
+
+        Caveats
+        -------
+
+          - `balancing_authority` is a FERC market region (plus the
+            California balancing authorities `IID` and `LADWP`) assigned to
+            the county by majority population, not an EIA-930 balancing
+            authority; see `fips.counties.REGIONS`.
         """
         inventory = pd.read_csv(cls.INVENTORY)
         locations = pd.read_csv(cls.LOCATIONS,dtype={"FIPS":str})
@@ -278,8 +288,9 @@ class Datacenters(pd.DataFrame):
             raise RuntimeError(f"{cls.LOCATIONS} does not match {cls.INVENTORY}; "
                 "run `python3 -m datacenters._geocode`")
         inventory["FIPS"] = locations["FIPS"]
-        counties = Counties()[["FIPS","ST","COUNTY"]]\
-            .rename({"ST":"state","COUNTY":"county"},axis=1)
+        counties = Counties()[["FIPS","ST","COUNTY","REGION","SYSTEM"]]\
+            .rename({"ST":"state","COUNTY":"county",
+                "REGION":"balancing_authority","SYSTEM":"interconnection"},axis=1)
         data = inventory.merge(counties,on="FIPS",how="left",validate="many_to_one")
         if data["state"].isna().any():
             missing = data.loc[data["state"].isna(),"Data Center"].tolist()
