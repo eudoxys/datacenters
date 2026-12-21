@@ -51,10 +51,14 @@ the Coverage badge above.
 
 ## Update the inventory
 
-Edit `datacenters/data/us_2026.csv`, then regenerate the county FIPS codes
-and update [`datacenters/data/README.md`](datacenters/data/README.md):
+The yearly inventories `datacenters/data/us_YYYY.csv` are generated from the
+Epoch AI *AI data centers* download. Regenerate them, then the county FIPS
+codes, and update [`datacenters/data/README.md`](datacenters/data/README.md):
 
+    python3 -m datacenters._history --retrieved YYYY-MM-DD
     python3 -m datacenters._geocode
+
+Add any facility the first command names to `datacenters/data/facilities.csv`.
 
 Nothing is cached.
 
@@ -67,14 +71,17 @@ Nothing is cached.
 outputs
 
     county,elec_baseload_MW,elec_net_MW,elec_total_MW,nonelec_baseload_MW,nonelec_total_MW,elec_heating_MW,elec_cooling_MW,elec_dg_MW,nonelec_heating_MW,nonelec_cooling_MW
-    Bell,152.0,152.0,152.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Denton,262.0,262.0,262.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Ellis,180.0,180.0,180.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Milam,1200.0,1200.0,1200.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Mitchell,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Armstrong,1006.0,1006.0,1006.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Bell,178.0,178.0,178.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Bexar,128.0,128.0,128.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Denton,282.0,282.0,282.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Ellis,257.0,257.0,257.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Hale,168.0,168.0,168.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Milam,857.0,857.0,857.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Mitchell,207.0,207.0,207.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Motley,132.0,132.0,132.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Shackelford,1400.0,1400.0,1400.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Taylor,1200.0,1200.0,1200.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Taylor,1496.0,1496.0,1496.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 
 Select by balancing authority (`-B`, a FERC market region from
 `fips.Counties` `REGION`) or interconnection (`-I`, `fips.Counties`
@@ -101,9 +108,9 @@ outputs
 
                              TN
                          Shelby
-    elec_baseload_MW     1496.8
-    elec_net_MW          1496.8
-    elec_total_MW        1496.8
+    elec_baseload_MW     1692.8
+    elec_net_MW          1692.8
+    elec_total_MW        1692.8
     nonelec_baseload_MW     0.0
     nonelec_total_MW        0.0
     elec_heating_MW         0.0

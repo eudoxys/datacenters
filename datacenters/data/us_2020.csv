@@ -1,0 +1,6 @@
+Category,Data Center,Owner,Location,Latitude,Longitude,Current Power MW,Under Construction / Expanding,Planned Final Power MW,Expected Completion Year,Notes
+Under Construction (planned >75MW; current below threshold),Google Pryor (North),Google,"Pryor, OK",36.2997,-95.3113,0,Yes,368,2026,Tracked by Epoch AI since 2019-08-01; no IT power yet
+Under Construction (planned >75MW; current below threshold),STACK Infrastructure NVA02,STACK Infrastructure,"Manassas, VA",38.7498,-77.5358,0,Yes,348,2028,Tracked by Epoch AI since 2019-10-19; no IT power yet
+Under Construction (planned >75MW; current below threshold),Google Storey County,Google,"Storey County, NV",39.4021,-119.554,0,Yes,300,2027,Tracked by Epoch AI since 2019-03-18; no IT power yet
+Under Construction (planned >75MW; current below threshold),Google Papillion,Google,"Papillion, NE",41.1544,-96.0428,0,Yes,237,2024,Tracked by Epoch AI since 2020-03-04; no IT power yet
+Under Construction (planned >75MW; current below threshold),Microsoft Project Osmium,Microsoft,"Cumming, IA",41.4478,-93.7616,0,Yes,190,2025,Tracked by Epoch AI since 2018-12-18; no IT power yet

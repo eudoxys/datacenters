@@ -1,0 +1,73 @@
+Epoch AI Name,Data Center,Owner,Location,Latitude,Longitude,Coordinates,Remarks
+Amazon Madison Mega Site,Amazon Madison Mega Site (Project Rainier),Amazon,"Canton, MS",32.6134,-90.0362,us_2026.csv (commit 586c8ab),Final capacity not disclosed
+Amazon Ridgeland,Amazon Ridgeland (Project Rainier),Amazon,"Ridgeland, MS",32.4304,-90.1301,us_2026.csv (commit 586c8ab),Final capacity not disclosed
+Anthropic Abernathy,Anthropic Abernathy,AI XPV Platform,"Abernathy, TX",33.8762,-101.8518,"Census Geocoder, Epoch AI address",
+Anthropic Barber Lake,Anthropic Barber Lake,Cipher Mining,"Colorado City, TX (Mitchell County)",32.3868,-100.8656,us_2026.csv (commit 586c8ab),10-year AI hosting agreement with Fluidstack for Anthropic; Google-backed
+Anthropic Lake Mariner,Anthropic Lake Mariner,AI XPV Platform,"Barker, NY",43.3489,-78.6034,"Census Geocoder, Epoch AI address",
+Anthropic River Bend,Anthropic River Bend,AI XPV Platform,"St. Francisville, LA",30.7842,-91.3764,Census Gazetteer 2024 place point,
+Anthropic-Amazon New Carlisle,Anthropic-Amazon New Carlisle (Project Rainier),Amazon,"New Carlisle, IN",41.7014,-86.4881,us_2026.csv (commit 586c8ab),Permits suggest expansion toward 2300 MW total facility power
+AWS Berwick,AWS Berwick,Amazon,"Berwick, PA",41.055,-76.251,Census Gazetteer 2024 place point,
+AWS New Albany,AWS New Albany,Amazon,"New Albany, OH",40.0817,-82.8071,us_2026.csv (commit 586c8ab),
+Colossus 1,Colossus 1,xAI (SpaceXAI),"Memphis, TN",35.1495,-90.049,us_2026.csv (commit 586c8ab),
+Colossus 2,Colossus 2,xAI (SpaceXAI),"Memphis, TN",35.1495,-90.049,us_2026.csv (commit 586c8ab),Actively expanding
+CoreWeave Chester VA,CoreWeave Chester VA,CoreWeave,"Chester, VA",37.3617,-77.3253,"Census Geocoder, Epoch AI address",
+CoreWeave Denton TX,CoreWeave Denton TX,CoreWeave,"Denton, TX",33.2148,-97.1331,us_2026.csv (commit 586c8ab),Final capacity not disclosed
+CoreWeave Ellendale ND,CoreWeave Ellendale ND,CoreWeave,"Ellendale, ND",46.0061,-98.5687,"Census Geocoder, Epoch AI address",
+Coreweave Helios,CoreWeave Helios,CoreWeave (Galaxy),"Afton, TX",33.9662,-100.8629,us_2026.csv (commit 586c8ab),Final capacity not disclosed
+CoreWeave Lancaster Greenfield site,CoreWeave Lancaster Greenfield site,CoreWeave,"Lancaster, PA",40.0487,-76.2561,"Census Geocoder, Epoch AI address",
+CoreWeave Muskogee OK,CoreWeave Muskogee OK,CoreWeave / Core Scientific,"Muskogee, OK",35.7479,-95.3697,us_2026.csv (commit 586c8ab),Per project groundbreaking announcement
+Crusoe Abilene Expansion,Crusoe Abilene Expansion,Microsoft,"Abilene, TX",32.4487,-99.7331,as OpenAI Stargate Abilene,
+Goodnight,Goodnight,Google,"Claude, TX",35.1074,-101.3629,Census Gazetteer 2024 place point,
+Google Arcola,Google Arcola,Google,"Sterling, VA",39.0087,-77.4291,us_2026.csv (commit 586c8ab),
+Google Bristow,Google Bristow,Google,"Bristow, VA",38.7204,-77.5364,us_2026.csv (commit 586c8ab),
+Google Cedar Rapids,Google Cedar Rapids,Google,"Cedar Rapids, IA",41.9779,-91.6656,us_2026.csv (commit 586c8ab),Per MISO new-load announcement
+Google Columbus,Google Columbus,Google,"Columbus, OH",39.9612,-82.9988,us_2026.csv (commit 586c8ab),
+Google Council Bluffs (East),Google Council Bluffs (East),Google,"Council Bluffs, IA",41.2619,-95.8608,us_2026.csv (commit 586c8ab),
+Google Fort Wayne,Google Fort Wayne,Google,"Fort Wayne, IN",41.0312,-85.0578,"Census Geocoder, Epoch AI address",
+Google Kansas City East,Google Kansas City East,Google,"Kansas City, MO",39.0997,-94.5786,us_2026.csv (commit 586c8ab),
+Google Lancaster,Google Lancaster,Google,"Lancaster, OH",39.7139,-82.5993,us_2026.csv (commit 586c8ab),
+Google Lincoln,Google Lincoln,Google,"Lincoln, NE",40.8136,-96.7026,us_2026.csv (commit 586c8ab),
+Google Mesa,Google Mesa,Google,"Mesa, AZ",33.4152,-111.8315,us_2026.csv (commit 586c8ab),Building 2 filed
+Google Midlothian,Google Midlothian,Google,"Midlothian, TX",32.4823,-96.9944,us_2026.csv (commit 586c8ab),
+Google New Albany,Google New Albany,Google,"New Albany, OH",40.0817,-82.8071,us_2026.csv (commit 586c8ab),
+Google Omaha,Google Omaha,Google,"Omaha, NE",41.2565,-95.9345,us_2026.csv (commit 586c8ab),
+Google Papillion,Google Papillion,Google,"Papillion, NE",41.1544,-96.0428,us_2026.csv (commit 586c8ab),
+Google Pryor (North),Google Pryor (North),Google,"Pryor, OK",36.2997,-95.3113,Census Gazetteer 2024 place point,
+Google Red Oak,Google Red Oak,Google,"Red Oak, TX",32.5085,-96.8083,us_2026.csv (commit 586c8ab),
+Google Storey County,Google Storey County,Google,"Storey County, NV",39.4021,-119.554,us_2026.csv (commit 586c8ab),
+Google The Dalles,Google The Dalles,Google,"The Dalles, OR",45.5946,-121.1787,us_2026.csv (commit 586c8ab),
+Meta Aiken,Meta Aiken,Meta,"Trenton, SC",33.7482,-81.8365,us_2026.csv (commit 586c8ab),
+Meta Bowling Green,Meta Bowling Green,Meta,"Bowling Green, OH",41.4583,-83.6362,"Census Geocoder, Epoch AI address",
+Meta Cheyenne,Meta Cheyenne,Meta,"Cheyenne, WY",41.14,-104.8202,us_2026.csv (commit 586c8ab),Reported operational date
+Meta Eagle Mountain,Meta Eagle Mountain,Meta,"Eagle Mountain, UT",40.3147,-112.0119,us_2026.csv (commit 586c8ab),Expansion announced; final capacity not disclosed
+Meta Gallatin,Meta Gallatin,Meta,"Gallatin, TN",36.3815,-86.467,Census Gazetteer 2024 place point,
+Meta Huntsville,Meta Huntsville,Meta,"Toney, AL",34.8093,-86.7397,us_2026.csv (commit 586c8ab),Expansion completing
+Meta Hyperion,Meta Hyperion,Meta,"Holly Ridge, LA",32.6304,-91.8296,us_2026.csv (commit 586c8ab),MISO filings reference up to 1800 MW substation plan
+Meta Jeffersonville,Meta Jeffersonville,Meta,"Jeffersonville, IN",38.2773,-85.7372,us_2026.csv (commit 586c8ab),
+Meta Kuna,Meta Kuna,Meta,"Kuna, ID",43.4918,-116.4202,us_2026.csv (commit 586c8ab),
+Meta Los Lunas,Meta Los Lunas,Meta,"Los Lunas, NM",34.8009,-106.7887,Census Gazetteer 2024 place point,
+Meta Montgomery,Meta Montgomery,Meta,"Montgomery, AL",32.3792,-86.3077,us_2026.csv (commit 586c8ab),Expansion announced; final capacity not disclosed
+Meta Prometheus,Meta Prometheus,Meta,"New Albany, OH",40.0817,-82.8071,us_2026.csv (commit 586c8ab),Active buildout; final capacity not disclosed
+Meta Rosemount,Meta Rosemount,Meta,"Rosemount, MN",44.7394,-93.1258,us_2026.csv (commit 586c8ab),
+Meta Sarpy,Meta Sarpy,Meta,"Springfield, NE",41.1036,-96.1479,"Census Geocoder, Epoch AI address",
+Meta Temple,Meta Temple,Meta,"Temple, TX",31.0982,-97.3428,us_2026.csv (commit 586c8ab),Building 3 filed
+Meta-QTS Hillsboro 2,Meta-QTS Hillsboro 2,QTS / Meta,"Hillsboro, OR",45.5228,-122.9898,us_2026.csv (commit 586c8ab),
+Microsoft Fairwater Atlanta,Microsoft Fairwater Atlanta,Microsoft,"Fayetteville, GA",33.4487,-84.4549,us_2026.csv (commit 586c8ab),
+Microsoft Fairwater Wisconsin,Microsoft Fairwater Wisconsin,Microsoft,"Mount Pleasant, WI",42.7178,-87.8834,us_2026.csv (commit 586c8ab),
+Microsoft Goodyear,Microsoft Goodyear (PHX-10/11),Microsoft,"Goodyear, AZ",33.4353,-112.3576,us_2026.csv (commit 586c8ab),
+Microsoft Project Osmium,Microsoft Project Osmium,Microsoft,"Cumming, IA",41.4478,-93.7616,us_2026.csv (commit 586c8ab),
+OpenAI Stargate Abilene,OpenAI Stargate Abilene,Oracle,"Abilene, TX",32.4487,-99.7331,us_2026.csv (commit 586c8ab),Flagship Stargate site; full buildout ~1.2 GW
+OpenAI Stargate Lordstown,OpenAI Stargate Lordstown,Softbank / Foxconn JV,"Lordstown, OH",41.1798,-80.8484,us_2026.csv (commit 586c8ab),Estimates range 300-600 MW across sources; primarily an AI server manufacturing site plus data center
+OpenAI Stargate Michigan,OpenAI Stargate Michigan (The Barn),Oracle,"Saline Township, MI",42.1573,-83.783,us_2026.csv (commit 586c8ab),Per Michigan Public Service Commission filing
+OpenAI Stargate Milam,OpenAI Stargate Milam County,Softbank (SB Energy),"Milam County, TX",30.7735,-96.9877,us_2026.csv (commit 586c8ab),Combined with Lordstown targeted at 1.5 GW by 2027
+OpenAI Stargate New Mexico,OpenAI Stargate New Mexico,Oracle,"Dona Ana County, NM",32.3199,-106.7637,us_2026.csv (commit 586c8ab),Project Jupiter
+OpenAI Stargate Shackelford,OpenAI Stargate Shackelford County (Frontier),Oracle,"Shackelford County, TX",32.7357,-99.3505,us_2026.csv (commit 586c8ab),First building due late 2026; full 10-building campus later; powered by onsite gas microgrid
+OpenAI Stargate Wisconsin,OpenAI Stargate Wisconsin (Lighthouse),Oracle,"Port Washington, WI",43.3886,-87.8756,us_2026.csv (commit 586c8ab),4 buildings on 674 acres; ~1300 MW seeded/total vs 902 MW IT capacity
+QTS Cedar Rapids,QTS Cedar Rapids,QTS,"Fairfax, IA",41.9339,-91.7893,us_2026.csv (commit 586c8ab),Per MISO new-load announcement
+QTS Eagle Mountain,QTS Eagle Mountain,QTS,"Eagle Mountain, UT",40.3143,-112.0117,Census Gazetteer 2024 place point,
+QTS Richmond 1,QTS Richmond 1,QTS,"Sandston, VA",37.5238,-77.2144,us_2026.csv (commit 586c8ab),
+QTS Richmond 2,QTS Richmond 2,QTS,"Sandston, VA",37.5238,-77.2144,us_2026.csv (commit 586c8ab),
+QTS Richmond 3,QTS Richmond 3,QTS,"Sandston, VA",37.5238,-77.2144,us_2026.csv (commit 586c8ab),
+STACK Infrastructure NVA02,STACK Infrastructure NVA02,STACK Infrastructure,"Manassas, VA",38.7498,-77.5358,"Census Geocoder, Epoch AI address",
+Stream Phoenix,Stream Phoenix,Stream,"Goodyear, AZ",33.4793,-112.3593,"Census Geocoder, Epoch AI address",
+Vantage TX1,Vantage TX1,Vantage,"San Antonio, TX",29.4167,-98.7886,"Census Geocoder, Epoch AI address",

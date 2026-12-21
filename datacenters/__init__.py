@@ -84,14 +84,29 @@ returns a frame that is expected to satisfy:
 What is not promised
 --------------------
 
-  - **Coverage**: only facilities with more than 75 MW of current or
-    planned power are listed; county totals are lower bounds.
+  - **Coverage**: the inventories come from Epoch AI's *AI data centers*
+    database, which tracks large AI data centers only, and list facilities
+    with more than 75 MW of current or planned IT power; county totals are
+    lower bounds, not a census of US data center load.
 
-  - **Basis**: reported power mixes IT load and total facility power and is
-    a capacity, not an average demand; the default `load_factor` of 1.0 is
-    an assumption.
+  - **Early years**: the yearly inventories in `datacenters/data/`
+    (`us_2018.csv` to `us_2026.csv`) hold few rows before 2024, because
+    most tracked facilities were built after 2022: no facility exceeds
+    75 MW before 2023 (operational IT power 0 MW through 2022, 255 MW in
+    2023, 1,492 MW in 2024, 5,577 MW in 2025).
 
-  - **Time**: years before 2026 are rejected; the planned power is assumed
+  - **Hindsight**: in the inventories for past years, `Planned Final Power
+    MW` and `Expected Completion Year` come from Epoch AI's records and
+    projections as retrieved (2026-12-21), not from what was announced in
+    that year, and a facility appears only from its first Epoch AI record,
+    which can be later than the start of the site.
+
+  - **Basis**: power is IT power capacity (total facility power is
+    typically 20-50% higher) and a capacity, not an average demand; the
+    default `load_factor` of 1.0 is an assumption.
+
+  - **Time**: `Datacenters` uses only the 2026 inventory, so years before
+    2026 are rejected; the planned power is assumed
     to be reached as a step in the expected completion year, and facilities
     with no completion year stay at their 2026 power.
 
@@ -106,7 +121,10 @@ What is not promised
     which locate some facilities only to the nearest town (see
     `datacenters/data/README.md`).
 
-  - **Provenance**: the source of the inventory is not yet recorded.
+  - **Provenance**: Epoch AI, *AI data centers*
+    (https://epoch.ai/data/ai-data-centers, CC BY 4.0), retrieved
+    2026-12-21; see `datacenters/data/README.md` for the method and
+    attribution.
 
 Data
 ----
@@ -123,7 +141,9 @@ Data
 
 ```mermaid
 flowchart LR
-    inventory[("data/us_2026.csv")] --> facilities["Datacenters.facilities"]
+    epoch[("Epoch AI download")] -.->|"python3 -m datacenters._history"| inventory[("data/us_2026.csv")]
+    facilitiescsv[("data/facilities.csv")] -.-> inventory
+    inventory --> facilities["Datacenters.facilities"]
     geocoder[("Census geocoder")] -.->|"python3 -m datacenters._geocode"| fipscsv[("data/us_2026_fips.csv")]
     fipscsv --> facilities
     counties[("fips.Counties")] --> facilities
