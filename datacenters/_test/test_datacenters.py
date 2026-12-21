@@ -22,6 +22,14 @@ def test_names_match_fips():
     counties = set(Counties()[["ST","COUNTY"]].itertuples(index=False,name=None))
     assert set(Datacenters().index) <= counties
 
+def test_facility_regions():
+    """Facility balancing authority and interconnection are those of the fips county"""
+    facilities = Datacenters.facilities()
+    counties = Counties().set_index(["ST","COUNTY"])
+    places = list(zip(facilities["state"],facilities["county"]))
+    assert list(facilities["balancing_authority"]) == list(counties.loc[places,"REGION"])
+    assert list(facilities["interconnection"]) == list(counties.loc[places,"SYSTEM"])
+
 def test_invariants():
     """Electric columns are equal and nonnegative; the others are zero"""
     for year in (2026,2027,2028,2035):

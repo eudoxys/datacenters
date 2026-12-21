@@ -40,6 +40,10 @@ is not a dependency.
 - `state`/`county` are `fips.Counties` `ST`/`COUNTY` values; validate
   against `fips` and raise `ValueError` for unknown names. A valid place with
   no data center returns an empty frame or zero load, not an error.
+- `Datacenters.facilities` adds `balancing_authority` and
+  `interconnection` from the county's `fips.Counties` `REGION` and
+  `SYSTEM`. `REGION` is a FERC market region, not an EIA-930 balancing
+  authority; say so wherever it is called a balancing authority.
 - The load of a facility in a year is `Datacenters.load_MW`: current power,
   or planned power from the completion year on (a step; an assumption).
 - Flat annual load; no time index. Nothing is downloaded or cached at run

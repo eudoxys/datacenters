@@ -3,7 +3,8 @@
 Syntax
 ------
 
-    datacenters COMMAND [-h] [-d] [-w] [-S STATE] [-C COUNTY] [-y YEAR]
+    datacenters COMMAND [-h] [-d] [-w] [-S STATE] [-C COUNTY]
+                [-B BALANCING_AUTHORITY] [-I INTERCONNECTION] [-y YEAR]
                 [-l LOAD_FACTOR] [-f {table,csv}]
 
 Positional arguments
@@ -16,6 +17,14 @@ Positional arguments
 Optional arguments
 ------------------
 
+  - `-B|--balancing-authority BALANCING_AUTHORITY`: keep only the counties
+    (`print`) or facilities (`facilities`) in this balancing authority, a
+    `fips.Counties` `REGION` value, e.g., `PJM` (case-insensitive; default
+    all). These are FERC market regions plus the California balancing
+    authorities `IID` and `LADWP`, assigned to each county by majority
+    population; they are not EIA-930 balancing authorities. Cannot be
+    combined with `-C|--county` for `print`.
+
   - `-C|--county COUNTY`: county name as in `fips.Counties`, e.g., `Shelby`
     (requires `--state`; default all counties)
 
@@ -24,6 +33,12 @@ Optional arguments
   - `-f|--format {table,csv}`: output format (default `table`)
 
   - `-h|--help`: show this help message and exit
+
+  - `-I|--interconnection INTERCONNECTION`: keep only the counties
+    (`print`) or facilities (`facilities`) in this interconnection, a
+    `fips.Counties` `SYSTEM` value (`EAST`, `WECC`, `ERCOT`, `AK`, `HI`;
+    case-insensitive; default all). Cannot be combined with `-C|--county`
+    for `print`.
 
   - `-l|--load_factor LOAD_FACTOR`: ratio of average load to reported power
     (default 1.0)
@@ -81,6 +96,11 @@ What is not promised
     with no completion year stay at their 2026 power.
 
   - **Shape**: the load is flat over the year; there is no hourly shape.
+
+  - **Regions**: the balancing authority and interconnection of a
+    facility are those of its county, so a facility in a county served by
+    several regions gets the county's one region; the balancing authority
+    is a FERC market region, not an EIA-930 balancing authority.
 
   - **Location**: counties are assigned from the inventory coordinates,
     which locate some facilities only to the nearest town (see

@@ -31,7 +31,8 @@ Fast, offline. Checks the `Datacenters` contract on the checked-in
 inventory: index and columns for all, state, and county selections; state
 and county names match `fips.Counties`; electric columns equal and
 nonnegative and the others zero; county totals add up to the facility
-loads; the completion-year rule and the load factor; empty or zero results
+loads; facility balancing authority and interconnection match the
+`fips` county; the completion-year rule and the load factor; empty or zero results
 for places without data centers; `ValueError` for invalid arguments; and
 `RuntimeError` for a stale or invalid `us_2026_fips.csv`.
 
@@ -40,8 +41,9 @@ for places without data centers; `ValueError` for invalid arguments; and
 test_cli.py
 -----------
 
-Fast, offline. Checks the `print` and `facilities` commands, the CSV and
-table formats, and the one-line error message and exit code.
+Fast, offline. Checks the `print` and `facilities` commands, the
+`-B|--balancing-authority` and `-I|--interconnection` selections, the CSV
+and table formats, and the one-line error message and exit code.
 
 	pytest datacenters/_test/test_cli.py
 

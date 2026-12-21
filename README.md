@@ -76,6 +76,22 @@ outputs
     Shackelford,1400.0,1400.0,1400.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Taylor,1200.0,1200.0,1200.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 
+Select by balancing authority (`-B`, a FERC market region from
+`fips.Counties` `REGION`) or interconnection (`-I`, `fips.Counties`
+`SYSTEM`):
+
+    datacenters print -B PJM -y 2028 -f csv
+
+outputs
+
+    state,county,elec_baseload_MW,elec_net_MW,elec_total_MW,nonelec_baseload_MW,nonelec_total_MW,elec_heating_MW,elec_cooling_MW,elec_dg_MW,nonelec_heating_MW,nonelec_cooling_MW
+    OH,Fairfield,137.0,137.0,137.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    OH,Franklin,1531.0,1531.0,1531.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    OH,Trumbull,300.0,300.0,300.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Henrico,562.0,562.0,562.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Loudoun,77.0,77.0,77.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Prince William,238.0,238.0,238.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+
 ## Python
 
     from datacenters import Datacenters

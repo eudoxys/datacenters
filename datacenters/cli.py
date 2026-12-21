@@ -14,6 +14,18 @@ outputs
     Henrico                    562.0        562.0          562.0                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
     Loudoun                     77.0         77.0           77.0                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
     Prince William             238.0        238.0          238.0                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
+
+    datacenters print -B PJM -y 2028 -f csv
+
+outputs
+
+    state,county,elec_baseload_MW,elec_net_MW,elec_total_MW,nonelec_baseload_MW,nonelec_total_MW,elec_heating_MW,elec_cooling_MW,elec_dg_MW,nonelec_heating_MW,nonelec_cooling_MW
+    OH,Fairfield,137.0,137.0,137.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    OH,Franklin,1531.0,1531.0,1531.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    OH,Trumbull,300.0,300.0,300.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Henrico,562.0,562.0,562.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Loudoun,77.0,77.0,77.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Prince William,238.0,238.0,238.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 """
 
 import sys
@@ -22,6 +34,8 @@ import logging
 import warnings
 
 import pandas as pd
+
+from fips import Counties
 
 from datacenters.datacenters import Datacenters
 
@@ -47,6 +61,10 @@ def main(argv:list[str]|None=None) -> int:
         help="print county loads, or the facility inventory with loads")
     parser.add_argument("-S","--state",help="state abbreviation, e.g., TX (default all)")
     parser.add_argument("-C","--county",help="county name, e.g., Shelby (requires --state)")
+    parser.add_argument("-B","--balancing-authority",
+        help="balancing authority (fips.Counties REGION, a FERC market region), e.g., PJM (default all)")
+    parser.add_argument("-I","--interconnection",
+        help="interconnection (fips.Counties SYSTEM: EAST, WECC, ERCOT, AK, HI) (default all)")
     parser.add_argument("-y","--year",type=int,default=Datacenters.VINTAGE,
         help=f"year of the load (default {Datacenters.VINTAGE})")
     parser.add_argument("-l","--load_factor",type=float,default=1.0,
@@ -62,9 +80,18 @@ def main(argv:list[str]|None=None) -> int:
         warnings.simplefilter("ignore")
 
     try:
+        regions = _regions(args.balancing_authority,args.interconnection)
         if args.command == "print":
+            if regions and args.county is not None:
+                raise ValueError("county cannot be combined with "
+                    "balancing authority or interconnection")
             data = Datacenters(state=args.state,county=args.county,
                 year=args.year,load_factor=args.load_factor)
+            if regions:
+                counties = _counties(regions)
+                places = data.index if args.state is None \
+                    else pd.MultiIndex.from_product([[args.state],data.index])
+                data = data[places.isin(counties)]
         else:
             data = Datacenters.facilities(year=args.year,load_factor=args.load_factor)
             if args.county is not None and args.state is None:
@@ -73,6 +100,8 @@ def main(argv:list[str]|None=None) -> int:
                 data = data[data["state"]==args.state]
             if args.county is not None:
                 data = data[data["county"]==args.county]
+            for column,value in regions.items():
+                data = data[data[column]==value]
         if args.format == "csv":
             data.to_csv(sys.stdout)
         else:
@@ -85,6 +114,35 @@ def main(argv:list[str]|None=None) -> int:
             raise
         print(f"ERROR [datacenters]: {err}",file=sys.stderr)
         return 1
+
+def _regions(balancing_authority:str|None,interconnection:str|None) -> dict:
+    """@private Validate the region options
+
+    Returns a dict of `Datacenters.facilities` column to value for the
+    options given, with values in upper case.
+    """
+    counties = Counties()
+    result = {}
+    for column,name,value in [
+            ("balancing_authority","REGION",balancing_authority),
+            ("interconnection","SYSTEM",interconnection),
+            ]:
+        if value is None:
+            continue
+        valid = sorted(set(counties[name]))
+        if value.upper() not in valid:
+            raise ValueError(f"{column.replace('_',' ')} '{value}' not found "
+                f"(valid values are {', '.join(valid)})")
+        result[column] = value.upper()
+    return result
+
+def _counties(regions:dict) -> pd.MultiIndex:
+    """@private Get the (`state`,`county`) index of the counties in the regions"""
+    counties = Counties()
+    for column,value in regions.items():
+        name = {"balancing_authority":"REGION","interconnection":"SYSTEM"}[column]
+        counties = counties[counties[name]==value]
+    return pd.MultiIndex.from_frame(counties[["ST","COUNTY"]],names=["state","county"])
 
 if __name__ == "__main__":
     sys.exit(main())
