@@ -103,11 +103,11 @@ Data
 
 ```mermaid
 flowchart LR
-    inventory[(data/us_2026.csv)] --> facilities[Datacenters.facilities]
-    geocoder[(Census geocoder)] -. python3 -m datacenters._geocode .-> fipscsv[(data/us_2026_fips.csv)]
+    inventory[("data/us_2026.csv")] --> facilities["Datacenters.facilities"]
+    geocoder[("Census geocoder")] -.->|"python3 -m datacenters._geocode"| fipscsv[("data/us_2026_fips.csv")]
     fipscsv --> facilities
-    counties[(fips.Counties)] --> facilities
-    facilities --> Datacenters --> output[County loads]
+    counties[("fips.Counties")] --> facilities
+    facilities --> Datacenters --> output["County loads"]
 ```
 """
 
