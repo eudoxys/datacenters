@@ -13,8 +13,9 @@ vintage), in the column layout of `loads.industry.Industry`. Python 3.12,
 pre-alpha (version `0.0.0`). Input: `datacenters/data/us_2026.csv`, one of
 the yearly inventories `us_2018.csv` to `us_2026.csv` generated from Epoch
 AI's *AI data centers* database (CC BY 4.0) by `datacenters/_history.py`.
-Output: `Datacenters(state,county,year,load_factor,loadshape)`, a
-`pd.DataFrame`.
+Output: `Datacenters(state,county,year,load_factor,loadshape,weather)`, a
+`pd.DataFrame`; by default it includes a weather-dependent cooling load
+(`datacenters/cooling.py`).
 
 - Docs site: https://www.eudoxys.com/datacenters (pdoc from docstrings)
 - Maintainer: David P. Chassin <dchassin@eudoxys.com>
@@ -25,13 +26,14 @@ Output: `Datacenters(state,county,year,load_factor,loadshape)`, a
 - `MANIFEST.md`: map of every file, a task index, and what not to read.
   Read it first instead of listing folders.
 - `DESIGN.md`: design of the weather-dependent cooling load (#8 part 2),
-  draft 3, with the maintainer's answers of 2026-12-21 as decisions and
-  no open questions; not implemented. Read it before working on
+  draft 3, agreed (merged in #18) and implemented in `datacenters/cooling.py`.
+  Read it before working on
   cooling, weather or PUE, follow its decisions once agreed, and ask
   before departing from one. What exists is described by the docstrings.
 
 Sibling Eudoxys dependencies: `fips` (`Counties()` for county names and
-FIPS codes). The output is meant to align with `loads` frames, but `loads`
+FIPS codes) and `weather` (`Weather(state,county,year)` for hourly county
+temperature and humidity; NSRDB years need `~/.nsrdb/credentials.json`). The output is meant to align with `loads` frames, but `loads`
 is not a dependency.
 
 ## Core conventions
@@ -43,8 +45,11 @@ is not a dependency.
   column names. Any frame with one column per county names them
   `COUNTY_ST`.
 - Columns are `Datacenters.COLUMNS`, the `loads` names
-  `{elec|nonelec}_{baseload|cooling|heating|total|dg|net}_MW`. Only the
-  `elec_baseload/net/total_MW` columns are nonzero, and they are equal.
+  `{elec|nonelec}_{baseload|cooling|heating|total|dg|net}_MW`. Only
+  `elec_baseload/cooling/net/total_MW` are nonzero:
+  `elec_total_MW == elec_net_MW == elec_baseload_MW + elec_cooling_MW`.
+  With `weather=False`, `elec_cooling_MW` is zero and the other three are
+  equal (the IT load).
 - `state`/`county` are `fips.Counties` `ST`/`COUNTY` values; validate
   against `fips` and raise `ValueError` for unknown names. A valid place with
   no data center returns an empty frame or zero load, not an error.
@@ -54,13 +59,24 @@ is not a dependency.
   authority; say so wherever it is called a balancing authority.
 - The load of a facility in a year is `Datacenters.load_MW`: current power,
   or planned power from the completion year on (a step; an assumption).
-- Flat annual load; no time index unless `loadshape` is given (forms as in
-  `loads.industry.Industry`), which multiplies the county load of `year` by
-  a caller-supplied shape: one county gives the `Datacenters.COLUMNS`;
-  otherwise one `elec_total_MW` column per county (`COUNTY_ST`). The CLI
-  reads it from a CSV file (`-L|--loadshape`). Invalid `loadshape` raises
-  `ValueError` (not `assert`, unlike `loads`). Nothing is downloaded or
-  cached at run time.
+- Without `loadshape`, values are annual averages (no time index). A
+  `loadshape` (forms as in `loads.industry.Industry`) multiplies the IT
+  load of `year`, and cooling follows each hour's weather: one county
+  gives the `Datacenters.COLUMNS`; otherwise one `elec_total_MW` column
+  per county (`COUNTY_ST`). The CLI reads it from a CSV file
+  (`-L|--loadshape`). Invalid `loadshape` raises `ValueError` (not
+  `assert`, unlike `loads`).
+- Cooling: facility load is IT load times an hourly PUE
+  (`datacenters.cooling`). `weather=None` (default) is the NSRDB weather
+  of `year`, or of `cooling.NSRDB_LATEST_YEAR` for later years; a year,
+  `"reference"`, a frame, a CSV path, or a `COUNTY_ST` dict select other
+  weather; `False` gives IT only. CLI `-W|--weather`. `load_factor`
+  scales IT load only. Weather is downloaded and cached by `weather`,
+  only for counties with facilities.
+- Fast tests never download weather: `_test/conftest.py` replaces
+  `cooling.get_weather` with synthetic weather unless a test is marked
+  `network`. New tests that need the IT-only invariants pass
+  `weather=False`.
 
 ## Style
 
@@ -88,13 +104,21 @@ CI (`validate.yaml`) installs non-editable and runs all tests with coverage.
 - Two facilities geocode to a county other than the one reported (Meta
   Hyperion, CoreWeave Helios); `facilities.csv` keeps the geocoded county
   (#4).
-- Power is IT power; total facility power is 20-50% higher and is not
-  derived (#5).
+- Power is IT power. The facility load is modeled from a peak PUE that
+  is Epoch AI's default (1.2 hyperscaler, 1.4 other) until the inventory
+  is regenerated with `Facility Power MW` (`epoch.ai` is not reachable
+  from Claude sessions; run `_history.py` locally) (#5).
 - The default `load_factor` of 1.0 and the step at the completion year are
   assumptions with no authoritative source (#7).
-- No data center load shape is provided and computing and cooling load
-  are not separated; part 2 of #8 (weather and cooling efficiency) is
-  open.
+- Cooling types are curated for 20 of 72 facilities; the others borrow
+  the nearest curated type, which puts most Ohio and Virginia sites
+  (including Google's) on `liquid_dry_cooler`. Curating more sites changes
+  results more than any parameter (`_validate/README.md`).
+- `cooling.NSRDB_LATEST_YEAR` (2024) is a constant, not probed; update it
+  when the NSRDB adds a year.
+- The modeled seasonal PUE swing of cooling-tower sites is several times
+  Google's reported swing (`_validate/README.md`); parameters are not
+  fitted (`DESIGN.md` decision 12).
 - Years before 2026 raise `ValueError`; inventories for 2018-2025 exist
   but `Datacenters` does not read them yet (#6).
 

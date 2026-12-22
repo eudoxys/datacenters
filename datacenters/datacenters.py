@@ -4,12 +4,20 @@ Provides the electric load of large US data centers aggregated by county, in
 the column layout of the industrial loads of `loads.industry.Industry`
 (github.com/eudoxys/loads), so the two frames can be combined.
 
-The load of each facility in a year is its reported power in MW (see
-`Datacenters.load_MW` for the rule), times the load factor, applied as a flat
-(constant) load. To impose a load shape on the load of one county, use the
-`loadshape` argument of the `Datacenters` constructor, as for
-`loads.industry.Industry`. The non-electric, heating, cooling, and
-distributed generation columns are always zero.
+The IT load of each facility in a year is its reported IT power in MW
+(see `Datacenters.load_MW` for the rule) times the load factor. By default
+the facility load is that IT load times an hourly PUE driven by the county's
+weather (`datacenters.cooling`): `elec_baseload_MW` holds the IT load plus
+fixed overhead, `elec_cooling_MW` the weather-dependent cooling, and
+`elec_total_MW` their sum, averaged over the year. To get hourly loads,
+or to impose a load shape on the IT load, use the `loadshape` argument of
+the `Datacenters` constructor, as for `loads.industry.Industry`. With
+`weather=False` the load is the IT load only, as before. The non-electric,
+heating, and distributed generation columns are always zero.
+
+The default weather is NSRDB actual weather, which needs an NSRDB key (see
+`eudoxys/weather`); the examples below use `weather=False` or the
+reference weather (`weather="reference"`), which needs none.
 
 Examples
 --------
@@ -18,7 +26,7 @@ Get the 2026 data center load of all counties with a data center in the
 inventory using the command
 
     from datacenters import Datacenters
-    print(Datacenters(year=2026)[["elec_total_MW"]].head())
+    print(Datacenters(year=2026,weather=False)[["elec_total_MW"]].head())
 
 which outputs the first five of the 57 rows
 
@@ -32,7 +40,7 @@ which outputs the first five of the 57 rows
 
 Get the 2028 data center load of the Texas counties using the command
 
-    print(Datacenters("TX",year=2028)[["elec_total_MW"]])
+    print(Datacenters("TX",year=2028,weather=False)[["elec_total_MW"]])
 
 which outputs the following
 
@@ -53,7 +61,7 @@ which outputs the following
 Get the 2028 data center load of Shelby County TN with a load factor of 0.8
 using the command
 
-    print(Datacenters("TN","Shelby",year=2028,load_factor=0.8))
+    print(Datacenters("TN","Shelby",year=2028,load_factor=0.8,weather=False))
 
 which outputs the following
 
@@ -72,7 +80,7 @@ which outputs the following
 Roll out the 2028 load of Shelby County TN with a load shape given as a
 data frame using the command
 
-    print(Datacenters("TN","Shelby",year=2028,
+    print(Datacenters("TN","Shelby",year=2028,weather=False,
         loadshape=pd.DataFrame(
             data=[0.9,1.0,1.1,1.0],
             index=pd.date_range(
@@ -92,7 +100,7 @@ which outputs the following (the other columns are zero)
 The same load shape can be given as a dict, which repeats `shape` over
 the date/time index from `start` to `end` (inclusive) at interval `freq`
 
-    print(Datacenters("TN","Shelby",year=2028,load_factor=0.8,
+    print(Datacenters("TN","Shelby",year=2028,load_factor=0.8,weather=False,
         loadshape={
             "shape": [0.9,1.0,1.1,1.0],
             "start": "2028-07-01 00:00:00+0000",
@@ -117,7 +125,7 @@ Without `county`, a load shape gives one column of `elec_total_MW` per
 county, named `COUNTY_ST`; get three of the Texas counties in 2028 using the
 command
 
-    print(Datacenters("TX",year=2028,
+    print(Datacenters("TX",year=2028,weather=False,
         loadshape={
             "shape": [0.9,1.0,1.1,1.0],
             "start": "2028-07-01 00:00:00+0000",
@@ -133,6 +141,62 @@ which outputs the following
     2028-07-01 02:00:00+00:00        1106.6     942.7     1645.6
     2028-07-01 03:00:00+00:00        1006.0     857.0     1496.0
 
+Get the 2028 load of Shelby County TN with cooling, using the 2018
+reference weather placed on the 2028 calendar, with the command
+
+    print(Datacenters("TN","Shelby",year=2028,weather="reference").round(1))
+
+which outputs the following annual averages: the IT load of 2,116 MW
+plus 6% fixed overhead, and 283.5 MW of cooling (an annual PUE of 1.194)
+
+                         Shelby_TN
+    elec_baseload_MW        2243.0
+    elec_net_MW             2526.4
+    elec_total_MW           2526.4
+    nonelec_baseload_MW        0.0
+    nonelec_total_MW           0.0
+    elec_heating_MW            0.0
+    elec_cooling_MW          283.5
+    elec_dg_MW                 0.0
+    nonelec_heating_MW         0.0
+    nonelec_cooling_MW         0.0
+
+Get the hourly load of the same county on July 1, 2028 with a flat load
+shape using the command
+
+    print(Datacenters("TN","Shelby",year=2028,weather="reference",
+        loadshape={
+            "shape": [1.0],
+            "start": "2028-07-01 00:00:00+0000",
+            "end": "2028-07-01 23:00:00+0000",
+            "freq": "1h",
+            })[["elec_baseload_MW","elec_cooling_MW","elec_total_MW"]]
+            .iloc[[0,6,12,18,23]].round(1))
+
+which outputs
+
+                               elec_baseload_MW  elec_cooling_MW  elec_total_MW
+    2028-07-01 00:00:00+00:00            2243.0            589.5         2832.5
+    2028-07-01 06:00:00+00:00            2243.0            431.6         2674.5
+    2028-07-01 12:00:00+00:00            2243.0            487.1         2730.1
+    2028-07-01 18:00:00+00:00            2243.0            718.8         2961.7
+    2028-07-01 23:00:00+00:00            2243.0            690.0         2933.0
+
+Get the cooling attributes of the Shelby County facilities using the
+command
+
+    print(Datacenters.facilities(2028,weather="reference")
+        .loc[["Colossus 1","Colossus 2"],
+            ["operator","cooling","cooling_from","peak_pue","annual_pue"]]
+        .round(3))
+
+which outputs
+
+                operator        cooling cooling_from  peak_pue  annual_pue
+    Data Center
+    Colossus 1     other  water_chiller                    1.4       1.208
+    Colossus 2     other    air_chiller                    1.4       1.191
+
 Caveats
 -------
 
@@ -140,17 +204,29 @@ Caveats
     planned power; smaller data centers are not included, so county totals
     are lower bounds.
 
-  - Power is IT power capacity from Epoch AI; total facility power, which
-    includes cooling, is typically 20-50% higher. No conversion is applied.
+  - Power is IT power capacity from Epoch AI. The facility load adds a
+    modeled overhead and cooling load (`datacenters.cooling`), whose
+    parameters are assumptions. The peak PUE is Epoch AI's total facility
+    power over IT power where the inventory has it (`Facility Power MW`),
+    and otherwise Epoch AI's default of 1.2 (hyperscalers) or 1.4.
 
   - Reported power is a capacity, not an average demand. The default load
     factor of 1.0 is an assumption with no authoritative source; set
     `load_factor` to change it.
 
-  - No hourly load shape of data centers is provided; the `loadshape`
-    argument only multiplies the county load by a shape supplied by the
-    caller, for the single `year` given. The split of the load into
-    computing and weather-dependent cooling load is not modeled (#8).
+  - No IT load shape of data centers is provided; the `loadshape`
+    argument only multiplies the IT load by a shape supplied by the
+    caller, for the single `year` given. Cooling follows the weather of
+    each hour, but not workload.
+
+  - Load years from 2026 have no actual weather; by default the latest
+    NSRDB year (`datacenters.cooling.NSRDB_LATEST_YEAR`) is placed on the
+    load year's calendar.
+
+  - Cooling types are curated for some facilities (`Cooling` in
+    `datacenters/data/facilities.csv`); the others take the type of the
+    nearest facility with a curated type (`cooling_from`), which can
+    differ from their real design.
 
   - Years before the inventory vintage (`Datacenters.VINTAGE`) are not
     supported. Inventories for 2018-2025 are in `datacenters/data/`, but
@@ -174,9 +250,12 @@ References
 import os
 import logging
 
+import numpy as np
 import pandas as pd
 
 from fips import Counties
+
+from datacenters import cooling as _cooling
 
 _logger = logging.getLogger(__file__)
 
@@ -191,6 +270,9 @@ class Datacenters(pd.DataFrame):
 
     INVENTORY = os.path.join(_DATADIR,"us_2026.csv")
     """Facility inventory (generated by `datacenters._history`; see `datacenters/data/README.md`)"""
+
+    FACILITIES = os.path.join(_DATADIR,"facilities.csv")
+    """Curated facility list, with the `Cooling` type of each facility (see `datacenters/data/README.md`)"""
 
     COLUMNS = [
         "elec_baseload_MW",
@@ -212,6 +294,7 @@ class Datacenters(pd.DataFrame):
         year:int=VINTAGE,
         load_factor:float=1.0,
         loadshape:pd.DataFrame|dict|None=None,
+        weather:int|str|bool|pd.DataFrame|dict|None=None,
         ):
         """Construct a data center load data frame
 
@@ -243,6 +326,26 @@ class Datacenters(pd.DataFrame):
 
               - `freq`: interval of the index, e.g., `"1h"`
 
+          - `weather`: weather of the cooling load (see
+            `datacenters.cooling`):
+
+              - `None` (default): NSRDB actual weather of `year`, or of
+                `datacenters.cooling.NSRDB_LATEST_YEAR` when `year` is
+                later (needs an NSRDB key, see `eudoxys/weather`);
+
+              - an `int`: NSRDB actual weather of that year;
+
+              - `"reference"`: COMstock AMY2018 reference weather (no key);
+
+              - a `pd.DataFrame`, or the path of a CSV file, with a
+                date/time index and the columns `temperature_degF` and
+                `humidity_pc`: weather for every county selected;
+
+              - a `dict` of `COUNTY_ST` names to such frames or paths:
+                weather by county;
+
+              - `False`: no cooling load (IT load only).
+
         Returns
         -------
 
@@ -262,10 +365,21 @@ class Datacenters(pd.DataFrame):
         inventory (of `state`, if given), named `COUNTY_ST`, in the order
         of the frame without `loadshape`.
 
+        Unless `weather` is `False`, the load of each facility is its IT
+        load times its hourly PUE (`datacenters.cooling`):
+        `elec_baseload_MW` is the IT load plus fixed overhead,
+        `elec_cooling_MW` the weather-dependent cooling, and
+        `elec_total_MW` and `elec_net_MW` their sum. Without `loadshape`,
+        values are averages over the hours of `year`, so `elec_total_MW`
+        is the annual-average load. `attrs["weather_year"]` is the NSRDB
+        year used (`None` for reference or caller weather). With
+        `weather=False`, `elec_baseload_MW`, `elec_net_MW` and
+        `elec_total_MW` are equal and are the IT load.
+
         A state or county with no data center in the inventory is not an
         error: it returns an empty frame (`state` only, with no `loadshape`
         rows or columns) or zero load (`state` and `county`), and logs at
-        DEBUG.
+        DEBUG; no weather is read for it.
 
         Exceptions
         ----------
@@ -275,7 +389,13 @@ class Datacenters(pd.DataFrame):
             `state`/`county` that is not in `fips.Counties`, or a `loadshape` that is not a
             one-column frame with a date/time index or a dict with
             nonempty `shape`, `start`, `end`, and `freq`, or that has
-            negative or missing values
+            negative or missing values, an invalid `weather`, a `weather`
+            dict without a selected county, or weather that does not
+            cover the hours of the result
+
+          - `RuntimeError`: weather download failure (from
+            `eudoxys/weather`, e.g., no NSRDB key), or a facility whose
+            peak PUE is below its overhead and minimum cooling
 
         Caveats
         -------
@@ -286,6 +406,10 @@ class Datacenters(pd.DataFrame):
 
           - The load shape should average 1.0 for the energy of the shaped
             load to equal that of the flat load; this is not checked.
+
+          - The load shape multiplies the IT load; the cooling of each
+            hour follows that hour's weather (the weather is placed on the
+            calendar of the load shape's index by month, day, and hour).
         """
         if county is not None and state is None:
             raise ValueError("county requires state")
@@ -302,17 +426,27 @@ class Datacenters(pd.DataFrame):
                 counties[(counties.ST==state)&(counties.COUNTY==county)].empty:
             raise ValueError(f"county '{county}' not found in state '{state}'")
 
-        facilities = self.facilities(year,load_factor)
-        data = facilities.groupby(["state","county"])[["elec_total_MW"]].sum()
-        data["elec_baseload_MW"] = data["elec_total_MW"]
-        data["elec_net_MW"] = data["elec_total_MW"]
+        self._check_weather(weather)
+        facilities = self.facilities(year,load_factor,weather=False)
+        if state is not None:
+            facilities = facilities[facilities["state"]==state]
+        if county is not None:
+            facilities = facilities[facilities["county"]==county]
+        if weather is False:
+            data = facilities.groupby(["state","county"])[["elec_total_MW"]].sum()
+            data["elec_baseload_MW"] = data["elec_total_MW"]
+            data["elec_net_MW"] = data["elec_total_MW"]
+            hourly = None
+        else:
+            index = _cooling.year_index(year) if shape is None else shape.index
+            data,hourly = self._cooling_load(facilities,year,weather,index)
         for column in self.COLUMNS:
             if column not in data.columns:
                 data[column] = 0.0
         data = data[self.COLUMNS]
 
         if shape is not None and county is None:
-            super().__init__(self._rollout(data,state,shape))
+            super().__init__(self._rollout(data,state,shape,hourly))
         elif state is None:
             super().__init__(data)
         elif county is None:
@@ -332,11 +466,100 @@ class Datacenters(pd.DataFrame):
                 load = pd.Series(0.0,index=self.COLUMNS,name=self.column_name(state,county))
             if shape is None:
                 super().__init__(load)
-            else:
+            elif hourly is None:
                 super().__init__(pd.DataFrame(
                     data={column:shape*load[column] for column in self.COLUMNS},
                     index=shape.index,
                     ))
+            else:
+                super().__init__(self._hourly(hourly,(state,county),shape))
+        self.attrs["weather_year"] = None if weather is False \
+            else self._weather_year(year,weather)
+
+    @staticmethod
+    def _check_weather(weather):
+        """@private Validate the type of the `weather` argument"""
+        if weather is False or weather is None or isinstance(weather,(str,pd.DataFrame,dict)):
+            return
+        if isinstance(weather,(int,np.integer)) and not isinstance(weather,bool):
+            return
+        raise ValueError("weather must be None, a year, 'reference', a frame, "
+            f"a path, a dict, or False, got {weather!r}")
+
+    @staticmethod
+    def _weather_year(year:int,weather) -> int|None:
+        """@private Get the NSRDB year of the weather used"""
+        if weather is None:
+            return _cooling.default_year(year)
+        if isinstance(weather,(int,np.integer)):
+            return int(weather)
+        return None
+
+    @classmethod
+    def _cooling_load(cls,facilities:pd.DataFrame,year:int,weather,
+            index:pd.DatetimeIndex) -> tuple[pd.DataFrame,dict]:
+        """@private Get the county loads with cooling
+
+        Returns the annual-average county frame (`elec_baseload_MW`,
+        `elec_cooling_MW`, `elec_total_MW`, `elec_net_MW`) and a dict of
+        (`state`,`county`) to hourly (`baseload`, `cooling`) series per unit
+        of the load shape.
+        """
+        rows = {}
+        hourly = {}
+        for (state,county),group in facilities.groupby(["state","county"]):
+            if isinstance(weather,dict):
+                name = cls.column_name(state,county)
+                if name not in weather:
+                    raise ValueError(f"weather dict has no entry for '{name}'")
+                county_weather = weather[name]
+            else:
+                county_weather = weather
+            source,design,_ = _cooling.load_weather(state,county,year,county_weather)
+            source = _cooling.on_calendar(source,index)
+            baseload = 0.0
+            cooling = pd.Series(0.0,index=index)
+            for name,row in group.iterrows():
+                load = float(row["elec_total_MW"])
+                if load == 0:
+                    continue
+                operator = row["operator"]
+                value = _cooling.cooling_pu(
+                    _cooling.driver_degF(source,row["cooling"]),
+                    _cooling.driver_degF(design,row["cooling"]),
+                    row["cooling"],float(row["peak_pue"]),operator)
+                _logger.debug(f"{name}: mean cooling {value.mean():.3f} pu")
+                baseload += load * (1 + _cooling.OVERHEAD_PU[operator])
+                cooling = cooling + load * value
+            hourly[(state,county)] = (baseload,cooling)
+            rows[(state,county)] = {
+                "elec_baseload_MW":baseload,
+                "elec_cooling_MW":float(cooling.mean()),
+                }
+        data = pd.DataFrame.from_dict(rows,orient="index",
+            columns=["elec_baseload_MW","elec_cooling_MW"],dtype=float)
+        data.index = pd.MultiIndex.from_tuples(data.index,names=["state","county"]) \
+            if rows else pd.MultiIndex.from_tuples([],names=["state","county"])
+        data["elec_total_MW"] = data["elec_baseload_MW"] + data["elec_cooling_MW"]
+        data["elec_net_MW"] = data["elec_total_MW"]
+        return data,hourly
+
+    @classmethod
+    def _hourly(cls,hourly:dict,place:tuple,shape:pd.Series) -> pd.DataFrame:
+        """@private Get the hourly load of one county with cooling"""
+        index = shape.index
+        if place in hourly:
+            baseload,cooling = hourly[place]
+            baseload = shape * baseload
+            cooling = shape * cooling.values
+        else:
+            baseload = cooling = pd.Series(0.0,index=index)
+        data = pd.DataFrame({column:0.0 for column in cls.COLUMNS},index=index)
+        data["elec_baseload_MW"] = baseload.values
+        data["elec_cooling_MW"] = cooling.values
+        data["elec_total_MW"] = data["elec_baseload_MW"] + data["elec_cooling_MW"]
+        data["elec_net_MW"] = data["elec_total_MW"]
+        return data
 
     @staticmethod
     def column_name(state:str,county:str) -> str:
@@ -357,15 +580,21 @@ class Datacenters(pd.DataFrame):
         return f"{county}_{state}"
 
     @classmethod
-    def _rollout(cls,data:pd.DataFrame,state:str|None,shape:pd.Series) -> pd.DataFrame:
+    def _rollout(cls,data:pd.DataFrame,state:str|None,shape:pd.Series,
+            hourly:dict|None=None) -> pd.DataFrame:
         """@private Get the load of each county times the load shape, one column per county"""
         if state is not None:
             data = data[data.index.get_level_values("state")==state]
             if data.empty:
                 _logger.debug(f"{state=}: no data centers")
+        def column(place,load):
+            if hourly is None:
+                return shape * load
+            baseload,cooling = hourly[place]
+            return shape * baseload + shape * cooling.values
         return pd.DataFrame(
-            data={cls.column_name(st,county):shape*load
-                for (st,county),load in data["elec_total_MW"].items()},
+            data={cls.column_name(*place):column(place,load)
+                for place,load in data["elec_total_MW"].items()},
             index=shape.index,
             columns=[cls.column_name(st,county) for st,county in data.index],
             dtype=float,
@@ -440,6 +669,7 @@ class Datacenters(pd.DataFrame):
     def facilities(cls,
         year:int=VINTAGE,
         load_factor:float=1.0,
+        weather:int|str|bool|pd.DataFrame|dict|None=None,
         ) -> pd.DataFrame:
         """Get the inventory with the county and load of each facility
 
@@ -449,23 +679,55 @@ class Datacenters(pd.DataFrame):
           - `year`: year of the load (default `Datacenters.VINTAGE`)
 
           - `load_factor`: ratio of average load to reported power
-            (default 1.0)
+            (default 1.0); applies to IT power only
+
+          - `weather`: weather for `annual_pue`, as for `Datacenters`
+            (default NSRDB weather of `year` or of the latest NSRDB year);
+            `False` leaves out `annual_pue`
 
         Returns
         -------
 
           - `pd.DataFrame`: one row per inventory row, indexed by `Data
             Center`, with the inventory columns (including the county
-            `FIPS` code) plus `state`, `county`, `balancing_authority`
-            (`fips.Counties` `REGION` of the county), `interconnection`
-            (`fips.Counties` `SYSTEM` of the county), and `elec_total_MW`
-            (reported power in `year` times `load_factor`)
+            `FIPS` code) plus
+
+              - `state`, `county`;
+
+              - `balancing_authority` (`fips.Counties` `REGION` of the
+                county) and `interconnection` (`fips.Counties` `SYSTEM`);
+
+              - `elec_total_MW`: reported IT power in `year` times
+                `load_factor`;
+
+              - `operator`: `hyperscaler` or `other`
+                (`datacenters.cooling.operator_class`);
+
+              - `cooling`: cooling type (`datacenters.cooling.COOLING_TYPES`)
+                from `Datacenters.FACILITIES`, or that of the nearest
+                facility with a known type;
+
+              - `cooling_from`: the facility the type was taken from, or
+                empty for the facility's own type;
+
+              - `peak_pue`: total facility power over IT power from the
+                inventory (`Facility Power MW`, or `Planned Facility Power
+                MW` from the completion year on), or
+                `datacenters.cooling.PEAK_PUE` of the operator class where
+                the inventory has none;
+
+              - `annual_pue` (unless `weather` is `False`): mean hourly PUE
+                over the hours of `year` with a flat IT load.
 
         Exceptions
         ----------
 
           - `RuntimeError`: a facility has no `FIPS` code, or one that is
-            not in `fips.Counties`
+            not in `fips.Counties`; no facility has a known cooling type;
+            or a cooling type is not in `datacenters.cooling.COOLING_TYPES`
+
+          - `ValueError`, `RuntimeError`: weather errors, as for
+            `Datacenters`
 
         Caveats
         -------
@@ -492,4 +754,76 @@ class Datacenters(pd.DataFrame):
                 "Planned Final Power MW","Expected Completion Year"]]\
                     .itertuples(index=False)
             ]
-        return data.set_index("Data Center")
+        data["operator"] = [_cooling.operator_class(x) for x in data["Owner"]]
+        data["cooling"],data["cooling_from"] = cls._cooling_types(data)
+        data["peak_pue"] = [cls._peak_pue(row,year) for _,row in data.iterrows()]
+        data = data.set_index("Data Center")
+        if weather is not False:
+            cls._check_weather(weather)
+            data["annual_pue"] = cls._annual_pue(data,year,weather)
+        return data
+
+    @classmethod
+    def _cooling_types(cls,data:pd.DataFrame) -> tuple[list,list]:
+        """@private Get the cooling type of each facility and where it came from"""
+        curated = pd.read_csv(cls.FACILITIES,dtype=str,keep_default_na=False)
+        if "Cooling" not in curated.columns:
+            curated["Cooling"] = ""
+        unknown = sorted(set(curated["Cooling"]) - set(_cooling.COOLING_TYPES) - {""})
+        if unknown:
+            raise RuntimeError(f"cooling type(s) {unknown} in {cls.FACILITIES} "
+                f"are not in datacenters.cooling.COOLING_TYPES")
+        known = curated[curated["Cooling"]!=""]
+        if known.empty:
+            raise RuntimeError(f"no facility in {cls.FACILITIES} has a known cooling type")
+        types = dict(zip(curated["Data Center"],curated["Cooling"]))
+        lat = np.radians(known["Latitude"].astype(float).values)
+        lon = np.radians(known["Longitude"].astype(float).values)
+        cooling,source = [],[]
+        for name,y,x in data[["Data Center","Latitude","Longitude"]].itertuples(index=False):
+            if types.get(name,""):
+                cooling.append(types[name])
+                source.append("")
+                continue
+            y,x = np.radians(float(y)),np.radians(float(x))
+            distance = np.arccos(np.clip(np.sin(y)*np.sin(lat)
+                + np.cos(y)*np.cos(lat)*np.cos(lon-x),-1,1))
+            nearest = known.iloc[int(np.argmin(distance))]
+            cooling.append(nearest["Cooling"])
+            source.append(nearest["Data Center"])
+        return cooling,source
+
+    @staticmethod
+    def _peak_pue(row:pd.Series,year:int) -> float:
+        """@private Get the peak PUE of one facility in a year"""
+        planned = pd.notna(row.get("Planned Final Power MW")) \
+            and pd.notna(row.get("Expected Completion Year")) \
+            and year >= row.get("Expected Completion Year")
+        it,facility = (row.get("Planned Final Power MW"),row.get("Planned Facility Power MW")) \
+            if planned else (row.get("Current Power MW"),row.get("Facility Power MW"))
+        if pd.notna(it) and pd.notna(facility) and float(it) > 0:
+            return float(facility) / float(it)
+        return _cooling.PEAK_PUE[row["operator"]]
+
+    @classmethod
+    def _annual_pue(cls,data:pd.DataFrame,year:int,weather) -> list:
+        """@private Get the mean hourly PUE of each facility over `year`"""
+        index = _cooling.year_index(year)
+        result = {}
+        for (state,county),group in data.groupby(["state","county"]):
+            if isinstance(weather,dict):
+                name = cls.column_name(state,county)
+                if name not in weather:
+                    raise ValueError(f"weather dict has no entry for '{name}'")
+                county_weather = weather[name]
+            else:
+                county_weather = weather
+            source,design,_ = _cooling.load_weather(state,county,year,county_weather)
+            source = _cooling.on_calendar(source,index)
+            for name,row in group.iterrows():
+                value = _cooling.cooling_pu(
+                    _cooling.driver_degF(source,row["cooling"]),
+                    _cooling.driver_degF(design,row["cooling"]),
+                    row["cooling"],float(row["peak_pue"]),row["operator"])
+                result[name] = 1 + _cooling.OVERHEAD_PU[row["operator"]] + float(value.mean())
+        return [result[x] for x in data.index]

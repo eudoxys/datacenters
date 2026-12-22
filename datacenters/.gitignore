@@ -5,3 +5,6 @@ tests/
 
 # marimo notebook session files
 __marimo__/
+
+# validation output
+_validate/cooling_results.csv

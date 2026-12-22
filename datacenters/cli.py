@@ -1,21 +1,24 @@
 """Command line interface
 
-See `datacenters` for the command syntax.
+See `datacenters` for the command syntax. The examples use `-W none`
+(IT load only), whose output needs no weather; the default adds the
+cooling load with NSRDB weather.
 
 Examples
 --------
 
-    datacenters print -S VA -y 2026
+    datacenters print -S VA -y 2026 -W none
 
 outputs
 
                     elec_baseload_MW  elec_net_MW  elec_total_MW  nonelec_baseload_MW  nonelec_total_MW  elec_heating_MW  elec_cooling_MW  elec_dg_MW  nonelec_heating_MW  nonelec_cooling_MW
     county
+    Chesterfield                82.0         82.0           82.0                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
     Henrico                    562.0        562.0          562.0                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
     Loudoun                     77.0         77.0           77.0                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
-    Prince William             238.0        238.0          238.0                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
+    Prince William             323.0        323.0          323.0                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
 
-    datacenters print -B PJM -y 2028 -f csv
+    datacenters print -B PJM -y 2028 -W none -f csv
 
 outputs
 
@@ -41,7 +44,7 @@ With the load shape file `shape.csv`
 
 the command
 
-    datacenters print -S VA -B PJM -y 2028 -L shape.csv
+    datacenters print -S VA -B PJM -y 2028 -L shape.csv -W none
 
 outputs one column per county
 
@@ -96,6 +99,10 @@ def main(argv:list[str]|None=None) -> int:
         help="ratio of average load to reported power (default 1.0)")
     parser.add_argument("-L","--loadshape",
         help="CSV file of a load shape: a date/time column then one column of multipliers (print only; default flat)")
+    parser.add_argument("-W","--weather",default=None,
+        help="weather of the cooling load: YEAR (NSRDB), reference (COMstock AMY2018), "
+            "none (no cooling), or a CSV file of temperature_degF and humidity_pc "
+            "(default: NSRDB weather of the year, or of the latest NSRDB year)")
     parser.add_argument("-f","--format",choices=["table","csv"],default="table",
         help="output format (default table)")
     parser.add_argument("-d","--debug",action="store_true",help="enable debug logging and traceback on exceptions")
@@ -113,15 +120,7 @@ def main(argv:list[str]|None=None) -> int:
         else:
             if args.loadshape is not None:
                 raise ValueError("loadshape is accepted only by the print command")
-            data = Datacenters.facilities(year=args.year,load_factor=args.load_factor)
-            if args.county is not None and args.state is None:
-                raise ValueError("county requires state")
-            if args.state is not None:
-                data = data[data["state"]==args.state]
-            if args.county is not None:
-                data = data[data["county"]==args.county]
-            for column,value in regions.items():
-                data = data[data[column]==value]
+            data = _facilities(args,regions)
         if args.format == "csv":
             data.to_csv(sys.stdout)
         else:
@@ -163,7 +162,8 @@ def _print(args:argparse.Namespace,regions:dict) -> pd.DataFrame:
             "balancing authority or interconnection")
     loadshape = None if args.loadshape is None else _loadshape(args.loadshape)
     data = Datacenters(state=args.state,county=args.county,
-        year=args.year,load_factor=args.load_factor,loadshape=loadshape)
+        year=args.year,load_factor=args.load_factor,loadshape=loadshape,
+        weather=_weather(args.weather))
     if regions and loadshape is not None:
         names = {Datacenters.column_name(x,y) for x,y in _counties(regions)}
         data = data[[x for x in data.columns if x in names]]
@@ -173,6 +173,40 @@ def _print(args:argparse.Namespace,regions:dict) -> pd.DataFrame:
             else pd.MultiIndex.from_product([[args.state],data.index])
         data = data[places.isin(counties)]
     return data
+
+def _facilities(args:argparse.Namespace,regions:dict) -> pd.DataFrame:
+    """@private Get the selected facilities for the `facilities` command
+
+    The annual PUE is computed after selection, so weather is read only for
+    the counties of the facilities shown.
+    """
+    if args.county is not None and args.state is None:
+        raise ValueError("county requires state")
+    weather = _weather(args.weather)
+    data = Datacenters.facilities(year=args.year,load_factor=args.load_factor,weather=False)
+    if args.state is not None:
+        data = data[data["state"]==args.state]
+    if args.county is not None:
+        data = data[data["county"]==args.county]
+    for column,value in regions.items():
+        data = data[data[column]==value]
+    if weather is not False:
+        Datacenters._check_weather(weather) # pylint: disable=protected-access
+        data = data.copy()
+        data["annual_pue"] = Datacenters._annual_pue(data,args.year,weather) # pylint: disable=protected-access
+    return data
+
+def _weather(value:str|None) -> int|str|bool|None:
+    """@private Get the `weather` argument from the `-W|--weather` option"""
+    if value is None:
+        return None
+    if value.lower() == "none":
+        return False
+    if value.lower() == "reference":
+        return "reference"
+    if value.isdigit():
+        return int(value)
+    return value
 
 def _loadshape(pathname:str) -> pd.DataFrame:
     """@private Read a load shape CSV file

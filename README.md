@@ -10,6 +10,16 @@ layout of the industrial loads of [`loads`](https://github.com/eudoxys/loads),
 which does not include data centers. It is meant for power-system planning
 studies that need to add large data center loads to county loads.
 
+By default the load includes a weather-dependent cooling load: the IT load
+times an hourly PUE driven by the county's weather from
+[`weather`](https://github.com/eudoxys/weather), reported as
+`elec_baseload_MW` (IT plus fixed overhead) and `elec_cooling_MW`. The
+default weather is NSRDB actual weather, which needs an NSRDB key in
+`~/.nsrdb/credentials.json` (run `weather register`). Use `-W reference`
+(`weather="reference"`) for reference weather with no key, or `-W none`
+(`weather=False`) for the IT load only. The model is described in
+[`DESIGN.md`](DESIGN.md) and `datacenters.cooling`.
+
 # Documentation
 
 See https://www.eudoxys.com/datacenters
@@ -36,8 +46,10 @@ Install using `pip`:
     pip install -e . pytest
     pytest
 
-No credentials are needed. One test calls the US Census Bureau geocoder;
-see [`datacenters/_test/README.md`](datacenters/_test/README.md).
+Fast tests use synthetic weather and need no credentials. Tests marked
+`network` call the US Census Bureau geocoder and download reference weather;
+the NSRDB test runs only with an NSRDB key. See
+[`datacenters/_test/README.md`](datacenters/_test/README.md).
 
 ## Test coverage
 
@@ -63,13 +75,25 @@ the coordinates, and run the first command again:
 
     python3 -m datacenters._geocode
 
-Nothing is cached.
+The cooling types of the facilities are curated in the `Cooling` and
+`Cooling Source` columns of `facilities.csv`; check them with
+
+    python3 -m datacenters._cooling
+
+Weather is downloaded and cached by the `weather` package.
+
+## Validate the cooling model
+
+    python3 datacenters/_validate/cooling.py [reference|YEAR]
+
+compares the modeled PUE of Google's US campuses with Google's published
+values; see [`datacenters/_validate/README.md`](datacenters/_validate/README.md).
 
 # Examples
 
 ## Command line
 
-    datacenters print -S TX -y 2028 -f csv
+    datacenters print -S TX -y 2028 -W none -f csv
 
 outputs
 
@@ -90,7 +114,7 @@ Select by balancing authority (`-B`, a FERC market region from
 `fips.Counties` `REGION`) or interconnection (`-I`, `fips.Counties`
 `SYSTEM`):
 
-    datacenters print -B PJM -y 2028 -f csv
+    datacenters print -B PJM -y 2028 -W none -f csv
 
 outputs
 
@@ -110,12 +134,12 @@ Roll out the loads with a load shape from a CSV file (a date/time column
 and one column of multipliers); without `-C`, there is one column per
 county, named `COUNTY_ST`:
 
-    datacenters print -S VA -B PJM -y 2028 -L shape.csv
+    datacenters print -S VA -B PJM -y 2028 -L shape.csv -W none
 
 ## Python
 
     from datacenters import Datacenters
-    print(Datacenters("TN","Shelby",year=2028,load_factor=0.8))
+    print(Datacenters("TN","Shelby",year=2028,load_factor=0.8,weather=False))
 
 outputs
 
@@ -135,7 +159,7 @@ Roll out the load of one county with a load shape (a one-column frame with
 a date/time index, or a dict of `shape`, `start`, `end`, and `freq`, as in
 `loads.industry.Industry`):
 
-    print(Datacenters("TN","Shelby",year=2028,
+    print(Datacenters("TN","Shelby",year=2028,weather=False,
         loadshape=pd.DataFrame(
             data=[0.9,1.0,1.1,1.0],
             index=pd.date_range(
@@ -153,8 +177,29 @@ outputs
     2028-07-01 03:00:00+00:00            2116.0       2116.0         2116.0
 
 Without a county, the result has one `elec_total_MW` column per county,
-named `COUNTY_ST` (e.g., `Shelby_TN`). The package provides no data center
-load shape; the caller supplies it.
+named `COUNTY_ST` (e.g., `Shelby_TN`). The package provides no IT load
+shape; the caller supplies it.
+
+With the cooling load, using reference weather:
+
+    print(Datacenters("TN","Shelby",year=2028,weather="reference").round(1))
+
+outputs the annual averages (IT load 2,116 MW, annual PUE 1.194)
+
+                         Shelby_TN
+    elec_baseload_MW        2243.0
+    elec_net_MW             2526.4
+    elec_total_MW           2526.4
+    nonelec_baseload_MW        0.0
+    nonelec_total_MW           0.0
+    elec_heating_MW            0.0
+    elec_cooling_MW          283.5
+    elec_dg_MW                 0.0
+    nonelec_heating_MW         0.0
+    nonelec_cooling_MW         0.0
+
+A flat `loadshape` over the hours of the year gives the hourly load, with
+cooling following each hour's weather.
 
 ## Acknowledgments
 

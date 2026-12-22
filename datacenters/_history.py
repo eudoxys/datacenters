@@ -38,10 +38,12 @@ records $(t_k, P_k)$ (date, IT power in MW) is listed when it has at least
 one record with $t_k \le d$. Then
 
   - current power $P_i(d)$ is the IT power of the latest record with
-    $t_k \le d$;
+    $t_k \le d$, and `Facility Power MW` is that record's total facility
+    power (Epoch AI `Power (MW)`: IT power times Epoch AI's peak PUE);
   - planned final power is $\max_k P_k$ over all records, given only when a
     record after $d$ exceeds $P_i(d)$; its completion year is the year of
-    the first record that reaches it;
+    the first record that reaches it, and `Planned Facility Power MW` is
+    that record's total facility power;
   - the category is `Operational (>75MW current)` when $P_i(d) > 75$, and
     `Under Construction (planned >75MW; current below threshold)` when
     $P_i(d) \le 75$ and $\max_k P_k > 75$; other facilities are not listed.
@@ -50,7 +52,11 @@ Names, owners, locations, coordinates and county FIPS codes come from
 `data/facilities.csv`, keyed by the Epoch AI name. A facility missing from
 it, or without a FIPS code, stops the script with a message naming it, so
 it can be added there (`python3 -m datacenters._geocode` fills in missing
-FIPS codes).
+FIPS codes). If the download has no US facility, no timeline record that
+names one, a missing column, or no facility listed in any year (for
+example after Epoch AI changes its format), the script stops with a
+one-line message describing what it found, and writes no file. Every year
+is built before any file is written.
 
 What is not promised
 --------------------
@@ -90,6 +96,7 @@ COLUMNS = [
     "Category", "Data Center", "Owner", "Location", "Latitude", "Longitude",
     "FIPS", "Current Power MW", "Under Construction / Expanding",
     "Planned Final Power MW", "Expected Completion Year", "Notes",
+    "Facility Power MW", "Planned Facility Power MW",
 ]
 """Columns of the inventory files"""
 
@@ -120,13 +127,43 @@ def read_source(source):
                     return pd.read_csv(fh)
     facilities = read("data_centers.csv")
     timelines = read("data_center_timelines.csv")
+    _require(facilities, ["Name"], "data_centers.csv")
+    _require(timelines, ["Data center", "Date", "IT power (MW)"],
+             "data_center_timelines.csv")
     if "Country" in facilities.columns:
-        facilities = facilities[facilities["Country"] == "United States"]
+        us = facilities[facilities["Country"] == "United States"]
+        if us.empty:
+            raise RuntimeError(
+                "no facility in data_centers.csv has Country 'United States'; "
+                f"Country values are {_sample(facilities['Country'])}")
+        facilities = us
     names = set(facilities["Name"])
-    timelines = timelines[timelines["Data center"].isin(names)].copy()
+    found = timelines[timelines["Data center"].isin(names)].copy()
+    if found.empty:
+        raise RuntimeError(
+            "no record of data_center_timelines.csv names a US facility of "
+            f"data_centers.csv: 'Data center' values are "
+            f"{_sample(timelines['Data center'])}, 'Name' values are "
+            f"{_sample(facilities['Name'])}")
+    timelines = found
     timelines["Date"] = pd.to_datetime(timelines["Date"])
     timelines["IT power (MW)"] = timelines["IT power (MW)"].fillna(0.0)
+    if "Power (MW)" not in timelines.columns:
+        timelines["Power (MW)"] = float("nan")
     return timelines
+
+
+def _require(data, columns, name):
+    """Raise RuntimeError naming the columns of `name` missing from `data`"""
+    missing = [x for x in columns if x not in data.columns]
+    if missing:
+        raise RuntimeError(f"{name} has no column(s) {missing}; its columns "
+                           f"are {list(data.columns)}")
+
+
+def _sample(values, count=5):
+    """Return up to `count` distinct values, most frequent first, for messages"""
+    return list(pd.Series(values).value_counts().index[:count])
 
 
 def _number(value):
@@ -158,11 +195,12 @@ def snapshot(timelines, asof):  # pylint: disable=too-many-locals
             category = CONSTRUCTION
         else:
             continue
-        planned = year = ""
+        planned = year = planned_facility = ""
         if expanding:
             first = records[records["IT power (MW)"] >= peak].iloc[0]
             planned = _number(peak)
             year = first["Date"].year
+            planned_facility = _facility(first["Power (MW)"])
         start = records.iloc[0]["Date"].date()
         if current > 0:
             note = f"IT power per Epoch AI record of {last['Date'].date()}"
@@ -175,8 +213,15 @@ def snapshot(timelines, asof):  # pylint: disable=too-many-locals
             "Planned Final Power MW": planned,
             "Expected Completion Year": year,
             "Notes": note,
+            "Facility Power MW": _facility(last["Power (MW)"]),
+            "Planned Facility Power MW": planned_facility,
         }
     return rows
+
+
+def _facility(value):
+    """Format a total facility power, or blank if Epoch AI gives none"""
+    return "" if pd.isna(value) else _number(float(value))
 
 
 def table(rows, facilities):
@@ -226,9 +271,20 @@ def main(argv=None):
                              keep_default_na=False)
     retrieved = datetime.date.fromisoformat(args.retrieved)
 
+    # build every year before writing any, so a failure leaves the files as
+    # they were
+    tables = {}
     for year in range(args.years[0], args.years[1] + 1):
         asof = min(datetime.date(year, 12, 31), retrieved)
-        rows = table(snapshot(timelines, asof), facilities)
+        tables[year] = (asof, table(snapshot(timelines, asof), facilities))
+    if not any(rows for _, rows in tables.values()):
+        first = timelines["Date"].min().date()
+        raise RuntimeError(
+            f"no facility is listed in any year {args.years[0]}-{args.years[1]} "
+            f"(records from {first}, retrieved {retrieved}, "
+            f"{len(set(timelines['Data center']))} US facilities, highest IT "
+            f"power {timelines['IT power (MW)'].max()} MW); no file written")
+    for year, (asof, rows) in tables.items():
         path = os.path.join(args.output, f"us_{year}.csv")
         write(rows, path)
         print(f"{path}: snapshot {asof}, {len(rows)} rows")
@@ -236,4 +292,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (RuntimeError, KeyError) as err:
+        print(f"ERROR [datacenters._history]: {err}", file=sys.stderr)
+        sys.exit(1)

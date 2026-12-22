@@ -40,7 +40,7 @@ def test_error(capsys):
 
 def test_print_interconnection(capsys):
     """`print -I` keeps the counties of the interconnection"""
-    assert main(["print","-I","ercot","-y","2028","-f","csv"]) == 0
+    assert main(["print","-I","ercot","-y","2028","-W","none","-f","csv"]) == 0
     data = pd.read_csv(io.StringIO(capsys.readouterr().out),index_col=[0,1])
     facilities = Datacenters.facilities(year=2028)
     expected = facilities[facilities["interconnection"]=="ERCOT"]
@@ -83,9 +83,10 @@ def test_print_loadshape_county(capsys,tmp_path):
     """`print -C -L` writes the county load at each date/time"""
     shape = tmp_path / "shape.csv"
     shape.write_text(SHAPE)
-    assert main(["print","-S","TN","-C","Shelby","-y","2028","-L",str(shape),"-f","csv"]) == 0
+    assert main(["print","-S","TN","-C","Shelby","-y","2028","-L",str(shape),
+        "-W","none","-f","csv"]) == 0
     data = pd.read_csv(io.StringIO(capsys.readouterr().out),index_col=0)
-    flat = Datacenters("TN","Shelby",year=2028).loc["elec_total_MW"].iloc[0]
+    flat = Datacenters("TN","Shelby",year=2028,weather=False).loc["elec_total_MW"].iloc[0]
     assert list(data.columns) == Datacenters.COLUMNS
     assert list(data["elec_total_MW"]) == pytest.approx([x*flat for x in [0.9,1.0,1.1,1.0]])
 
@@ -113,3 +114,33 @@ def test_loadshape_errors(capsys,tmp_path):
             ["facilities","-L",str(good)]]:
         assert main(argv) == 1
         assert capsys.readouterr().err.startswith("ERROR [datacenters]:")
+
+def test_print_weather(capsys,tmp_path):
+    """`print -W` selects the weather; `none` gives the IT load only"""
+    assert main(["print","-S","TN","-C","Shelby","-y","2028","-W","none","-f","csv"]) == 0
+    it_only = pd.read_csv(io.StringIO(capsys.readouterr().out),index_col=0).iloc[:,0]
+    assert it_only["elec_cooling_MW"] == 0
+    for value in ("reference","2020",None):
+        argv = ["print","-S","TN","-C","Shelby","-y","2028","-f","csv"]
+        if value is not None:
+            argv += ["-W",value]
+        assert main(argv) == 0
+        data = pd.read_csv(io.StringIO(capsys.readouterr().out),index_col=0).iloc[:,0]
+        assert data["elec_cooling_MW"] > 0
+        assert data["elec_baseload_MW"] > it_only["elec_baseload_MW"]
+    path = tmp_path / "weather.csv"
+    from datacenters import cooling
+    cooling.get_weather("TN","Shelby",2024).to_csv(path)
+    assert main(["print","-S","TN","-C","Shelby","-y","2028","-W",str(path),"-f","csv"]) == 0
+    assert main(["print","-S","TN","-C","Shelby","-W",str(tmp_path / "missing.csv")]) == 1
+    assert capsys.readouterr().err.startswith("ERROR [datacenters]:")
+
+def test_facilities_weather(capsys):
+    """`facilities` adds the annual PUE unless `-W none`"""
+    assert main(["facilities","-S","TN","-f","csv"]) == 0
+    data = pd.read_csv(io.StringIO(capsys.readouterr().out),index_col=0)
+    assert (data["annual_pue"] > 1).all()
+    assert {"operator","cooling","cooling_from","peak_pue"} <= set(data.columns)
+    assert main(["facilities","-S","TN","-W","none","-f","csv"]) == 0
+    data = pd.read_csv(io.StringIO(capsys.readouterr().out),index_col=0)
+    assert "annual_pue" not in data.columns

@@ -3,7 +3,10 @@
 Status: draft, 2026-12-21; open questions 1-6 of draft 1 answered by the
 maintainer 2026-12-21 (decisions 1, 5b, 5c, 8, 12b, 13, 14); open questions
 1-2 of draft 2 answered 2026-12-21 (decisions 1b, 15, liquid-cooling limits
-under Cooling types). Nothing in it is implemented. The flat load, the `loadshape` argument and the
+under Cooling types). Agreed (merged in #18) and implemented in
+`datacenters/cooling.py`, 2026-12-21, with two deviations noted in the
+dependency table: the latest NSRDB year is a constant, and the inventories
+are not yet regenerated with `Facility Power MW`. The flat load, the `loadshape` argument and the
 `COUNTY_ST` column names (#8 part 1, PR #17) are described in the
 docstrings, which are authoritative for what exists.
 
@@ -276,10 +279,10 @@ operator; values are illustrative only):
 | hourly county temperature and humidity, UTC | `weather.Weather` ✔ |
 | actual weather for a year | `weather.Weather(state,county,year)` ✔ (NSRDB; key required) |
 | actual weather for load years 2026+ | none (NSRDB ends 2024); decision 1b uses the latest NSRDB year |
-| latest year the NSRDB serves | none; `datacenters` probes it, or `weather` exposes it (eudoxys/weather issue to open) |
+| latest year the NSRDB serves | none; `datacenters.cooling.NSRDB_LATEST_YEAR` constant (2024), not probed, so a missing year costs no failed NSRDB request; `weather` could expose it (eudoxys/weather issue to open) |
 | required dependency | `weather` in `requirements.txt` (decision 8); it brings `matplotlib`, `marimo`, `pvlib` |
 | wet-bulb temperature | none; new `cooling.wetbulb_degF` (could move to `weather` later) |
-| facility power from Epoch AI | none; `_history.py` change (decision 6), overlaps #5 |
+| facility power from Epoch AI | `_history.py` writes `Facility Power MW` (decision 6), overlaps #5; the checked-in files are not regenerated yet, so the defaults apply |
 
 ## Known issues to handle
 
