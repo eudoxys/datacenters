@@ -362,7 +362,9 @@ def test_facility_cooling_types():
         else:
             assert row["cooling_from"] in known.index
             assert row["cooling"] == known.loc[row["cooling_from"],"Cooling"]
-    assert facilities.loc["Google Omaha","cooling_from"] == "Google Council Bluffs (East)"
+    assert facilities.loc["AWS New Albany","cooling_from"] == "Google New Albany"
+    google = curated[curated["Owner"]=="Google"]
+    assert (google["Cooling"] != "").all()
 
 def test_facility_peak_pue_default(tmp_path,monkeypatch):
     """Without facility power in the inventory, the peak PUE is the class default"""

@@ -10,7 +10,9 @@
 
 - [x] Regenerate the inventories with Epoch AI facility power (`python3 -m datacenters._history`)
 
-- [ ] Curate cooling types for more facilities, starting with Google's sites (`datacenters/_validate/README.md`)
+- [x] Curate cooling types for Google's sites, #21 (`datacenters/data/facilities.csv`)
+
+- [ ] Curate cooling types for the other 36 facilities (`datacenters/data/README.md`)
 
 - [ ] First release (`26.12.0` or later) after repository settings: GitHub Pages from Actions, delete branches on merge
 
