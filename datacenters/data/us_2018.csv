@@ -1,2 +1,2 @@
-Category,Data Center,Owner,Location,Latitude,Longitude,FIPS,Current Power MW,Under Construction / Expanding,Planned Final Power MW,Expected Completion Year,Notes
-Under Construction (planned >75MW; current below threshold),Microsoft Project Osmium,Microsoft,"Cumming, IA",41.4478,-93.7616,19181,0,Yes,190,2025,Tracked by Epoch AI since 2018-12-18; no IT power yet
+Category,Data Center,Owner,Location,Latitude,Longitude,FIPS,Current Power MW,Under Construction / Expanding,Planned Final Power MW,Expected Completion Year,Notes,Facility Power MW,Planned Facility Power MW
+Under Construction (planned >75MW; current below threshold),Microsoft Project Osmium,Microsoft,"Cumming, IA",41.4478,-93.7616,19181,0,Yes,190,2025,Tracked by Epoch AI since 2018-12-18; no IT power yet,0,228
