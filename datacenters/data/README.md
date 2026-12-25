@@ -93,11 +93,18 @@ The yearly files have these columns, in this order:
 | `Planned Facility Power MW` | Epoch AI total facility power of the record that reaches the planned IT power (MW), or blank |
 
 The two facility power columns were added to `_history.py` for the cooling
-load (#8, `DESIGN.md` decision 6). The checked-in files predate that
-change and do not have them yet: they are filled in the next time the
-files are regenerated from an Epoch AI download. Until then
-`Datacenters.facilities` uses Epoch AI's default peak PUE (1.2 for
-hyperscalers, 1.4 for other operators).
+load (#8, `DESIGN.md` decision 6), and the files were regenerated with
+them on 2026-12-25; no other value changed. `Facility Power MW` is filled
+for all 72 facilities and `Planned Facility Power MW` for the 43 with
+planned power. Their ratio to IT power is the facility's peak PUE in
+`Datacenters.facilities`: 1.17-1.52 for current power, mostly near
+Epoch AI's defaults of 1.2 (hyperscalers) and 1.4 (others); a facility
+without facility power falls back to those defaults.
+
+Known issue: CoreWeave Chester VA has a planned facility power of 197 MW
+for 113 MW of planned IT power, a peak PUE of 1.74 from its completion
+year (2027), against 1.39 for its current power. This looks like an
+inconsistency in the Epoch AI record; it is kept as published.
 
 ### Cooling types in `facilities.csv`
 

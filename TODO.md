@@ -8,7 +8,7 @@
 
 - [x] Weather-dependent cooling load, #8 part 2 (see `datacenters.cooling` and `DESIGN.md`)
 
-- [ ] Regenerate the inventories with Epoch AI facility power (`python3 -m datacenters._history`)
+- [x] Regenerate the inventories with Epoch AI facility power (`python3 -m datacenters._history`)
 
 - [ ] Curate cooling types for more facilities, starting with Google's sites (`datacenters/_validate/README.md`)
 

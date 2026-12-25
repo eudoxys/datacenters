@@ -4,9 +4,9 @@ Status: draft, 2026-12-21; open questions 1-6 of draft 1 answered by the
 maintainer 2026-12-21 (decisions 1, 5b, 5c, 8, 12b, 13, 14); open questions
 1-2 of draft 2 answered 2026-12-21 (decisions 1b, 15, liquid-cooling limits
 under Cooling types). Agreed (merged in #18) and implemented in
-`datacenters/cooling.py`, 2026-12-21, with two deviations noted in the
-dependency table: the latest NSRDB year is a constant, and the inventories
-are not yet regenerated with `Facility Power MW`. The flat load, the `loadshape` argument and the
+`datacenters/cooling.py`, 2026-12-21, with one deviation noted in the
+dependency table: the latest NSRDB year is a constant. The inventories
+were regenerated with `Facility Power MW` on 2026-12-25. The flat load, the `loadshape` argument and the
 `COUNTY_ST` column names (#8 part 1, PR #17) are described in the
 docstrings, which are authoritative for what exists.
 
@@ -282,7 +282,7 @@ operator; values are illustrative only):
 | latest year the NSRDB serves | none; `datacenters.cooling.NSRDB_LATEST_YEAR` constant (2024), not probed, so a missing year costs no failed NSRDB request; `weather` could expose it (eudoxys/weather issue to open) |
 | required dependency | `weather` in `requirements.txt` (decision 8); it brings `matplotlib`, `marimo`, `pvlib` |
 | wet-bulb temperature | none; new `cooling.wetbulb_degF` (could move to `weather` later) |
-| facility power from Epoch AI | `_history.py` writes `Facility Power MW` (decision 6), overlaps #5; the checked-in files are not regenerated yet, so the defaults apply |
+| facility power from Epoch AI | `_history.py` writes `Facility Power MW` (decision 6), overlaps #5; regenerated 2026-12-25 |
 
 ## Known issues to handle
 

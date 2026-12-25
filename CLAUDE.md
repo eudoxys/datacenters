@@ -104,10 +104,12 @@ CI (`validate.yaml`) installs non-editable and runs all tests with coverage.
 - Two facilities geocode to a county other than the one reported (Meta
   Hyperion, CoreWeave Helios); `facilities.csv` keeps the geocoded county
   (#4).
-- Power is IT power. The facility load is modeled from a peak PUE that
-  is Epoch AI's default (1.2 hyperscaler, 1.4 other) until the inventory
-  is regenerated with `Facility Power MW` (`epoch.ai` is not reachable
-  from Claude sessions; run `_history.py` locally) (#5).
+- Power is IT power. The facility load is modeled from a peak PUE: Epoch
+  AI's `Facility Power MW` over IT power (regenerated 2026-12-25), else
+  Epoch AI's default (1.2 hyperscaler, 1.4 other). `epoch.ai` is not
+  reachable from Claude sessions; the maintainer runs `_history.py`
+  locally. CoreWeave Chester VA's planned peak PUE (1.74) looks like an
+  Epoch AI inconsistency, kept as published (data README) (#5).
 - The default `load_factor` of 1.0 and the step at the completion year are
   assumptions with no authoritative source (#7).
 - Cooling types are curated for 20 of 72 facilities; the others borrow

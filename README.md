@@ -184,16 +184,16 @@ With the cooling load, using reference weather:
 
     print(Datacenters("TN","Shelby",year=2028,weather="reference").round(1))
 
-outputs the annual averages (IT load 2,116 MW, annual PUE 1.194)
+outputs the annual averages (IT load 2,116 MW, annual PUE 1.169)
 
                          Shelby_TN
     elec_baseload_MW        2243.0
-    elec_net_MW             2526.4
-    elec_total_MW           2526.4
+    elec_net_MW             2474.2
+    elec_total_MW           2474.2
     nonelec_baseload_MW        0.0
     nonelec_total_MW           0.0
     elec_heating_MW            0.0
-    elec_cooling_MW          283.5
+    elec_cooling_MW          231.3
     elec_dg_MW                 0.0
     nonelec_heating_MW         0.0
     nonelec_cooling_MW         0.0
