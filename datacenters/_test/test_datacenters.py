@@ -364,10 +364,25 @@ def test_facility_cooling_types():
             assert row["cooling"] == known.loc[row["cooling_from"],"Cooling"]
     assert facilities.loc["Google Omaha","cooling_from"] == "Google Council Bluffs (East)"
 
-def test_facility_peak_pue_default():
+def test_facility_peak_pue_default(tmp_path,monkeypatch):
     """Without facility power in the inventory, the peak PUE is the class default"""
+    inventory = pd.read_csv(Datacenters.INVENTORY,dtype={"FIPS":str})
+    inventory = inventory.drop(columns=["Facility Power MW","Planned Facility Power MW"])
+    path = tmp_path / "us_2026.csv"
+    inventory.to_csv(path,index=False)
+    monkeypatch.setattr(Datacenters,"INVENTORY",str(path))
     facilities = Datacenters.facilities(2028,weather=False)
     assert (facilities["peak_pue"] == facilities["operator"].map(cooling.PEAK_PUE)).all()
+
+def test_facility_peak_pue_checked_in():
+    """The checked-in inventory gives each facility its facility over IT power"""
+    facilities = Datacenters.facilities(2026,weather=False)
+    current = facilities[(facilities["Current Power MW"] > 0)
+        & ~(facilities["Expected Completion Year"] <= 2026)]
+    assert current["peak_pue"].values == pytest.approx(
+        (current["Facility Power MW"] / current["Current Power MW"]).values)
+    assert (facilities["peak_pue"] >= 1 + facilities["operator"].map(cooling.OVERHEAD_PU)
+        + facilities["operator"].map(cooling.COOLING_MIN_PU)).all()
 
 def test_facility_peak_pue_inventory(tmp_path,monkeypatch):
     """With facility power, the peak PUE is facility over IT power"""

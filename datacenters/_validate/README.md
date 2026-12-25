@@ -45,25 +45,34 @@ The script writes `cooling_results.csv` here (gitignored).
 Results
 -------
 
-Reference weather (AMY2018), 2026-12-21, inventory without facility power
-(peak PUE 1.2 for all Google sites):
+Reference weather (AMY2018), 2026-12-25, inventory with Epoch AI facility
+power (peak PUE 1.194-1.208 for the Google sites, except Storey County at
+1.329):
 
 | metric | value |
 |---|---|
 | campuses | 12 |
-| bias (annual) | −0.025 |
-| mean absolute error (annual) | 0.031 |
-| mean modeled quarterly swing | 0.047 |
+| bias (annual) | −0.024 |
+| mean absolute error (annual) | 0.029 |
+| mean modeled quarterly swing | 0.052 |
 | mean reported quarterly swing | 0.041 |
+
+The first run (2026-12-21) used the default peak PUE of 1.2 for every
+Google site, before the inventory had facility power: bias −0.025, MAE
+0.031. Only Storey County changed materially: its error went from −0.072
+to −0.050, and its modeled swing from 0.072 to 0.129, matching the
+reported 0.13.
 
 By cooling type:
 
 - **Curated or borrowed `water_chiller` and `airside_adiabatic` (6
-  campuses).** The annual error is −0.072 to +0.034; Storey County (−0.072)
-  and Omaha (+0.034) are the extremes. The modeled swing (0.07-0.11) is
-  2 to 8 times the reported one at Council Bluffs (0.10 vs 0.05), Omaha
-  (0.10 vs 0.02) and The Dalles (0.08 vs 0.01). It is smaller than the
-  reported one only at Storey County (0.07 vs 0.13).
+  campuses).** The annual error is −0.050 to +0.033; Storey County (−0.050)
+  and Omaha (+0.033) are the extremes. The modeled swing (0.08-0.13) is
+  1.6 to 8 times the reported one at five of the six: Council Bluffs
+  (0.10 vs 0.05), Pryor (0.11 vs 0.07), Omaha (0.10 vs 0.02), Papillion
+  (0.10 vs 0.04) and The Dalles (0.08 vs 0.01). It matches only at Storey
+  County (0.13 vs 0.13), the one site whose Epoch AI peak PUE (1.329) is
+  well above 1.2 (#20).
 - **Borrowed `liquid_dry_cooler` (6 campuses: Bristow, the three Central
   Ohio campuses, Arcola, Midlothian).** These take the type of a nearby
   Oracle or Microsoft closed-loop site, so they stay at the minimum PUE of
@@ -85,7 +94,5 @@ Known gaps
 - Google's TTM PUE includes Google's own overhead boundary (see the Google
   page); the model's $f$ and $c_{\min}$ for hyperscalers were set from
   the Central Ohio TTM values, so the Ohio rows are not independent.
-- The checked-in inventory has no Epoch AI facility power yet, so every
-  Google site uses the default peak PUE of 1.2.
 - Only Google publishes campus PUE by quarter; other operators' facilities
   are not checked.

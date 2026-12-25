@@ -147,16 +147,16 @@ reference weather placed on the 2028 calendar, with the command
     print(Datacenters("TN","Shelby",year=2028,weather="reference").round(1))
 
 which outputs the following annual averages: the IT load of 2,116 MW
-plus 6% fixed overhead, and 283.5 MW of cooling (an annual PUE of 1.194)
+plus 6% fixed overhead, and 231.3 MW of cooling (an annual PUE of 1.169)
 
                          Shelby_TN
     elec_baseload_MW        2243.0
-    elec_net_MW             2526.4
-    elec_total_MW           2526.4
+    elec_net_MW             2474.2
+    elec_total_MW           2474.2
     nonelec_baseload_MW        0.0
     nonelec_total_MW           0.0
     elec_heating_MW            0.0
-    elec_cooling_MW          283.5
+    elec_cooling_MW          231.3
     elec_dg_MW                 0.0
     nonelec_heating_MW         0.0
     nonelec_cooling_MW         0.0
@@ -176,11 +176,11 @@ shape using the command
 which outputs
 
                                elec_baseload_MW  elec_cooling_MW  elec_total_MW
-    2028-07-01 00:00:00+00:00            2243.0            589.5         2832.5
-    2028-07-01 06:00:00+00:00            2243.0            431.6         2674.5
-    2028-07-01 12:00:00+00:00            2243.0            487.1         2730.1
-    2028-07-01 18:00:00+00:00            2243.0            718.8         2961.7
-    2028-07-01 23:00:00+00:00            2243.0            690.0         2933.0
+    2028-07-01 00:00:00+00:00            2243.0            471.5         2714.5
+    2028-07-01 06:00:00+00:00            2243.0            343.9         2586.9
+    2028-07-01 12:00:00+00:00            2243.0            388.0         2631.0
+    2028-07-01 18:00:00+00:00            2243.0            576.7         2819.6
+    2028-07-01 23:00:00+00:00            2243.0            554.1         2797.1
 
 Get the cooling attributes of the Shelby County facilities using the
 command
@@ -194,8 +194,8 @@ which outputs
 
                 operator        cooling cooling_from  peak_pue  annual_pue
     Data Center
-    Colossus 1     other  water_chiller                    1.4       1.208
-    Colossus 2     other    air_chiller                    1.4       1.191
+    Colossus 1     other  water_chiller                  1.250       1.148
+    Colossus 2     other    air_chiller                  1.349       1.173
 
 Caveats
 -------

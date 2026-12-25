@@ -1,21 +1,21 @@
-Category,Data Center,Owner,Location,Latitude,Longitude,FIPS,Current Power MW,Under Construction / Expanding,Planned Final Power MW,Expected Completion Year,Notes
-Under Construction (planned >75MW; current below threshold),Microsoft Project Osmium,Microsoft,"Cumming, IA",41.4478,-93.7616,19181,48,Yes,190,2025,IT power per Epoch AI record of 2021-01-01
-Under Construction (planned >75MW; current below threshold),Meta Prometheus,Meta,"New Albany, OH",40.0817,-82.8071,39049,0,Yes,1421,2027,Tracked by Epoch AI since 2022-04-14; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Omaha,Google,"Omaha, NE",41.2565,-95.9345,31055,0,Yes,395,2028,Tracked by Epoch AI since 2021-11-25; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Columbus,Google,"Columbus, OH",39.9612,-82.9988,39049,0,Yes,386,2027,Tracked by Epoch AI since 2021-10-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Pryor (North),Google,"Pryor, OK",36.2997,-95.3113,40097,0,Yes,368,2026,Tracked by Epoch AI since 2019-08-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),STACK Infrastructure NVA02,STACK Infrastructure,"Manassas, VA",38.7498,-77.5358,51153,0,Yes,348,2028,Tracked by Epoch AI since 2019-10-19; no IT power yet
-Under Construction (planned >75MW; current below threshold),AWS New Albany,Amazon,"New Albany, OH",40.0817,-82.8071,39049,0,Yes,338,2027,Tracked by Epoch AI since 2022-06-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google New Albany,Google,"New Albany, OH",40.0817,-82.8071,39049,0,Yes,333,2025,Tracked by Epoch AI since 2021-03-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Storey County,Google,"Storey County, NV",39.4021,-119.554,32029,0,Yes,300,2027,Tracked by Epoch AI since 2019-03-18; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Bristow,Google,"Bristow, VA",38.7204,-77.5364,51153,0,Yes,238,2026,Tracked by Epoch AI since 2021-07-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Council Bluffs (East),Google,"Council Bluffs, IA",41.2619,-95.8608,19155,0,Yes,237,2026,Tracked by Epoch AI since 2022-09-06; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Papillion,Google,"Papillion, NE",41.1544,-96.0428,31153,0,Yes,237,2024,Tracked by Epoch AI since 2020-03-04; no IT power yet
-Under Construction (planned >75MW; current below threshold),Microsoft Goodyear (PHX-10/11),Microsoft,"Goodyear, AZ",33.4353,-112.3576,04013,0,Yes,202,2025,Tracked by Epoch AI since 2021-06-21; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta-QTS Hillsboro 2,QTS / Meta,"Hillsboro, OR",45.5228,-122.9898,41067,0,Yes,180,2024,Tracked by Epoch AI since 2021-04-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),QTS Richmond 2,QTS,"Sandston, VA",37.5238,-77.2144,51087,0,Yes,180,2026,Tracked by Epoch AI since 2022-04-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Temple,Meta,"Temple, TX",31.0982,-97.3428,48027,0,Yes,178,2026,Tracked by Epoch AI since 2022-04-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),AWS Berwick,Amazon,"Berwick, PA",41.055,-76.251,42037,0,Yes,169,2027,Tracked by Epoch AI since 2021-07-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Kuna,Meta,"Kuna, ID",43.4918,-116.4202,16001,0,Yes,152,2026,Tracked by Epoch AI since 2022-07-01; no IT power yet
-Under Construction (planned >75MW; current below threshold),Meta Huntsville,Meta,"Toney, AL",34.8093,-86.7397,01089,0,Yes,146,2026,Tracked by Epoch AI since 2021-12-13; no IT power yet
-Under Construction (planned >75MW; current below threshold),Google Lancaster,Google,"Lancaster, OH",39.7139,-82.5993,39045,0,Yes,137,2025,Tracked by Epoch AI since 2021-10-01; no IT power yet
+Category,Data Center,Owner,Location,Latitude,Longitude,FIPS,Current Power MW,Under Construction / Expanding,Planned Final Power MW,Expected Completion Year,Notes,Facility Power MW,Planned Facility Power MW
+Under Construction (planned >75MW; current below threshold),Microsoft Project Osmium,Microsoft,"Cumming, IA",41.4478,-93.7616,19181,48,Yes,190,2025,IT power per Epoch AI record of 2021-01-01,57,228
+Under Construction (planned >75MW; current below threshold),Meta Prometheus,Meta,"New Albany, OH",40.0817,-82.8071,39049,0,Yes,1421,2027,Tracked by Epoch AI since 2022-04-14; no IT power yet,0,1848
+Under Construction (planned >75MW; current below threshold),Google Omaha,Google,"Omaha, NE",41.2565,-95.9345,31055,0,Yes,395,2028,Tracked by Epoch AI since 2021-11-25; no IT power yet,0,474
+Under Construction (planned >75MW; current below threshold),Google Columbus,Google,"Columbus, OH",39.9612,-82.9988,39049,0,Yes,386,2027,Tracked by Epoch AI since 2021-10-01; no IT power yet,0,464
+Under Construction (planned >75MW; current below threshold),Google Pryor (North),Google,"Pryor, OK",36.2997,-95.3113,40097,0,Yes,368,2026,Tracked by Epoch AI since 2019-08-01; no IT power yet,0,442
+Under Construction (planned >75MW; current below threshold),STACK Infrastructure NVA02,STACK Infrastructure,"Manassas, VA",38.7498,-77.5358,51153,0,Yes,348,2028,Tracked by Epoch AI since 2019-10-19; no IT power yet,0,487
+Under Construction (planned >75MW; current below threshold),AWS New Albany,Amazon,"New Albany, OH",40.0817,-82.8071,39049,0,Yes,338,2027,Tracked by Epoch AI since 2022-06-01; no IT power yet,0,405
+Under Construction (planned >75MW; current below threshold),Google New Albany,Google,"New Albany, OH",40.0817,-82.8071,39049,0,Yes,333,2025,Tracked by Epoch AI since 2021-03-01; no IT power yet,0,400
+Under Construction (planned >75MW; current below threshold),Google Storey County,Google,"Storey County, NV",39.4021,-119.554,32029,0,Yes,300,2027,Tracked by Epoch AI since 2019-03-18; no IT power yet,0,389
+Under Construction (planned >75MW; current below threshold),Google Bristow,Google,"Bristow, VA",38.7204,-77.5364,51153,0,Yes,238,2026,Tracked by Epoch AI since 2021-07-01; no IT power yet,0,286
+Under Construction (planned >75MW; current below threshold),Google Council Bluffs (East),Google,"Council Bluffs, IA",41.2619,-95.8608,19155,0,Yes,237,2026,Tracked by Epoch AI since 2022-09-06; no IT power yet,0,284
+Under Construction (planned >75MW; current below threshold),Google Papillion,Google,"Papillion, NE",41.1544,-96.0428,31153,0,Yes,237,2024,Tracked by Epoch AI since 2020-03-04; no IT power yet,0,284
+Under Construction (planned >75MW; current below threshold),Microsoft Goodyear (PHX-10/11),Microsoft,"Goodyear, AZ",33.4353,-112.3576,04013,0,Yes,202,2025,Tracked by Epoch AI since 2021-06-21; no IT power yet,0,263
+Under Construction (planned >75MW; current below threshold),Meta-QTS Hillsboro 2,QTS / Meta,"Hillsboro, OR",45.5228,-122.9898,41067,0,Yes,180,2024,Tracked by Epoch AI since 2021-04-01; no IT power yet,0,243
+Under Construction (planned >75MW; current below threshold),QTS Richmond 2,QTS,"Sandston, VA",37.5238,-77.2144,51087,0,Yes,180,2026,Tracked by Epoch AI since 2022-04-01; no IT power yet,0,252
+Under Construction (planned >75MW; current below threshold),Meta Temple,Meta,"Temple, TX",31.0982,-97.3428,48027,0,Yes,178,2026,Tracked by Epoch AI since 2022-04-01; no IT power yet,0,231
+Under Construction (planned >75MW; current below threshold),AWS Berwick,Amazon,"Berwick, PA",41.055,-76.251,42037,0,Yes,169,2027,Tracked by Epoch AI since 2021-07-01; no IT power yet,0,212
+Under Construction (planned >75MW; current below threshold),Meta Kuna,Meta,"Kuna, ID",43.4918,-116.4202,16001,0,Yes,152,2026,Tracked by Epoch AI since 2022-07-01; no IT power yet,0,198
+Under Construction (planned >75MW; current below threshold),Meta Huntsville,Meta,"Toney, AL",34.8093,-86.7397,01089,0,Yes,146,2026,Tracked by Epoch AI since 2021-12-13; no IT power yet,0,198
+Under Construction (planned >75MW; current below threshold),Google Lancaster,Google,"Lancaster, OH",39.7139,-82.5993,39045,0,Yes,137,2025,Tracked by Epoch AI since 2021-10-01; no IT power yet,0,164
