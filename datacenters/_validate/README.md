@@ -90,6 +90,19 @@ all.
   0.144 vs 0.13) is close. This is the model error described in #20, now
   visible at every cooling-tower campus; no parameter was changed here.
 
+**NSRDB 2024 actual weather** (2026-12-25) gives the same picture:
+
+| metric | borrowed types | curated types |
+|---|---|---|
+| bias (annual) | −0.025 | +0.004 |
+| mean absolute error (annual) | 0.030 | 0.025 |
+| mean modeled quarterly swing | 0.046 | 0.097 |
+| mean reported quarterly swing | 0.041 | 0.041 |
+
+With curated types, no campus's annual PUE differs from the
+reference-weather value by more than 0.007. Lancaster is again the largest
+error (+0.050).
+
 The first run (2026-12-21) used the default peak PUE of 1.2 for every
 Google site, before the inventory had facility power: bias −0.025, MAE
 0.031 with the borrowed types.
@@ -101,8 +114,7 @@ Known gaps
 
 - The reported values are for 2025; NSRDB actual weather ends in 2024
   (`datacenters.cooling.NSRDB_LATEST_YEAR`), so the comparison uses 2024
-  or reference weather, not the weather of the reported year. Rerun with
-  `2024` (needs an NSRDB key) for the NSRDB figures.
+  or reference weather, not the weather of the reported year.
 - Google's TTM PUE includes Google's own overhead boundary (see the Google
   page); the model's $f$ and $c_{\min}$ for hyperscalers were set from
   the Central Ohio TTM values, so the Ohio rows are not independent.
