@@ -106,16 +106,17 @@ CI (`validate.yaml`) installs non-editable and runs all tests with coverage.
   (#4).
 - Power is IT power. The facility load is modeled from a peak PUE: Epoch
   AI's `Facility Power MW` over IT power (regenerated 2026-12-25), else
-  Epoch AI's default (1.2 hyperscaler, 1.4 other). `epoch.ai` is not
-  reachable from Claude sessions; the maintainer runs `_history.py`
-  locally. CoreWeave Chester VA's planned peak PUE (1.74) looks like an
+  Epoch AI's default (1.2 hyperscaler, 1.4 other). `epoch.ai` was
+  not reachable from earlier Claude sessions, so the maintainer runs
+  `_history.py` locally; it was reachable with `curl` on 2026-12-25.
+  CoreWeave Chester VA's planned peak PUE (1.74) looks like an
   Epoch AI inconsistency, kept as published (data README) (#5).
 - The default `load_factor` of 1.0 and the step at the completion year are
   assumptions with no authoritative source (#7).
-- Cooling types are curated for 20 of 72 facilities; the others borrow
-  the nearest curated type, which puts most Ohio and Virginia sites
-  (including Google's) on `liquid_dry_cooler`. Curating more sites changes
-  results more than any parameter (`_validate/README.md`).
+- Cooling types are curated for 36 of 72 facilities, including all 19 of
+  Google's (#21); the others borrow the nearest curated type. 23 of them
+  now borrow from a Google site, which puts most Ohio and Virginia sites on
+  `water_chiller` whatever their operator's design.
 - `cooling.NSRDB_LATEST_YEAR` (2024) is a constant, not probed; update it
   when the NSRDB adds a year.
 - The modeled seasonal PUE swing of cooling-tower sites is several times

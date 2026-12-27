@@ -118,11 +118,29 @@ by `python3 -m datacenters._cooling`:
 - `Cooling Source` - the citation for the type: an operator statement, or
   an Epoch AI satellite note.
 
-Curated 2026-12-21: 20 of 72 facilities. Liquid-cooled sites whose
+Curated: 36 of 72 facilities, 20 on 2026-12-21 and 16 of Google's on
+2026-12-25 (#21), which completes Google's 19. Liquid-cooled sites whose
 facility water class is not published are recorded as W45
 (`liquid_dry_cooler`), and this is noted in `Cooling Source`. Three of the
 sources (Meta, QTS, Google's 2012 cooling-tower note) are fleet statements,
 not site-specific ones; `Cooling Source` says so.
+
+The 16 Google types come from the cooling equipment that Epoch AI lists for
+each site (https://epoch.ai/data/ai-data-centers/directory, one page per
+site), checked where possible against the 2025 water use by location in
+Google's *2026 Environmental Report*, p. 97
+(https://sustainability.google/files/google-2026-environmental-report.pdf).
+Google's sites are 16 `water_chiller` and 3 `air_chiller` (Mesa, Storey
+County, Goodnight). Three are less certain than the rest:
+
+- **Google Red Oak** is mixed: Building 1 has cooling towers and Building 2
+  dry coolers, 77 MW each. It is recorded as `water_chiller` because
+  Building 1 has been in use longer and Building 2's operation is an
+  estimate. Google's expansion there is to be air cooled, so the type
+  should change when that load is added to the inventory.
+- **Goodnight** has no cooling type in Epoch AI. `air_chiller` rests on
+  Google, developer and county statements. It has no load until 2027.
+- **Google Kansas City East** rests on Epoch AI imagery alone.
 
 ## Method
 
