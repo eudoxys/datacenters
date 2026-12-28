@@ -30,6 +30,23 @@ default weather is NSRDB actual weather, which needs an NSRDB key in
 (`weather=False`) for the IT load only. The model is described in
 [`DESIGN.md`](DESIGN.md) and `datacenters.cooling`.
 
+## Use with `loads`
+
+`loads` does not contain the data centers listed here, with two exceptions
+to keep in mind when the two are added (eudoxys/loads#92):
+
+- **Industrial.** Some utilities report data centers as industrial customers
+  in EIA-861, and `loads` scales its industrial load to those sales. In 2018
+  this is 5.2 TWh or more, at Google and Amazon sites in Oregon, Google sites
+  in Oklahoma and South Carolina, and the Microsoft site in Wyoming. Until
+  that is corrected in `loads`, this energy is counted twice.
+- **Commercial.** `loads` contains server rooms in offices, and some data
+  centers in the CBECS "other" buildings. Data centers that are not listed
+  here belong in the commercial load. The boundary is the list, not a size.
+
+If the sum is calibrated to utility sales or to balancing authority demand,
+hold the data center load fixed.
+
 # Documentation
 
 See https://www.eudoxys.com/datacenters

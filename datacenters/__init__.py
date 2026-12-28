@@ -135,7 +135,8 @@ What is not promised
     MW` and `Expected Completion Year` come from Epoch AI's records and
     projections as retrieved (2026-12-28), not from what was announced in
     that year, and a facility appears only from its first Epoch AI record,
-    which can be later than the start of the site.
+    which can be later than the start of the site. For the sites of
+    `supplement.csv` they are the highest IT power found for a later year.
 
   - **Basis**: power is IT power capacity and a capacity, not an average
     demand, except for the sites of `supplement.csv` with Basis
@@ -158,11 +159,12 @@ What is not promised
     the type of the nearest facility with a curated type, which can differ
     from their real design.
 
-  - **Time**: load years 2018-2025 use the inventory of that year, whose
-    power is that of December 31, so a year of growth gets more than its
-    average load. Years before 2018 are rejected. Years from 2026 use the
-    2026 inventory (snapshot 2026-12-21); the planned power is assumed
-    to be reached as a step in the expected completion year, and facilities
+  - **Time**: load years 2018-2025 use the inventory of that year. The
+    power of Epoch AI facilities is that of December 31, so a year of growth
+    gets more than its average load. Some values of `supplement.csv` are held
+    from another year (`Notes` in the inventory names it). Years before 2018
+    are rejected. Years from 2026 use the 2026 inventory (snapshot
+    2026-12-28); the planned power is assumed to be reached as a step in the expected completion year, and facilities
     with no completion year stay at their 2026 power.
 
   - **Shape**: without a `loadshape`, the frames hold annual averages.
@@ -184,13 +186,22 @@ What is not promised
     is a FERC market region, not an EIA-930 balancing authority.
 
   - **Location**: counties are assigned from the inventory coordinates,
-    which locate some facilities only to the nearest town (see
+    which locate many facilities only to the nearest town (see
     `datacenters/data/README.md`).
 
   - **Provenance**: Epoch AI, *AI data centers*
     (https://epoch.ai/data/ai-data-centers, CC BY 4.0), retrieved
-    2026-12-21; see `datacenters/data/README.md` for the method and
-    attribution.
+    2026-12-28, and, for the sites of `supplement.csv`, EIA-861, operator
+    sustainability reports, SEC filings and published statements of site
+    power; see `datacenters/data/README.md` for the sources, the method and
+    the attribution.
+
+  - **Overlap with `loads`**: some listed data centers are also in the
+    industrial load of `loads`, because their utility reports them as
+    industrial in EIA-861, to which that load is scaled (5.2 TWh or more in
+    2018; eudoxys/loads#92). Adding the two packages counts them twice until
+    that is corrected. Data centers that are not listed here belong in the
+    commercial load of `loads`.
 
 Data
 ----

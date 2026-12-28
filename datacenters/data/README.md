@@ -140,9 +140,10 @@ The yearly files have these columns, in this order:
 
 The two facility power columns were added to `_history.py` for the cooling
 load (#8, `DESIGN.md` decision 6), and the files were regenerated with
-them on 2026-12-25; no other value changed. `Facility Power MW` is filled
-for all 72 facilities and `Planned Facility Power MW` for the 43 with
-planned power. Their ratio to IT power is the facility's peak PUE in
+them on 2026-12-25; no other value changed. In 2026,
+`Facility Power MW` is filled for 76 of the 77 Epoch AI facilities (not for
+Core42 Lake Mariner, see Method) and `Planned Facility Power MW` for the 43
+with planned power. It is blank for the sites of `supplement.csv`. Their ratio to IT power is the facility's peak PUE in
 `Datacenters.facilities`: 1.17-1.52 for current power, mostly near
 Epoch AI's defaults of 1.2 (hyperscalers) and 1.4 (others); a facility
 without facility power falls back to those defaults.
@@ -417,8 +418,15 @@ its 53 rows with the Epoch AI values (retrieved 2026-12-21) on any date from
   later than the start of the site.
 - **Revisions.** Epoch AI revises past values, so regenerating from a later
   download can change any year; compare with the summary above.
-- **Basis.** `Current Power MW` is IT power; total facility power is
-  typically 20-50% higher.
+- **Basis.** `Current Power MW` is IT power. For Epoch AI facilities it is a
+  capacity, and total facility power is typically 20-50% higher at peak. In
+  `supplement.csv` it is an average load or a capacity (`Basis`).
+- **Overlap with `eudoxys/loads`.** The industrial load of `loads` is scaled to
+  EIA-861 industrial sales, which contain some of the sites listed here: at
+  least 5.2 TWh in 2018 (Pryor, The Dalles, Berkeley County, Cheyenne, and
+  Amazon in Oregon). The numbers by state and year, and the correction, are in
+  eudoxys/loads#92. Data centers that are not listed here belong in the
+  commercial load of `loads`.
 - **Projections near the snapshot.** The download does not mark which
   records are observed and which are projected. A record dated shortly
   before the retrieval date (for example Google Fort Wayne and Google Red
@@ -428,4 +436,8 @@ its 53 rows with the Epoch AI values (retrieved 2026-12-21) on any date from
   them by editing `FIPS` in `facilities.csv`): Meta
   Hyperion ("Holly Ridge, LA") geocodes to Morehouse Parish but is reported
   to be in Richland Parish; CoreWeave Helios ("Afton, TX") geocodes to
-  Motley County, but Afton is in Dickens County.
+  Motley County, but Afton is in Dickens County. For the sites of
+  `supplement.csv`, the FIPS code of Meta Stanton Springs is set by hand
+  (Newton County, GA), Meta New Albany has the same town point as Meta
+  Prometheus (Franklin County, OH), although the campus may be in Licking
+  County, and the NSA Utah Data Center has an approximate site point.

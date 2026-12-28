@@ -20,7 +20,9 @@
 
 - [ ] Curate cooling types for the other 65 facilities (`datacenters/data/README.md`)
 
-- [ ] First release (`26.12.0` or later) after repository settings: GitHub Pages from Actions, delete branches on merge
+- [x] First release (`26.12.0`, 2026-12-27)
+
+- [ ] Release with the load years from 2018, the 40 MW cutoff and the sites that Epoch AI does not track (not in `26.12.0`)
 
 # Data and model
 
