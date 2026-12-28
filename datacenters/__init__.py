@@ -247,12 +247,13 @@ What is not promised
     power; see `datacenters/data/README.md` for the sources, the method and
     the attribution.
 
-  - **Overlap with `loads`**: some listed data centers are also in the
-    industrial load of `loads`, because their utility reports them as
-    industrial in EIA-861, to which that load is scaled (5.2 TWh or more in
-    2018; eudoxys/loads#92). Adding the two packages counts them twice until
-    that is corrected. Data centers that are not listed here belong in the
-    commercial load of `loads`.
+  - **Overlap with `loads`**: some utilities report data centers as
+    industrial in EIA-861, to which the industrial load of `loads` is scaled
+    (5.2 TWh or more in 2018). `Datacenters.industrial_MWh` gives this energy
+    by state and year, and `loads` takes it out of the sales
+    (eudoxys/loads#92). It is a lower limit: it has only the data centers found
+    in the sales of six utilities. Data centers that are not listed here
+    belong in the commercial load of `loads`.
 
 Data
 ----
@@ -277,6 +278,8 @@ flowchart LR
     geocoder[("Census geocoder")] -.->|"python3 -m datacenters._geocode"| facilitiescsv[("data/facilities.csv")]
     facilitiescsv -.-> inventory
     supplement[("data/supplement.csv")] -.-> inventory
+    eia[("EIA-861 sales")] -.->|"python3 -m datacenters._industrial"| industrialcsv[("data/industrial_datacenters.csv")]
+    industrialcsv --> industrial["Datacenters.industrial_MWh"]
     inventory --> facilities["Datacenters.facilities"]
     facilitiescsv -->|"Cooling"| facilities
     counties[("fips.Counties")] --> facilities

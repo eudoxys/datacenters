@@ -47,14 +47,16 @@ loads again. Loads with `-W none` or with your own weather are not cached.
 
 ## Use with `loads`
 
-`loads` does not contain the data centers listed here, with two exceptions
-to keep in mind when the two are added (eudoxys/loads#92):
+`loads` adds the data centers listed here as its `datacenter` sector. Two parts
+of its other sectors also have data center load (eudoxys/loads#92):
 
 - **Industrial.** Some utilities report data centers as industrial customers
   in EIA-861, and `loads` scales its industrial load to those sales. In 2018
   this is 5.2 TWh or more, at Google and Amazon sites in Oregon, Google sites
-  in Oklahoma and South Carolina, and the Microsoft site in Wyoming. Until
-  that is corrected in `loads`, this energy is counted twice.
+  in Oklahoma and South Carolina, and the Microsoft site in Wyoming.
+  `Datacenters.industrial_MWh(year)` gives this energy by state, and `loads`
+  takes it out of the sales. It is a lower limit, because other utilities can
+  have data centers in the same class.
 - **Commercial.** `loads` contains server rooms in offices, and some data
   centers in the CBECS "other" buildings. Data centers that are not listed
   here belong in the commercial load. The boundary is the list, not a size.

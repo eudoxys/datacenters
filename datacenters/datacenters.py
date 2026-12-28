@@ -811,6 +811,66 @@ class Datacenters(pd.DataFrame):
             raise ValueError(f"year must be an integer no earlier than {cls.FIRST_YEAR}, got {year}")
         return cls.INVENTORY if year >= cls.VINTAGE else cls.HISTORY.format(year=int(year))
 
+    @staticmethod
+    def industrial_MWh(year:int) -> pd.Series:
+        """Get the data center energy in the EIA-861 industrial sales by state
+
+        Some utilities report data centers as industrial customers in EIA-861.
+        Take this energy out of a state's industrial sales before you add
+        `Datacenters` to a load that is scaled to those sales, or the same
+        load is counted twice.
+
+        Arguments
+        ---------
+
+          - `year`: year of the industrial sales. A year after the last one in
+            the table uses the last year (2025). A year before the first one
+            (2018) gives an empty series, with a warning in the log.
+
+        Returns
+        -------
+
+          - `pd.Series`: annual energy (MWh), named `industrial_MWh` and
+            indexed by `state`. A state that is not in the index has none
+            that is known.
+
+        Examples
+        --------
+
+        Get the energy in the 2018 industrial sales using the command
+
+            print(Datacenters.industrial_MWh(2018))
+
+        which outputs the following
+
+            state
+            OK    1400245.0
+            OR    1964639.0
+            SC    1252681.0
+            WY     622725.0
+            Name: industrial_MWh, dtype: float64
+
+        Caveats
+        -------
+
+          - This is all the energy of the customer, with cooling and all
+            buildings. It is not the load of the listed facilities in
+            `Datacenters`, and is not equal to it.
+
+          - Only data centers found from the sales of six utilities are
+            included, so the energy is a lower limit.
+        """
+        # imported here so that `python3 -m datacenters._industrial` runs without a warning
+        from datacenters import _industrial # pylint: disable=import-outside-toplevel
+        table = _industrial.read()
+        first,last = table["year"].min(),table["year"].max()
+        if year < first:
+            _logger.warning(f"{year=}: no table of industrial-billed data centers before {first}")
+        elif year > last:
+            _logger.debug(f"{year=}: using the industrial-billed data centers of {last}")
+        table = table[table["year"] == min(year,last)]
+        return table.groupby("state")["industrial_MWh"].sum().astype(float)
+
     @classmethod
     def load_MW(cls,
         current_MW:float,

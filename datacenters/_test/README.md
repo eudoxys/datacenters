@@ -98,6 +98,18 @@ overlap with Epoch AI.
 
 	pytest datacenters/_test/test_history.py
 
+test_industrial.py
+------------------
+
+Fast, offline, except one test marked `network`. Checks
+`Datacenters.industrial_MWh` (sum by state, the last year after the table, an
+empty series and a warning before it, states with no row), the build of the
+table from synthetic EIA-861 sales, and that the checked-in table agrees with
+`UTILITIES`. The `network` test builds the 2022 rows from EIA-861 (one file,
+a few seconds) and compares them with the table.
+
+	pytest datacenters/_test/test_industrial.py
+
 test_cli.py
 -----------
 
