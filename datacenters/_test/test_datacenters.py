@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from fips import Counties
-from datacenters import Datacenters
+from datacenters import Datacenters, cooling
 
 ZERO_COLUMNS = [x for x in Datacenters.COLUMNS
     if x not in ("elec_baseload_MW","elec_net_MW","elec_total_MW")]
@@ -32,7 +32,7 @@ def test_facility_regions():
 
 def test_invariants():
     """Electric columns are equal and nonnegative; the others are zero"""
-    for year in (2026,2027,2028,2035):
+    for year in (2018,2022,2025,2026,2027,2028,2035):
         data = Datacenters(year=year,weather=False)
         assert (data["elec_total_MW"] >= 0).all()
         assert (data["elec_baseload_MW"] == data["elec_total_MW"]).all()
@@ -41,7 +41,7 @@ def test_invariants():
 
 def test_totals():
     """County totals add up to the facility loads"""
-    for year,load_factor in [(2026,1.0),(2028,0.6)]:
+    for year,load_factor in [(2018,1.0),(2024,0.6),(2026,1.0),(2028,0.6)]:
         facilities = Datacenters.facilities(year,load_factor)
         data = Datacenters(year=year,load_factor=load_factor,weather=False)
         assert data["elec_total_MW"].sum() == pytest.approx(facilities["elec_total_MW"].sum())
@@ -197,7 +197,8 @@ def test_loadshape_errors(kwargs):
 
 @pytest.mark.parametrize("kwargs",[
     {"county":"Shelby"},
-    {"year":2025},
+    {"year":2017},
+    {"year":2025.5},
     {"year":2026.5},
     {"load_factor":0.0},
     {"load_factor":1.5},
@@ -208,6 +209,42 @@ def test_errors(kwargs):
     """Invalid arguments raise ValueError"""
     with pytest.raises(ValueError):
         Datacenters(**kwargs)
+
+@pytest.mark.parametrize("year",range(Datacenters.FIRST_YEAR,Datacenters.VINTAGE))
+def test_past_year(year):
+    """A past year has the facilities and current power of its own inventory"""
+    path = Datacenters.INVENTORY.replace("us_2026.csv",f"us_{year}.csv")
+    assert Datacenters.inventory_path(year) == path
+    inventory = pd.read_csv(path).set_index("Data Center")
+    facilities = Datacenters.facilities(year,weather=False)
+    assert list(facilities.index) == list(inventory.index)
+    assert (facilities["elec_total_MW"] == inventory["Current Power MW"]).all()
+    assert (facilities["peak_pue"] >= 1 + facilities["operator"].map(cooling.OVERHEAD_PU)
+        + facilities["operator"].map(cooling.COOLING_MIN_PU)).all()
+
+def test_inventory_path():
+    """The vintage inventory serves the vintage and later years"""
+    for year in (Datacenters.VINTAGE,Datacenters.VINTAGE+1,2040):
+        assert Datacenters.inventory_path(year) == Datacenters.INVENTORY
+
+@pytest.mark.parametrize("year",[2017,2024.5])
+def test_facilities_year_errors(year):
+    """Facilities of an unsupported year raise ValueError"""
+    with pytest.raises(ValueError):
+        Datacenters.facilities(year,weather=False)
+
+def test_past_year_places():
+    """A place with no data center in the inventory of the year has no load"""
+    assert Datacenters("TN",year=2018).empty
+    assert (Datacenters("TN","Shelby",year=2018).iloc[:,0] == 0).all()
+
+def test_past_year_weather():
+    """A past year uses its own actual weather, or the latest NSRDB year"""
+    data = Datacenters(year=2023)
+    assert data.attrs["weather_year"] == 2023
+    assert (data["elec_cooling_MW"] >= 0).all()
+    assert data["elec_cooling_MW"].sum() > 0
+    assert Datacenters(year=2025).attrs["weather_year"] == cooling.NSRDB_LATEST_YEAR
 
 def test_missing_fips(tmp_path,monkeypatch):
     """A facility with no FIPS code is reported"""
@@ -238,8 +275,6 @@ def test_inventory_fips(year):
     assert set(inventory["FIPS"]) <= set(Counties()["FIPS"])
 
 # weather-dependent cooling load (DESIGN.md; synthetic weather from conftest.py)
-
-from datacenters import cooling
 
 def test_cooling_invariants():
     """With weather: total = net = baseload + cooling, cooling >= 0, others zero"""

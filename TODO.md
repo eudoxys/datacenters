@@ -12,6 +12,8 @@
 
 - [x] Curate cooling types for Google's sites, #21 (`datacenters/data/facilities.csv`)
 
+- [x] Load years 2018-2025 from the yearly inventories, #6 (see `Datacenters.inventory_path`)
+
 - [ ] Curate cooling types for the other 36 facilities (`datacenters/data/README.md`)
 
 - [ ] First release (`26.12.0` or later) after repository settings: GitHub Pages from Actions, delete branches on merge

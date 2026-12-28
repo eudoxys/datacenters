@@ -10,6 +10,13 @@ layout of the industrial loads of [`loads`](https://github.com/eudoxys/loads),
 which does not include data centers. It is meant for power-system planning
 studies that need to add large data center loads to county loads.
 
+Load years start in 2018. Each year from 2018 to 2025 uses the inventory of
+that year (power on December 31), and 2026 and later years use the 2026
+inventory. The inventories contain only the facilities that Epoch AI tracks,
+so the early years are small: the total IT load is 0 MW for 2018-2020,
+48 MW for 2021 and 2022, 340 MW for 2023, 1,745 MW for 2024, and 5,839 MW
+for 2025.
+
 By default the load includes a weather-dependent cooling load: the IT load
 times an hourly PUE driven by the county's weather from
 [`weather`](https://github.com/eudoxys/weather), reported as
@@ -109,6 +116,18 @@ outputs
     Motley,132.0,132.0,132.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Shackelford,1400.0,1400.0,1400.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Taylor,1496.0,1496.0,1496.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+
+Get a past year from the inventory of that year:
+
+    datacenters print -S VA -y 2024 -W none -f csv
+
+outputs
+
+    county,elec_baseload_MW,elec_net_MW,elec_total_MW,nonelec_baseload_MW,nonelec_total_MW,elec_heating_MW,elec_cooling_MW,elec_dg_MW,nonelec_heating_MW,nonelec_cooling_MW
+    Chesterfield,27.0,27.0,27.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Henrico,94.0,94.0,94.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Loudoun,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Prince William,172.0,172.0,172.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 
 Select by balancing authority (`-B`, a FERC market region from
 `fips.Counties` `REGION`) or interconnection (`-I`, `fips.Counties`

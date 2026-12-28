@@ -18,8 +18,8 @@ and year.
 
 - **Selectors:** BA, state, and county (each with "All"; state choices
   follow the BA, county choices follow the state), and year from
-  `Datacenters.VINTAGE` (2026) to two years after the last
-  `Expected Completion Year`.
+  `Datacenters.FIRST_YEAR` (2018) to two years after the last
+  `Expected Completion Year` (default `Datacenters.VINTAGE`, 2026).
 - **Summary:** number of facilities (operational and under construction),
   counties and states; total load in the year and its split between
   operational and under-construction facilities; the largest facility; the

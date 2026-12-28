@@ -34,7 +34,8 @@ inventory: index and columns for all, state, and county selections; state
 and county names match `fips.Counties`; electric columns equal and
 nonnegative and the others zero; county totals add up to the facility
 loads; facility balancing authority and interconnection match the
-`fips` county; the completion-year rule and the load factor; empty or zero results
+`fips` county; the inventory of each past year (2018-2025) and its weather
+year; the completion-year rule and the load factor; empty or zero results
 for places without data centers; the `COUNTY_ST` column name of a single county;
 `loadshape` rollout from a frame and a dict (index, columns, repetition
 and truncation of `shape`) for one county and as one column per county; `ValueError` for invalid arguments; and

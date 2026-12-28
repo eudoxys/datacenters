@@ -94,7 +94,7 @@ def main(argv:list[str]|None=None) -> int:
     parser.add_argument("-I","--interconnection",
         help="interconnection (fips.Counties SYSTEM: EAST, WECC, ERCOT, AK, HI) (default all)")
     parser.add_argument("-y","--year",type=int,default=Datacenters.VINTAGE,
-        help=f"year of the load (default {Datacenters.VINTAGE})")
+        help=f"year of the load, {Datacenters.FIRST_YEAR} or later (default {Datacenters.VINTAGE})")
     parser.add_argument("-l","--load_factor",type=float,default=1.0,
         help="ratio of average load to reported power (default 1.0)")
     parser.add_argument("-L","--loadshape",
