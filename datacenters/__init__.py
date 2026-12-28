@@ -94,9 +94,9 @@ returns a frame that is expected to satisfy:
   2. **Names.** `state` and `county` are the `ST` and `COUNTY` values of
      `fips.Counties`, so the frame aligns with `loads` frames.
 
-  3. **Invariants.** `elec_total_MW == elec_net_MW == elec_baseload_MW +
-     elec_cooling_MW`, with `elec_cooling_MW >= 0`; the other columns are
-     zero. With `weather=False`, `elec_cooling_MW` is zero, so
+  3. **Invariants.**
+     `elec_total_MW == elec_net_MW == elec_baseload_MW + elec_cooling_MW`,
+     with `elec_cooling_MW >= 0`; the other columns are zero. With `weather=False`, `elec_cooling_MW` is zero, so
      `elec_baseload_MW == elec_net_MW == elec_total_MW`.
 
   4. **Totals.** Let $I$ be the sum over a county's facilities of
@@ -113,6 +113,51 @@ returns a frame that is expected to satisfy:
      is downloaded and cached by that package (nothing is downloaded with
      `weather=False`, or for counties with no data center).
 
+### Power usage effectiveness (PUE)
+
+PUE is the power that a whole data center uses, divided by the power that
+its IT equipment (servers, storage and network) uses:
+
+$$\\mathrm{PUE} = \\frac{\\text{facility power}}{\\text{IT power}}$$
+
+A PUE of 1.0 means that all the power goes to the IT equipment. The part
+above 1.0 is cooling, and losses in power distribution and backup power
+(UPS). For example, a data center with 100 MW of IT load and a PUE of 1.2
+draws 120 MW from the grid. A lower PUE means less overhead, not less load.
+
+The inventories give IT power, but the grid supplies facility power, so
+`Datacenters` multiplies the IT load by a PUE that it calculates for each
+hour:
+
+$$\\mathrm{PUE}(t) = 1 + f + c(t)$$
+
+  - $f$ is the fixed overhead that is not cooling. It is part of
+    `elec_baseload_MW`.
+
+  - $c(t)$ is the cooling. It is `elec_cooling_MW`, per MW of IT load. For
+    most cooling types it is at its minimum in weather that is cool enough
+    for cooling without compressors, and rises to its peak at the hottest hours of the county's
+    weather (or the most humid ones, if the cooling type evaporates water).
+
+| Operator class | Fixed overhead $f$ | Minimum $c$ | Lowest PUE | Default peak PUE |
+| -------------- | -----------------: | ----------: | ---------: | ---------------: |
+| Hyperscaler (Amazon, Apple, Google, Meta, Microsoft, Oracle) | 0.03 | 0.01 | 1.04 | 1.2 |
+| Other | 0.06 | 0.02 | 1.08 | 1.4 |
+
+The **peak PUE** is the PUE at the hottest conditions. It sizes the grid
+connection. It is Epoch AI's facility power over IT power where the inventory
+has both, and otherwise the default above. The **annual PUE** is the average
+over the year, weighted by IT load, and it sets the annual energy. It is
+lower than the peak PUE, because most hours are cooler. Operators usually
+publish an annual PUE, so do not compare it with a peak PUE.
+`Datacenters.facilities` gives both, as `peak_pue` and `annual_pue`. For
+example, Colossus 1 in 2028 has a peak PUE of 1.25 and an annual PUE of 1.148
+with reference weather.
+
+With `weather=False` no PUE is applied, and the loads are the IT load only.
+See `datacenters.cooling` for the full model, its parameters and their
+sources.
+
 What is not promised
 --------------------
 
@@ -126,16 +171,17 @@ What is not promised
 
   - **Totals by year**: the IT load of all counties (`load_factor` 1.0) is
     1,602 MW for 2018, 1,849 MW for 2019, 2,372 MW for 2020, 2,815 MW for 2021,
-    3,277 MW for 2022, 4,092 MW for 2023, 6,009 MW for 2024, and 10,817 MW for
-    2025. Part of the growth is better coverage of recent years. A zero load
-    means that no listed facility had IT power, not that the county had no data
-    center load.
+    3,277 MW for 2022, 4,092 MW for 2023, 6,009 MW for 2024, and 10,817 MW
+    for 2025. Part of the growth is better coverage of recent years. A zero
+    load means that no listed facility had IT power, not that the county had
+    no data center load.
 
-  - **Hindsight**: in the inventories for past years, `Planned Final Power
-    MW` and `Expected Completion Year` come from Epoch AI's records and
-    projections as retrieved (2026-12-28), not from what was announced in
-    that year, and a facility appears only from its first Epoch AI record,
-    which can be later than the start of the site.
+  - **Hindsight**: in the inventories for past years,
+    `Planned Final Power MW` and `Expected Completion Year` come from Epoch
+    AI's records and projections as retrieved (2026-12-28), not from what
+    was announced in that year, and a facility appears only from its first
+    Epoch AI record, which can be later than the start of the site. For the sites of
+    `supplement.csv` they are the highest IT power found for a later year.
 
   - **Basis**: power is IT power capacity and a capacity, not an average
     demand, except for the sites of `supplement.csv` with Basis
@@ -158,11 +204,12 @@ What is not promised
     the type of the nearest facility with a curated type, which can differ
     from their real design.
 
-  - **Time**: load years 2018-2025 use the inventory of that year, whose
-    power is that of December 31, so a year of growth gets more than its
-    average load. Years before 2018 are rejected. Years from 2026 use the
-    2026 inventory (snapshot 2026-12-21); the planned power is assumed
-    to be reached as a step in the expected completion year, and facilities
+  - **Time**: load years 2018-2025 use the inventory of that year. The
+    power of Epoch AI facilities is that of December 31, so a year of growth
+    gets more than its average load. Some values of `supplement.csv` are held
+    from another year (`Notes` in the inventory names it). Years before 2018
+    are rejected. Years from 2026 use the 2026 inventory (snapshot
+    2026-12-28); the planned power is assumed to be reached as a step in the expected completion year, and facilities
     with no completion year stay at their 2026 power.
 
   - **Shape**: without a `loadshape`, the frames hold annual averages.
@@ -184,13 +231,22 @@ What is not promised
     is a FERC market region, not an EIA-930 balancing authority.
 
   - **Location**: counties are assigned from the inventory coordinates,
-    which locate some facilities only to the nearest town (see
+    which locate many facilities only to the nearest town (see
     `datacenters/data/README.md`).
 
   - **Provenance**: Epoch AI, *AI data centers*
     (https://epoch.ai/data/ai-data-centers, CC BY 4.0), retrieved
-    2026-12-21; see `datacenters/data/README.md` for the method and
-    attribution.
+    2026-12-28, and, for the sites of `supplement.csv`, EIA-861, operator
+    sustainability reports, SEC filings and published statements of site
+    power; see `datacenters/data/README.md` for the sources, the method and
+    the attribution.
+
+  - **Overlap with `loads`**: some listed data centers are also in the
+    industrial load of `loads`, because their utility reports them as
+    industrial in EIA-861, to which that load is scaled (5.2 TWh or more in
+    2018; eudoxys/loads#92). Adding the two packages counts them twice until
+    that is corrected. Data centers that are not listed here belong in the
+    commercial load of `loads`.
 
 Data
 ----

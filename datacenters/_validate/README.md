@@ -13,14 +13,18 @@ Inputs
 | Input | File | Basis |
 |---|---|---|
 | Reported PUE | `google_pue_2025.csv` | Google, *2025 PUE Yearly Report*, US campuses, quarterly and trailing-twelve-month (TTM) PUE, https://www.datacenters.google/efficiency (retrieved 2026-12-21) |
-| Facilities | `datacenters/data/us_2026.csv`, `facilities.csv` | inventory, curated cooling type (all 12 since #21), peak PUE |
+| Facilities | `datacenters/data/us_2026.csv`, `facilities.csv` | inventory (Epoch AI facilities), curated cooling type (all 12 since #21), peak PUE |
 | Weather | `eudoxys/weather` | reference AMY2018, or NSRDB actual weather of a year |
 
 `google_pue_2025.csv` maps 12 of Google's US campuses to inventory
 facilities. "Council Bluffs, Iowa" is mapped to *Google Council Bluffs
 (East)*, although Google reports a second Council Bluffs facility (TTM
 1.08); "Loudoun County, Virginia" is mapped to *Google Arcola*
-(Sterling, VA). Campuses with no inventory facility are left out.
+(Sterling, VA). Google also reports Berkeley County, South Carolina, which has
+been in the inventory since 2026-12-28 (`supplement.csv`), but is not in this
+comparison. For The Dalles and Mayes County, the facility used is the new
+buildings that Epoch AI tracks, not the original campus. Campuses with no
+inventory facility are left out.
 
 Procedure
 ---------

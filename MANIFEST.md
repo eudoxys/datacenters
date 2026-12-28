@@ -17,7 +17,7 @@ Update this file in the same PR that adds, moves, or deletes a file.
 - Change the load rule or columns: `datacenters/datacenters.py`; its docstring example, `datacenters/__init__.py` Description and Data sections, `README.md`; test in `datacenters/_test/test_datacenters.py`
 - Add a CLI option: `datacenters/cli.py`, `datacenters/__init__.py` Syntax section; test in `datacenters/_test/test_cli.py`
 - Update the inventories: run `python3 -m datacenters._history --retrieved YYYY-MM-DD` (add new facilities to `datacenters/data/facilities.csv` and fill their `FIPS` with `python3 -m datacenters._geocode` first), update `datacenters/data/README.md`
-- Add a site that Epoch AI does not track: `datacenters/data/supplement.csv` and `datacenters/data/facilities.csv`, then run `datacenters._history` for that year
+- Add or update a site that Epoch AI does not track: `datacenters/data/supplement.csv` and `datacenters/data/facilities.csv`, then run `datacenters._history` for that year
 - Review results by BA, state, county, and year: `marimo run datacenters/_review/review.py`
 - Work on the cooling load, weather, or PUE: `DESIGN.md` first, then `datacenters/cooling.py`; tests in `datacenters/_test/test_cooling.py` (synthetic weather from `datacenters/_test/conftest.py`)
 - Curate cooling types: `Cooling` and `Cooling Source` in `datacenters/data/facilities.csv`, check with `python3 -m datacenters._cooling`
@@ -79,7 +79,7 @@ Update this file in the same PR that adds, moves, or deletes a file.
 |---|---|---|
 | `README.md` | user overview | |
 | `CLAUDE.md` | assistant guidance | |
-| `DESIGN.md` | proposed cooling-load design (#8 part 2) | draft; not implemented |
+| `DESIGN.md` | cooling-load design (#8 part 2), load years, inventory sources and cutoff | implemented |
 | `MANIFEST.md` | this file | |
 | `CONTRIBUTING.md` | contributor guide | approved-issue rule |
 | `TODO.md` | roadmap | |

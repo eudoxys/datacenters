@@ -220,13 +220,15 @@ Caveats
     planned power; smaller data centers are not included, so county totals
     are lower bounds.
 
-  - Power is IT power capacity from Epoch AI. The facility load adds a
+  - Power is IT power, from Epoch AI or from the sources of
+    `datacenters/data/supplement.csv`. The facility load adds a
     modeled overhead and cooling load (`datacenters.cooling`), whose
     parameters are assumptions. The peak PUE is Epoch AI's total facility
     power over IT power where the inventory has it (`Facility Power MW`),
     and otherwise Epoch AI's default of 1.2 (hyperscalers) or 1.4.
 
-  - Reported power is a capacity, not an average demand. The default load
+  - Epoch AI power is a capacity, not an average demand, and so is that of
+    the colocation and NSA sites of `supplement.csv`. The default load
     factor of 1.0 is an assumption with no authoritative source; set
     `load_factor` to change it. The power of the Google, Meta, Amazon,
     Microsoft and Apple sites of `supplement.csv` is an average IT load
@@ -247,9 +249,9 @@ Caveats
     differ from their real design.
 
   - Years from `Datacenters.FIRST_YEAR` to the year before
-    `Datacenters.VINTAGE` use the inventory of that year, whose power is
-    that of December 31. In a year of growth this is more than the average
-    power of the year. Years before `Datacenters.FIRST_YEAR` are not
+    `Datacenters.VINTAGE` use the inventory of that year. The power of
+    Epoch AI facilities is that of December 31, which in a year of growth is
+    more than the average power of the year. Years before `Datacenters.FIRST_YEAR` are not
     supported.
 
   - The inventories hold the facilities that Epoch AI tracks and the sites
