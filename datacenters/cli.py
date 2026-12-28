@@ -14,8 +14,9 @@ outputs
                     elec_baseload_MW  elec_net_MW  elec_total_MW  nonelec_baseload_MW  nonelec_total_MW  elec_heating_MW  elec_cooling_MW  elec_dg_MW  nonelec_heating_MW  nonelec_cooling_MW
     county
     Chesterfield                82.0         82.0           82.0                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
-    Henrico                    562.0        562.0          562.0                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
-    Loudoun                     77.0         77.0           77.0                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
+    Henrico                    691.3        691.3          691.3                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
+    Loudoun                    451.7        451.7          451.7                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
+    Mecklenburg                205.4        205.4          205.4                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
     Prince William             323.0        323.0          323.0                  0.0               0.0              0.0              0.0         0.0                 0.0                 0.0
 
     datacenters print -B PJM -y 2028 -W none -f csv
@@ -23,15 +24,20 @@ outputs
 outputs
 
     state,county,elec_baseload_MW,elec_net_MW,elec_total_MW,nonelec_baseload_MW,nonelec_total_MW,elec_heating_MW,elec_cooling_MW,elec_dg_MW,nonelec_heating_MW,nonelec_cooling_MW
+    IL,Cook,93.8,93.8,93.8,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    IL,DeKalb,62.5,62.5,62.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    IL,DuPage,68.0,68.0,68.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    NJ,Cumberland,50.0,50.0,50.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     OH,Fairfield,137.0,137.0,137.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    OH,Franklin,2478.0,2478.0,2478.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    OH,Franklin,2532.9,2532.9,2532.9,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     OH,Trumbull,214.0,214.0,214.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     OH,Wood,422.0,422.0,422.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     PA,Columbia,169.0,169.0,169.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     PA,Lancaster,92.0,92.0,92.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     VA,Chesterfield,113.0,113.0,113.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    VA,Henrico,658.0,658.0,658.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    VA,Loudoun,77.0,77.0,77.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Henrico,787.3,787.3,787.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Loudoun,451.7,451.7,451.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Mecklenburg,205.4,205.4,205.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     VA,Prince William,586.0,586.0,586.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 
 With the load shape file `shape.csv`
@@ -48,12 +54,12 @@ the command
 
 outputs one column per county
 
-                               Chesterfield_VA  Henrico_VA  Loudoun_VA  Prince William_VA
+                               Chesterfield_VA  Henrico_VA  Loudoun_VA  Mecklenburg_VA  Prince William_VA
     datetime
-    2028-07-01 00:00:00+00:00            101.7       592.2        69.3              527.4
-    2028-07-01 01:00:00+00:00            113.0       658.0        77.0              586.0
-    2028-07-01 02:00:00+00:00            124.3       723.8        84.7              644.6
-    2028-07-01 03:00:00+00:00            113.0       658.0        77.0              586.0
+    2028-07-01 00:00:00+00:00            101.7      708.57      406.53          184.86              527.4
+    2028-07-01 01:00:00+00:00            113.0      787.30      451.70          205.40              586.0
+    2028-07-01 02:00:00+00:00            124.3      866.03      496.87          225.94              644.6
+    2028-07-01 03:00:00+00:00            113.0      787.30      451.70          205.40              586.0
 """
 
 import sys
