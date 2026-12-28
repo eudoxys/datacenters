@@ -18,6 +18,8 @@
 
 - [x] Cache of the hourly county loads, #30 (see `datacenters.datacenters`)
 
+- [x] Data center energy in EIA-861 industrial sales by state, eudoxys/loads#94 (see `Datacenters.industrial_MWh`)
+
 - [ ] Fill the gaps of `datacenters/data/supplement.csv` (list in `datacenters/data/README.md`)
 
 - [ ] Curate cooling types for the other 65 facilities (`datacenters/data/README.md`)
