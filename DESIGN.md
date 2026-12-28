@@ -1,4 +1,4 @@
-# eudoxys/datacenters — package design (draft 3)
+# eudoxys/datacenters — package design (draft 4)
 
 Status: draft, 2026-12-21; open questions 1-6 of draft 1 answered by the
 maintainer 2026-12-21 (decisions 1, 5b, 5c, 8, 12b, 13, 14); open questions
@@ -6,7 +6,8 @@ maintainer 2026-12-21 (decisions 1, 5b, 5c, 8, 12b, 13, 14); open questions
 under Cooling types). Agreed (merged in #18) and implemented in
 `datacenters/cooling.py`, 2026-12-21, with one deviation noted in the
 dependency table: the latest NSRDB year is a constant. The inventories
-were regenerated with `Facility Power MW` on 2026-12-25. The flat load, the `loadshape` argument and the
+were regenerated with `Facility Power MW` on 2026-12-25. Load years
+2018-2025 were added on 2026-12-28 (decision 16, #6). The flat load, the `loadshape` argument and the
 `COUNTY_ST` column names (#8 part 1, PR #17) are described in the
 docstrings, which are authoritative for what exists.
 
@@ -30,8 +31,8 @@ Excluded:
 - weather for points other than county centers (that is `eudoxys/weather`'s
   scope).
 
-Coverage: the facilities in the inventory (2026 vintage), load years from
-2026 on, and weather from `eudoxys/weather`. That means NSRDB actual
+Coverage: the facilities in the yearly inventories (2018-2026), load years
+from 2018 on (decision 16), and weather from `eudoxys/weather`. That means NSRDB actual
 weather (1998-2024 when this was written) or COMstock AMY2018 reference
 weather.
 
@@ -63,6 +64,7 @@ reversed decision in place and note the date.
 | 13 | `load_factor` applies to IT power only. Cooling and overhead follow from IT power, so the total scales with it (maintainer, 2026-12-21). |
 | 14 | Operator class: Amazon, Google, Meta (including QTS / Meta), Microsoft and Oracle are hyperscalers; all other owners are "other". This follows Epoch AI's hyperscaler default. The list is a class attribute and is reported in `Datacenters.facilities`. |
 | 15 | `weather` also accepts weather supplied by the user, for weather scenarios (maintainer, 2026-12-21). It can be a `pd.DataFrame`, or a path to a CSV file, with a date/time index and the `eudoxys/weather` columns `temperature_degF` and `humidity_pc`. One frame or file applies to every county selected. A `dict` maps `COUNTY_ST` names to frames or paths, and a selected county missing from the dict is a `ValueError`. The weather is placed on the load-year calendar by decision 9 and must cover every hour of the output index. |
+| 16 | Load years 2018-2025 use the inventory of that year (`us_YYYY.csv`), and years from 2026 use the 2026 inventory (#6, 2026-12-28). The power of December 31 applies to the whole year, as the 2026 snapshot does for 2026. This is an assumption that overstates the average load of a year of growth. Years before 2018 are a `ValueError`. Weather follows decisions 1 and 1b: the year's own NSRDB weather through 2024, and 2024 weather for 2025. |
 
 ## Conventions inherited
 

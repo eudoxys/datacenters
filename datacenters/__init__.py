@@ -64,7 +64,8 @@ Optional arguments
 
   - `-w|--warning`: enable warning messages from python
 
-  - `-y|--year YEAR`: year of the load (default 2026, the inventory vintage)
+  - `-y|--year YEAR`: year of the load, 2018 or later (default 2026, the
+    inventory vintage)
 
 Errors are reported as a one-line message on stderr with exit code 1; use
 `-d|--debug` to get the full traceback instead.
@@ -77,11 +78,11 @@ provides their electric load by county, in the column layout of the
 industrial loads of `loads.industry.Industry` (github.com/eudoxys/loads),
 which does not include data centers.
 
-Given a year no earlier than 2026, `datacenters.datacenters.Datacenters`
+Given a year no earlier than 2018, `datacenters.datacenters.Datacenters`
 returns a frame that is expected to satisfy:
 
   1. **Shape.** With no `state`, one row per county that has a data
-     center in the inventory, indexed by (`state`,`county`); with `state`,
+     center in the inventory of the year, indexed by (`state`,`county`); with `state`,
      that state's rows indexed by `county`; with `state` and `county`, a
      single column named `COUNTY_ST` (e.g., `Shelby_TN`) indexed by the
      column names. Otherwise the columns are `Datacenters.COLUMNS`. With
@@ -108,7 +109,7 @@ returns a frame that is expected to satisfy:
      value of that row, and cooling uses the weather of that hour.
 
   5. **Repeatability.** The result depends only on the arguments, the
-     checked-in inventory, and the weather from `eudoxys/weather`, which
+     checked-in inventories, and the weather from `eudoxys/weather`, which
      is downloaded and cached by that package (nothing is downloaded with
      `weather=False`, or for counties with no data center).
 
@@ -122,9 +123,11 @@ What is not promised
 
   - **Early years**: the yearly inventories in `datacenters/data/`
     (`us_2018.csv` to `us_2026.csv`) hold few rows before 2024, because
-    most tracked facilities were built after 2022: no facility exceeds
-    75 MW before 2023 (operational IT power 0 MW through 2022, 255 MW in
-    2023, 1,492 MW in 2024, 5,577 MW in 2025).
+    most tracked facilities were built after 2022. The IT load of all
+    counties (`load_factor` 1.0) is 0 MW for 2018-2020, 48 MW for 2021
+    and 2022, 340 MW for 2023, 1,745 MW for 2024, and 5,839 MW for 2025.
+    A zero load in an early year means that no tracked facility had IT
+    power, not that the county had no data center load.
 
   - **Hindsight**: in the inventories for past years, `Planned Final Power
     MW` and `Expected Completion Year` come from Epoch AI's records and
@@ -150,8 +153,10 @@ What is not promised
     the type of the nearest facility with a curated type, which can differ
     from their real design.
 
-  - **Time**: `Datacenters` uses only the 2026 inventory, so years before
-    2026 are rejected; the planned power is assumed
+  - **Time**: load years 2018-2025 use the inventory of that year, whose
+    power is that of December 31, so a year of growth gets more than its
+    average load. Years before 2018 are rejected. Years from 2026 use the
+    2026 inventory (snapshot 2026-12-21); the planned power is assumed
     to be reached as a step in the expected completion year, and facilities
     with no completion year stay at their 2026 power.
 
@@ -161,9 +166,9 @@ What is not promised
     provides no IT load shape, does not check that a shape averages 1.0,
     and applies the load of the single `year` given to every row.
 
-  - **Weather**: one point per county (`eudoxys/weather`). Load years from
-    2026 have no actual weather, so the default places the latest NSRDB
-    year (`datacenters.cooling.NSRDB_LATEST_YEAR`) on the load year's
+  - **Weather**: one point per county (`eudoxys/weather`). Load years
+    after the latest NSRDB year (2024) have no actual weather, so the
+    default places that year (`datacenters.cooling.NSRDB_LATEST_YEAR`) on the load year's
     calendar by month, day, and hour; reference weather is AMY2018. With
     weather supplied by the caller, the design condition still comes from
     the default NSRDB year.
@@ -201,7 +206,7 @@ Data
 
 ```mermaid
 flowchart LR
-    epoch[("Epoch AI download")] -.->|"python3 -m datacenters._history"| inventory[("data/us_2026.csv")]
+    epoch[("Epoch AI download")] -.->|"python3 -m datacenters._history"| inventory[("data/us_YYYY.csv")]
     geocoder[("Census geocoder")] -.->|"python3 -m datacenters._geocode"| facilitiescsv[("data/facilities.csv")]
     facilitiescsv -.-> inventory
     inventory --> facilities["Datacenters.facilities"]

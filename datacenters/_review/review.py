@@ -41,19 +41,20 @@ def _(mo):
 
 @app.cell
 def _(Counties, Datacenters):
-    # Facility locations do not depend on the year; read them once for the
+    # Facility locations do not depend on the year, and the latest inventory
+    # has every facility of the earlier ones; read them once for the
     # selector choices
     _regions = Counties()[["FIPS","REGION"]].rename({"REGION":"BA"},axis=1)
     locations = Datacenters.facilities()[["FIPS","state","county"]]\
         .reset_index().merge(_regions,on="FIPS",how="left")
     _last = int(Datacenters.facilities()["Expected Completion Year"].max())
-    years = [str(x) for x in range(Datacenters.VINTAGE,_last+3)]
+    years = [str(x) for x in range(Datacenters.FIRST_YEAR,_last+3)]
     return locations, years
 
 
 @app.cell
-def _(locations, mo, years):
-    year = mo.ui.dropdown(options=years,value=years[0],label="Year")
+def _(Datacenters, locations, mo, years):
+    year = mo.ui.dropdown(options=years,value=str(Datacenters.VINTAGE),label="Year")
     ba = mo.ui.dropdown(options=["All"]+sorted(locations["BA"].unique()),
         value="All",label="BA")
     return ba, year

@@ -72,7 +72,8 @@ from the coordinates (US Census Bureau geocoder, benchmark and vintage
 `Current`, run 2026-12-21). The script fills only empty cells unless given
 `--refresh`, so a code corrected by hand is kept. The generator of the
 yearly files is `datacenters/_history.py`. `Datacenters` reads
-`us_2026.csv`, including its `FIPS` column.
+the file of the load year, or `us_2026.csv` for years after 2026, including
+its `FIPS` column.
 
 The yearly files have these columns, in this order:
 
@@ -192,7 +193,11 @@ Current power is IT power.
 For 2026: 72 facilities in 57 counties of 27 states; all 57 FIPS codes are
 in `fips.Counties`. `Datacenters(year=Y)["elec_total_MW"].sum()` with the
 default load factor is 13,380 MW for 2026, 20,077 MW for 2027, 29,506 MW
-for 2028, 32,548 MW for 2029, and 34,682 MW for 2030 and later.
+for 2028, 32,548 MW for 2029, and 34,682 MW for 2030 and later. With
+`weather=False`, it is 0 MW for 2018-2020, 48 MW for 2021 and 2022, 340 MW
+for 2023, 1,745 MW for 2024, and 5,839 MW for 2025: the sum of the two
+current-power columns above, which are power on December 31, not the average
+of the year.
 
 ## Changes from the first us_2026.csv
 

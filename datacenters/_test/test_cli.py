@@ -16,6 +16,12 @@ def test_print_csv(capsys):
     assert list(data.columns) == Datacenters.COLUMNS
     assert data["elec_total_MW"].sum() == expected["elec_total_MW"].sum()
 
+def test_print_past_year(capsys):
+    """`print -y` accepts a year before the vintage"""
+    assert main(["print","-y","2024","-W","none","-f","csv"]) == 0
+    data = pd.read_csv(io.StringIO(capsys.readouterr().out),index_col=[0,1])
+    assert data["elec_total_MW"].sum() == Datacenters(year=2024,weather=False)["elec_total_MW"].sum()
+
 def test_print_table(capsys):
     """`print` writes a table by default"""
     assert main(["print","-S","TN","-C","Shelby"]) == 0
@@ -35,7 +41,7 @@ def test_facilities_county_requires_state(capsys):
 
 def test_error(capsys):
     """Errors give a one-line message and exit code 1"""
-    assert main(["print","-y","2020"]) == 1
+    assert main(["print","-y","2017"]) == 1
     assert capsys.readouterr().err.startswith("ERROR [datacenters]:")
 
 def test_print_interconnection(capsys):

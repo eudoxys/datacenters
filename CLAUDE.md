@@ -8,10 +8,10 @@ this package.
 ## What this is
 
 `datacenters` provides the electric load of large (over 75 MW) US data
-centers by county and year, from a checked-in facility inventory (2026
-vintage), in the column layout of `loads.industry.Industry`. Python 3.12,
-pre-alpha (version `0.0.0`). Input: `datacenters/data/us_2026.csv`, one of
-the yearly inventories `us_2018.csv` to `us_2026.csv` generated from Epoch
+centers by county and year (2018 on), from checked-in yearly facility
+inventories, in the column layout of `loads.industry.Industry`. Python 3.12,
+pre-alpha (version `0.0.0`). Input: the
+yearly inventories `datacenters/data/us_2018.csv` to `us_2026.csv`, generated from Epoch
 AI's *AI data centers* database (CC BY 4.0) by `datacenters/_history.py`.
 Output: `Datacenters(state,county,year,load_factor,loadshape,weather)`, a
 `pd.DataFrame`; by default it includes a weather-dependent cooling load
@@ -26,7 +26,7 @@ Output: `Datacenters(state,county,year,load_factor,loadshape,weather)`, a
 - `MANIFEST.md`: map of every file, a task index, and what not to read.
   Read it first instead of listing folders.
 - `DESIGN.md`: design of the weather-dependent cooling load (#8 part 2),
-  draft 3, agreed (merged in #18) and implemented in `datacenters/cooling.py`.
+  draft 4, agreed (merged in #18; decision 16 added for #6) and implemented in `datacenters/cooling.py`.
   Read it before working on
   cooling, weather or PUE, follow its decisions once agreed, and ask
   before departing from one. What exists is described by the docstrings.
@@ -57,6 +57,10 @@ is not a dependency.
   `interconnection` from the county's `fips.Counties` `REGION` and
   `SYSTEM`. `REGION` is a FERC market region, not an EIA-930 balancing
   authority; say so wherever it is called a balancing authority.
+- `Datacenters.inventory_path(year)` selects the inventory: `us_YYYY.csv`
+  of the year for 2018-2025 (`FIRST_YEAR` to `VINTAGE - 1`), and
+  `INVENTORY` (`us_2026.csv`) from `VINTAGE` on. Earlier years raise
+  `ValueError`.
 - The load of a facility in a year is `Datacenters.load_MW`: current power,
   or planned power from the completion year on (a step; an assumption).
 - Without `loadshape`, values are annual averages (no time index). A
@@ -122,8 +126,9 @@ CI (`validate.yaml`) installs non-editable and runs all tests with coverage.
 - The modeled seasonal PUE swing of cooling-tower sites is several times
   Google's reported swing (`_validate/README.md`); parameters are not
   fitted (`DESIGN.md` decision 12).
-- Years before 2026 raise `ValueError`; inventories for 2018-2025 exist
-  but `Datacenters` does not read them yet (#6).
+- Loads of 2018-2025 use December 31 power for the whole year, which
+  overstates the average load of a year of growth. The IT load is zero for
+  2018-2020, because no tracked facility had IT power (#6).
 
 ## Working rules
 
