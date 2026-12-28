@@ -1,9 +1,261 @@
-Year,Facility,Basis,Electricity MWh,Baseline MWh,PUE,IT MW,Peak Year,Peak Electricity MWh,Peak IT MW,Source,Remarks
-2018,Google The Dalles (original campus),average,625830,93554,1.11,,2022,1004667,,"EIA-861 Sales to Ultimate Customers (2018 and 2022; baseline 2005), Northern Wasco County PUD (13788), industrial; Google Environmental Report 2019 (fleet PUE)","Estimate: utility industrial sales less 2005 sales, before the campus opened; Google does not publish the site's electricity use"
-2018,Meta Altoona,average,612000,,1.11,,2022,1043606,,Facebook Sustainability Data 2019 (2018 use and PUE); Meta 2023 Environmental Data Index (peak year),Reported site electricity use
-2018,Meta Fort Worth,average,461000,,1.11,,2021,1014447,,Facebook Sustainability Data 2019 (2018 use and PUE); Meta 2023 Environmental Data Index (peak year),Reported site electricity use
-2018,Meta Los Lunas (original campus),average,26000,,1.11,,2022,929488,,Facebook Sustainability Data 2019 (2018 use and PUE); Meta 2023 Environmental Data Index (peak year),Reported site electricity use
-2018,Meta Papillion (original campus),average,5000,,1.11,,2022,1007635,,Facebook Sustainability Data 2019 (2018 use and PUE); Meta 2023 Environmental Data Index (peak year),Reported site electricity use
-2018,Meta Prineville,average,488000,,1.11,,2022,982177,,Facebook Sustainability Data 2019 (2018 use and PUE); Meta 2023 Environmental Data Index (peak year),Reported site electricity use
-2018,Digital Realty Ashburn (ACC campus),capacity,,,,164.7,,,,"DuPont Fabros Technology 10-K for 2016, operating properties on 2017-01-01",Critical load of ACC2-ACC7 (10.4+13.9+36.4+36.4+26.0+41.6 MW); ACC9 (28.8 MW planned for 2017) left out: completion not confirmed
-2018,Digital Realty Elk Grove Village,capacity,,,,63.2,,,93.8,"DuPont Fabros Technology 10-K for 2016, operating properties on 2017-01-01; Digital Realty, 1400 East Devon Avenue brochure (CH3)","Critical load of CH1 and CH2 (36.4+26.8 MW); peak adds CH3 (30.6 MW), left out of 2018: completion date not confirmed"
+Year,Facility,Basis,Data Year,Electricity MWh,Baseline MWh,Share,PUE,Power MW,Source,Remarks
+2018,Amazon Morrow County,average,2018,2155160,722797,0.5714,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 4/7 is the count of Amazon data centers in 2023"
+2019,Amazon Morrow County,average,2019,2636989,722797,0.5714,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 4/7 is the count of Amazon data centers in 2023"
+2020,Amazon Morrow County,average,2020,3404986,722797,0.5714,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 4/7 is the count of Amazon data centers in 2023"
+2021,Amazon Morrow County,average,2021,4513959,722797,0.5714,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 4/7 is the count of Amazon data centers in 2023"
+2022,Amazon Morrow County,average,2022,5507926,722797,0.5714,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 4/7 is the count of Amazon data centers in 2023"
+2023,Amazon Morrow County,average,2023,6185376,183796,0.5714,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 4/7 is the count of Amazon data centers in 2023"
+2024,Amazon Morrow County,average,2024,7507887,183796,0.5714,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 4/7 is the count of Amazon data centers in 2023"
+2025,Amazon Morrow County,average,2025,9071660,183796,0.5714,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 4/7 is the count of Amazon data centers in 2023"
+2026,Amazon Morrow County,average,2025,9071660,183796,0.5714,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 4/7 is the count of Amazon data centers in 2023; Latest value found, held from 2025"
+2018,Amazon Umatilla County,average,2018,2155160,722797,0.4286,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 3/7 is the count of Amazon data centers in 2023"
+2019,Amazon Umatilla County,average,2019,2636989,722797,0.4286,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 3/7 is the count of Amazon data centers in 2023"
+2020,Amazon Umatilla County,average,2020,3404986,722797,0.4286,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 3/7 is the count of Amazon data centers in 2023"
+2021,Amazon Umatilla County,average,2021,4513959,722797,0.4286,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 3/7 is the count of Amazon data centers in 2023"
+2022,Amazon Umatilla County,average,2022,5507926,722797,0.4286,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 3/7 is the count of Amazon data centers in 2023"
+2023,Amazon Umatilla County,average,2023,6185376,183796,0.4286,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 3/7 is the count of Amazon data centers in 2023"
+2024,Amazon Umatilla County,average,2024,7507887,183796,0.4286,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 3/7 is the count of Amazon data centers in 2023"
+2025,Amazon Umatilla County,average,2025,9071660,183796,0.4286,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 3/7 is the count of Amazon data centers in 2023"
+2026,Amazon Umatilla County,average,2025,9071660,183796,0.4286,1.2,,"EIA-861, Umatilla Electric Cooperative (19325), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; county share 3/7 is the count of Amazon data centers in 2023; Latest value found, held from 2025"
+2018,Apple Maiden,average,2017,273000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,"Last value found, held from 2017"
+2019,Apple Maiden,average,2017,273000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,"Last value found, held from 2017"
+2020,Apple Maiden,average,2020,358000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2021,Apple Maiden,average,2020,358000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,"Last value found, held from 2020"
+2022,Apple Maiden,average,2022,432000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2023,Apple Maiden,average,2023,453000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2024,Apple Maiden,average,2024,466000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2025,Apple Maiden,average,2025,470000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2026,Apple Maiden,average,2025,470000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,"Last value found, held from 2025"
+2022,Apple Mesa,average,2022,379000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2023,Apple Mesa,average,2023,488000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2024,Apple Mesa,average,2024,530000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2025,Apple Mesa,average,2025,563000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2026,Apple Mesa,average,2025,563000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,"Last value found, held from 2025"
+2020,Apple Reno,average,2020,345000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2021,Apple Reno,average,2020,345000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,"Last value found, held from 2020"
+2022,Apple Reno,average,2022,419000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2023,Apple Reno,average,2023,440000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2024,Apple Reno,average,2024,454000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2025,Apple Reno,average,2025,422000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,
+2026,Apple Reno,average,2025,422000,,,1.2,,Apple Environmental Progress Reports (fiscal years); Epoch AI default PUE,"Last value found, held from 2025"
+2018,CyrusOne Aurora,capacity,2020,,,,,68,CyrusOne 10-K for 2018 and results for 2020,"Aurora I and II; Value of 2020, used for 2018 and 2019"
+2019,CyrusOne Aurora,capacity,2020,,,,,68,CyrusOne 10-K for 2018 and results for 2020,"Aurora I and II; Value of 2020, used for 2018 and 2019"
+2020,CyrusOne Aurora,capacity,2020,,,,,68,CyrusOne 10-K for 2018 and results for 2020,Aurora I and II; Held after 2020
+2021,CyrusOne Aurora,capacity,2020,,,,,68,CyrusOne 10-K for 2018 and results for 2020,Aurora I and II; Held after 2020
+2022,CyrusOne Aurora,capacity,2020,,,,,68,CyrusOne 10-K for 2018 and results for 2020,Aurora I and II; Held after 2020
+2023,CyrusOne Aurora,capacity,2020,,,,,68,CyrusOne 10-K for 2018 and results for 2020,Aurora I and II; Held after 2020
+2024,CyrusOne Aurora,capacity,2020,,,,,68,CyrusOne 10-K for 2018 and results for 2020,Aurora I and II; Held after 2020
+2025,CyrusOne Aurora,capacity,2020,,,,,68,CyrusOne 10-K for 2018 and results for 2020,Aurora I and II; Held after 2020
+2026,CyrusOne Aurora,capacity,2020,,,,,68,CyrusOne 10-K for 2018 and results for 2020,Aurora I and II; Held after 2020
+2018,CyrusOne Carrollton,capacity,2020,,,,,60,CyrusOne 10-K for 2018 and results for 2020,"Value of 2020, used for 2018 and 2019"
+2019,CyrusOne Carrollton,capacity,2020,,,,,60,CyrusOne 10-K for 2018 and results for 2020,"Value of 2020, used for 2018 and 2019"
+2020,CyrusOne Carrollton,capacity,2020,,,,,60,CyrusOne 10-K for 2018 and results for 2020,Held after 2020
+2021,CyrusOne Carrollton,capacity,2020,,,,,60,CyrusOne 10-K for 2018 and results for 2020,Held after 2020
+2022,CyrusOne Carrollton,capacity,2020,,,,,60,CyrusOne 10-K for 2018 and results for 2020,Held after 2020
+2023,CyrusOne Carrollton,capacity,2020,,,,,60,CyrusOne 10-K for 2018 and results for 2020,Held after 2020
+2024,CyrusOne Carrollton,capacity,2020,,,,,60,CyrusOne 10-K for 2018 and results for 2020,Held after 2020
+2025,CyrusOne Carrollton,capacity,2020,,,,,60,CyrusOne 10-K for 2018 and results for 2020,Held after 2020
+2026,CyrusOne Carrollton,capacity,2020,,,,,60,CyrusOne 10-K for 2018 and results for 2020,Held after 2020
+2018,CyrusOne Chandler,capacity,2020,,,,,84,CyrusOne 10-K for 2018 and results for 2020,"Chandler I-VI; Value of 2020, used for 2018 and 2019"
+2019,CyrusOne Chandler,capacity,2020,,,,,84,CyrusOne 10-K for 2018 and results for 2020,"Chandler I-VI; Value of 2020, used for 2018 and 2019"
+2020,CyrusOne Chandler,capacity,2020,,,,,96,CyrusOne 10-K for 2018 and results for 2020,Chandler I-VI; Held after 2020
+2021,CyrusOne Chandler,capacity,2020,,,,,96,CyrusOne 10-K for 2018 and results for 2020,Chandler I-VI; Held after 2020
+2022,CyrusOne Chandler,capacity,2020,,,,,96,CyrusOne 10-K for 2018 and results for 2020,Chandler I-VI; Held after 2020
+2023,CyrusOne Chandler,capacity,2020,,,,,96,CyrusOne 10-K for 2018 and results for 2020,Chandler I-VI; Held after 2020
+2024,CyrusOne Chandler,capacity,2020,,,,,96,CyrusOne 10-K for 2018 and results for 2020,Chandler I-VI; Held after 2020
+2025,CyrusOne Chandler,capacity,2020,,,,,96,CyrusOne 10-K for 2018 and results for 2020,Chandler I-VI; Held after 2020
+2026,CyrusOne Chandler,capacity,2020,,,,,96,CyrusOne 10-K for 2018 and results for 2020,Chandler I-VI; Held after 2020
+2018,CyrusOne Sterling,capacity,2018,,,,,57,CyrusOne 10-K for 2018 and results for 2020,Sterling V only; a lower limit
+2019,CyrusOne Sterling,capacity,2018,,,,,57,CyrusOne 10-K for 2018 and results for 2020,Sterling V only; a lower limit
+2020,CyrusOne Sterling,capacity,2020,,,,,210,CyrusOne 10-K for 2018 and results for 2020,"Sterling I-VI, VIII and IX; held after 2020"
+2021,CyrusOne Sterling,capacity,2020,,,,,210,CyrusOne 10-K for 2018 and results for 2020,"Sterling I-VI, VIII and IX; held after 2020"
+2022,CyrusOne Sterling,capacity,2020,,,,,210,CyrusOne 10-K for 2018 and results for 2020,"Sterling I-VI, VIII and IX; held after 2020"
+2023,CyrusOne Sterling,capacity,2020,,,,,210,CyrusOne 10-K for 2018 and results for 2020,"Sterling I-VI, VIII and IX; held after 2020"
+2024,CyrusOne Sterling,capacity,2020,,,,,210,CyrusOne 10-K for 2018 and results for 2020,"Sterling I-VI, VIII and IX; held after 2020"
+2025,CyrusOne Sterling,capacity,2020,,,,,210,CyrusOne 10-K for 2018 and results for 2020,"Sterling I-VI, VIII and IX; held after 2020"
+2026,CyrusOne Sterling,capacity,2020,,,,,210,CyrusOne 10-K for 2018 and results for 2020,"Sterling I-VI, VIII and IX; held after 2020"
+2018,Digital Realty Ashburn (ACC campus),capacity,2017,,,,,164.7,DuPont Fabros Technology 10-K for 2016,Critical load of ACC2-ACC7 on 2017-01-01; later additions not found
+2019,Digital Realty Ashburn (ACC campus),capacity,2017,,,,,164.7,DuPont Fabros Technology 10-K for 2016,Critical load of ACC2-ACC7 on 2017-01-01; later additions not found
+2020,Digital Realty Ashburn (ACC campus),capacity,2017,,,,,164.7,DuPont Fabros Technology 10-K for 2016,Critical load of ACC2-ACC7 on 2017-01-01; later additions not found
+2021,Digital Realty Ashburn (ACC campus),capacity,2017,,,,,164.7,DuPont Fabros Technology 10-K for 2016,Critical load of ACC2-ACC7 on 2017-01-01; later additions not found
+2022,Digital Realty Ashburn (ACC campus),capacity,2017,,,,,164.7,DuPont Fabros Technology 10-K for 2016,Critical load of ACC2-ACC7 on 2017-01-01; later additions not found
+2023,Digital Realty Ashburn (ACC campus),capacity,2017,,,,,164.7,DuPont Fabros Technology 10-K for 2016,Critical load of ACC2-ACC7 on 2017-01-01; later additions not found
+2024,Digital Realty Ashburn (ACC campus),capacity,2017,,,,,164.7,DuPont Fabros Technology 10-K for 2016,Critical load of ACC2-ACC7 on 2017-01-01; later additions not found
+2025,Digital Realty Ashburn (ACC campus),capacity,2017,,,,,164.7,DuPont Fabros Technology 10-K for 2016,Critical load of ACC2-ACC7 on 2017-01-01; later additions not found
+2026,Digital Realty Ashburn (ACC campus),capacity,2017,,,,,164.7,DuPont Fabros Technology 10-K for 2016,Critical load of ACC2-ACC7 on 2017-01-01; later additions not found
+2018,Digital Realty Elk Grove Village,capacity,2017,,,,,63.2,"DuPont Fabros Technology 10-K for 2016; Digital Realty, 1400 East Devon Avenue brochure (CH3)",CH1 and CH2 on 2017-01-01
+2019,Digital Realty Elk Grove Village,capacity,2019,,,,,93.8,"DuPont Fabros Technology 10-K for 2016; Digital Realty, 1400 East Devon Avenue brochure (CH3)","Adds CH3 (30.6 MW), planned for early 2018; completion date not confirmed"
+2020,Digital Realty Elk Grove Village,capacity,2019,,,,,93.8,"DuPont Fabros Technology 10-K for 2016; Digital Realty, 1400 East Devon Avenue brochure (CH3)","Adds CH3 (30.6 MW), planned for early 2018; completion date not confirmed"
+2021,Digital Realty Elk Grove Village,capacity,2019,,,,,93.8,"DuPont Fabros Technology 10-K for 2016; Digital Realty, 1400 East Devon Avenue brochure (CH3)","Adds CH3 (30.6 MW), planned for early 2018; completion date not confirmed"
+2022,Digital Realty Elk Grove Village,capacity,2019,,,,,93.8,"DuPont Fabros Technology 10-K for 2016; Digital Realty, 1400 East Devon Avenue brochure (CH3)","Adds CH3 (30.6 MW), planned for early 2018; completion date not confirmed"
+2023,Digital Realty Elk Grove Village,capacity,2019,,,,,93.8,"DuPont Fabros Technology 10-K for 2016; Digital Realty, 1400 East Devon Avenue brochure (CH3)","Adds CH3 (30.6 MW), planned for early 2018; completion date not confirmed"
+2024,Digital Realty Elk Grove Village,capacity,2019,,,,,93.8,"DuPont Fabros Technology 10-K for 2016; Digital Realty, 1400 East Devon Avenue brochure (CH3)","Adds CH3 (30.6 MW), planned for early 2018; completion date not confirmed"
+2025,Digital Realty Elk Grove Village,capacity,2019,,,,,93.8,"DuPont Fabros Technology 10-K for 2016; Digital Realty, 1400 East Devon Avenue brochure (CH3)","Adds CH3 (30.6 MW), planned for early 2018; completion date not confirmed"
+2026,Digital Realty Elk Grove Village,capacity,2019,,,,,93.8,"DuPont Fabros Technology 10-K for 2016; Digital Realty, 1400 East Devon Avenue brochure (CH3)","Adds CH3 (30.6 MW), planned for early 2018; completion date not confirmed"
+2018,Google Berkeley County,average,2018,1289711,37030,,1.11,,"EIA-861, Berkeley Electric Cooperative (1613), industrial sales to 2021, commercial and industrial sales from 2022; Google fleet PUE","Estimate: sales less other customers, found from the move of the site from the industrial to the commercial class in 2022"
+2019,Google Berkeley County,average,2019,1457827,37030,,1.1,,"EIA-861, Berkeley Electric Cooperative (1613), industrial sales to 2021, commercial and industrial sales from 2022; Google fleet PUE","Estimate: sales less other customers, found from the move of the site from the industrial to the commercial class in 2022"
+2020,Google Berkeley County,average,2020,1728216,37030,,1.1,,"EIA-861, Berkeley Electric Cooperative (1613), industrial sales to 2021, commercial and industrial sales from 2022; Google fleet PUE","Estimate: sales less other customers, found from the move of the site from the industrial to the commercial class in 2022"
+2021,Google Berkeley County,average,2021,2053627,37030,,1.1,,"EIA-861, Berkeley Electric Cooperative (1613), industrial sales to 2021, commercial and industrial sales from 2022; Google fleet PUE","Estimate: sales less other customers, found from the move of the site from the industrial to the commercial class in 2022"
+2022,Google Berkeley County,average,2022,2832796,533797,,1.1,,"EIA-861, Berkeley Electric Cooperative (1613), industrial sales to 2021, commercial and industrial sales from 2022; Google fleet PUE","Estimate: sales less other customers, found from the move of the site from the industrial to the commercial class in 2022"
+2023,Google Berkeley County,average,2023,3206341,533797,,1.1,,"EIA-861, Berkeley Electric Cooperative (1613), industrial sales to 2021, commercial and industrial sales from 2022; Google fleet PUE","Estimate: sales less other customers, found from the move of the site from the industrial to the commercial class in 2022"
+2024,Google Berkeley County,average,2024,3427885,533797,,1.09,,"EIA-861, Berkeley Electric Cooperative (1613), industrial sales to 2021, commercial and industrial sales from 2022; Google fleet PUE","Estimate: sales less other customers, found from the move of the site from the industrial to the commercial class in 2022"
+2025,Google Berkeley County,average,2025,3788237,533797,,1.09,,"EIA-861, Berkeley Electric Cooperative (1613), industrial sales to 2021, commercial and industrial sales from 2022; Google fleet PUE","Estimate: sales less other customers, found from the move of the site from the industrial to the commercial class in 2022"
+2026,Google Berkeley County,average,2025,3788237,533797,,1.09,,"EIA-861, Berkeley Electric Cooperative (1613), industrial sales to 2021, commercial and industrial sales from 2022; Google fleet PUE","Estimate: sales less other customers, found from the move of the site from the industrial to the commercial class in 2022; Latest value found, held from 2025"
+2018,Google Pryor (original campus),average,2018,2340245,940000,,1.11,,"EIA-861, Grand River Dam Authority (7490), commercial and industrial sales; Google's share of revenue in GRDA continuing disclosures; Google fleet PUE","Estimate: sales less other customers' share, from Google's part of commercial and industrial revenue in 2018, 2019, 2021, 2023 and 2024"
+2019,Google Pryor (original campus),average,2019,2515758,940000,,1.1,,"EIA-861, Grand River Dam Authority (7490), commercial and industrial sales; Google's share of revenue in GRDA continuing disclosures; Google fleet PUE","Estimate: sales less other customers' share, from Google's part of commercial and industrial revenue in 2018, 2019, 2021, 2023 and 2024"
+2020,Google Pryor (original campus),average,2020,2970244,940000,,1.1,,"EIA-861, Grand River Dam Authority (7490), commercial and industrial sales; Google's share of revenue in GRDA continuing disclosures; Google fleet PUE","Estimate: sales less other customers' share, from Google's part of commercial and industrial revenue in 2018, 2019, 2021, 2023 and 2024"
+2021,Google Pryor (original campus),average,2021,3276530,940000,,1.1,,"EIA-861, Grand River Dam Authority (7490), commercial and industrial sales; Google's share of revenue in GRDA continuing disclosures; Google fleet PUE","Estimate: sales less other customers' share, from Google's part of commercial and industrial revenue in 2018, 2019, 2021, 2023 and 2024"
+2022,Google Pryor (original campus),average,2022,3641140,940000,,1.1,,"EIA-861, Grand River Dam Authority (7490), commercial and industrial sales; Google's share of revenue in GRDA continuing disclosures; Google fleet PUE","Estimate: sales less other customers' share, from Google's part of commercial and industrial revenue in 2018, 2019, 2021, 2023 and 2024"
+2023,Google Pryor (original campus),average,2023,4026080,940000,,1.1,,"EIA-861, Grand River Dam Authority (7490), commercial and industrial sales; Google's share of revenue in GRDA continuing disclosures; Google fleet PUE","Estimate: sales less other customers' share, from Google's part of commercial and industrial revenue in 2018, 2019, 2021, 2023 and 2024"
+2024,Google Pryor (original campus),average,2023,4026080,940000,,1.1,,"EIA-861, Grand River Dam Authority (7490), commercial and industrial sales; Google's share of revenue in GRDA continuing disclosures; Google fleet PUE","Estimate: sales less other customers' share, from Google's part of commercial and industrial revenue in 2018, 2019, 2021, 2023 and 2024; Held, so that the Epoch AI buildings are not counted twice, from 2023"
+2025,Google Pryor (original campus),average,2023,4026080,940000,,1.1,,"EIA-861, Grand River Dam Authority (7490), commercial and industrial sales; Google's share of revenue in GRDA continuing disclosures; Google fleet PUE","Estimate: sales less other customers' share, from Google's part of commercial and industrial revenue in 2018, 2019, 2021, 2023 and 2024; Held, so that the Epoch AI buildings are not counted twice, from 2023"
+2026,Google Pryor (original campus),average,2023,4026080,940000,,1.1,,"EIA-861, Grand River Dam Authority (7490), commercial and industrial sales; Google's share of revenue in GRDA continuing disclosures; Google fleet PUE","Estimate: sales less other customers' share, from Google's part of commercial and industrial revenue in 2018, 2019, 2021, 2023 and 2024; Held, so that the Epoch AI buildings are not counted twice, from 2023"
+2018,Google The Dalles (original campus),average,2018,625830,93554,,1.11,,"EIA-861, Northern Wasco County PUD (13788), industrial sales; Google fleet PUE","Estimate: sales less those of 2005, before the campus opened"
+2019,Google The Dalles (original campus),average,2019,745916,93554,,1.1,,"EIA-861, Northern Wasco County PUD (13788), industrial sales; Google fleet PUE","Estimate: sales less those of 2005, before the campus opened"
+2020,Google The Dalles (original campus),average,2020,823553,93554,,1.1,,"EIA-861, Northern Wasco County PUD (13788), industrial sales; Google fleet PUE","Estimate: sales less those of 2005, before the campus opened"
+2021,Google The Dalles (original campus),average,2021,949312,93554,,1.1,,"EIA-861, Northern Wasco County PUD (13788), industrial sales; Google fleet PUE","Estimate: sales less those of 2005, before the campus opened"
+2022,Google The Dalles (original campus),average,2022,1004667,93554,,1.1,,"EIA-861, Northern Wasco County PUD (13788), industrial sales; Google fleet PUE","Estimate: sales less those of 2005, before the campus opened"
+2023,Google The Dalles (original campus),average,2023,1146828,93554,,1.1,,"EIA-861, Northern Wasco County PUD (13788), industrial sales; Google fleet PUE","Estimate: sales less those of 2005, before the campus opened"
+2024,Google The Dalles (original campus),average,2024,1263389,93554,,1.09,,"EIA-861, Northern Wasco County PUD (13788), industrial sales; Google fleet PUE","Estimate: sales less those of 2005, before the campus opened"
+2025,Google The Dalles (original campus),average,2024,1263389,93554,,1.09,,"EIA-861, Northern Wasco County PUD (13788), industrial sales; Google fleet PUE","Estimate: sales less those of 2005, before the campus opened; Held, so that the Epoch AI buildings are not counted twice, from 2024"
+2026,Google The Dalles (original campus),average,2024,1263389,93554,,1.09,,"EIA-861, Northern Wasco County PUD (13788), industrial sales; Google fleet PUE","Estimate: sales less those of 2005, before the campus opened; Held, so that the Epoch AI buildings are not counted twice, from 2024"
+2018,Meta Altoona,average,2018,612000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2019,Meta Altoona,average,2019,853000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2020,Meta Altoona,average,2020,980000,,,1.1,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2021,Meta Altoona,average,2021,950705,,,1.09,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2022,Meta Altoona,average,2022,1043606,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2023,Meta Altoona,average,2023,1243306,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2024,Meta Altoona,average,2024,1585392,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2025,Meta Altoona,average,2025,2124570,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2026,Meta Altoona,average,2025,2124570,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Latest value found, held from 2025"
+2021,Meta DeKalb,average,2021,4724,,,1.09,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2022,Meta DeKalb,average,2022,16934,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2023,Meta DeKalb,average,2023,138965,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2024,Meta DeKalb,average,2024,372339,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2025,Meta DeKalb,average,2025,591002,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2026,Meta DeKalb,average,2025,591002,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Latest value found, held from 2025"
+2021,Meta Eagle Mountain (original campus),average,2021,229946,,,1.09,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2022,Meta Eagle Mountain (original campus),average,2022,504049,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2023,Meta Eagle Mountain (original campus),average,2023,787740,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2024,Meta Eagle Mountain (original campus),average,2024,1115619,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2025,Meta Eagle Mountain (original campus),average,2024,1115619,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Held, so that the Epoch AI buildings are not counted twice, from 2024"
+2026,Meta Eagle Mountain (original campus),average,2024,1115619,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Held, so that the Epoch AI buildings are not counted twice, from 2024"
+2018,Meta Forest City,average,2018,547000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2019,Meta Forest City,average,2019,614000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2020,Meta Forest City,average,2020,595000,,,1.1,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2021,Meta Forest City,average,2021,580842,,,1.09,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2022,Meta Forest City,average,2022,492786,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2023,Meta Forest City,average,2023,507068,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2024,Meta Forest City,average,2024,535555,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2025,Meta Forest City,average,2025,623445,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2026,Meta Forest City,average,2025,623445,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Latest value found, held from 2025"
+2018,Meta Fort Worth,average,2018,461000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2019,Meta Fort Worth,average,2019,695000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2020,Meta Fort Worth,average,2020,941000,,,1.1,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2021,Meta Fort Worth,average,2021,1014447,,,1.09,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2022,Meta Fort Worth,average,2022,959419,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2023,Meta Fort Worth,average,2023,1029570,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2024,Meta Fort Worth,average,2024,1109004,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2025,Meta Fort Worth,average,2025,1214517,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2026,Meta Fort Worth,average,2025,1214517,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Latest value found, held from 2025"
+2022,Meta Gallatin (original campus),average,2022,6264,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2023,Meta Gallatin (original campus),average,2023,116520,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2024,Meta Gallatin (original campus),average,2024,359730,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2025,Meta Gallatin (original campus),average,2025,552308,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2026,Meta Gallatin (original campus),average,2025,552308,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Latest value found, held from 2025"
+2019,Meta Henrico,average,2019,10000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2020,Meta Henrico,average,2020,204000,,,1.1,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2021,Meta Henrico,average,2021,515270,,,1.09,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2022,Meta Henrico,average,2022,701003,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2023,Meta Henrico,average,2023,805061,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2024,Meta Henrico,average,2024,948859,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2025,Meta Henrico,average,2025,1222949,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2026,Meta Henrico,average,2025,1222949,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Latest value found, held from 2025"
+2021,Meta Huntsville (original campus),average,2021,85286,,,1.09,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2022,Meta Huntsville (original campus),average,2022,368841,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2023,Meta Huntsville (original campus),average,2023,614198,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2024,Meta Huntsville (original campus),average,2024,865803,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2025,Meta Huntsville (original campus),average,2025,1147715,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2026,Meta Huntsville (original campus),average,2025,1147715,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Latest value found, held from 2025"
+2018,Meta Los Lunas (original campus),average,2018,26000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2019,Meta Los Lunas (original campus),average,2019,289000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2020,Meta Los Lunas (original campus),average,2020,571000,,,1.1,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2021,Meta Los Lunas (original campus),average,2021,717932,,,1.09,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2022,Meta Los Lunas (original campus),average,2022,929488,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2023,Meta Los Lunas (original campus),average,2023,1110100,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2024,Meta Los Lunas (original campus),average,2024,1143067,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2025,Meta Los Lunas (original campus),average,2025,1402163,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2026,Meta Los Lunas (original campus),average,2025,1402163,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Latest value found, held from 2025"
+2019,Meta New Albany (original campus),average,2019,38000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2020,Meta New Albany (original campus),average,2020,270000,,,1.1,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2021,Meta New Albany (original campus),average,2021,511414,,,1.09,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2022,Meta New Albany (original campus),average,2022,702694,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2023,Meta New Albany (original campus),average,2023,793063,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2024,Meta New Albany (original campus),average,2024,521217,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2025,Meta New Albany (original campus),average,2024,521217,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Held, so that the Epoch AI buildings are not counted twice, from 2024"
+2026,Meta New Albany (original campus),average,2024,521217,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Held, so that the Epoch AI buildings are not counted twice, from 2024"
+2018,Meta Papillion (original campus),average,2018,5000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2019,Meta Papillion (original campus),average,2019,178000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2020,Meta Papillion (original campus),average,2020,519000,,,1.1,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2021,Meta Papillion (original campus),average,2021,736810,,,1.09,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2022,Meta Papillion (original campus),average,2022,1007635,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2023,Meta Papillion (original campus),average,2023,1148091,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2024,Meta Papillion (original campus),average,2024,1258239,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2025,Meta Papillion (original campus),average,2025,1674620,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2026,Meta Papillion (original campus),average,2025,1674620,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Latest value found, held from 2025"
+2018,Meta Prineville,average,2018,488000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2019,Meta Prineville,average,2019,573000,,,1.11,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2020,Meta Prineville,average,2020,686000,,,1.1,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2021,Meta Prineville,average,2021,898409,,,1.09,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2022,Meta Prineville,average,2022,982177,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2023,Meta Prineville,average,2023,1375321,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2024,Meta Prineville,average,2024,1728291,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2025,Meta Prineville,average,2025,2220881,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2026,Meta Prineville,average,2025,2220881,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Latest value found, held from 2025"
+2021,Meta Stanton Springs,average,2021,215279,,,1.09,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2022,Meta Stanton Springs,average,2022,636266,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2023,Meta Stanton Springs,average,2023,968565,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2024,Meta Stanton Springs,average,2024,1184380,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2025,Meta Stanton Springs,average,2025,1513186,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),
+2026,Meta Stanton Springs,average,2025,1513186,,,1.08,,Meta 2020 Sustainability Data (2018-2020); Meta 2026 Sustainability Report (2021-2025),"Latest value found, held from 2025"
+2018,Microsoft Cheyenne,average,2018,829476,206751,,1.2,,"EIA-861, Cheyenne Light Fuel & Power (3461), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers"
+2019,Microsoft Cheyenne,average,2019,886883,206751,,1.2,,"EIA-861, Cheyenne Light Fuel & Power (3461), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers"
+2020,Microsoft Cheyenne,average,2020,936391,206751,,1.2,,"EIA-861, Cheyenne Light Fuel & Power (3461), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers"
+2021,Microsoft Cheyenne,average,2021,928257,206751,,1.2,,"EIA-861, Cheyenne Light Fuel & Power (3461), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers"
+2022,Microsoft Cheyenne,average,2022,1055297,206751,,1.2,,"EIA-861, Cheyenne Light Fuel & Power (3461), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers"
+2023,Microsoft Cheyenne,average,2023,1643036,564243,,1.2,,"EIA-861, Cheyenne Light Fuel & Power (3461), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers"
+2024,Microsoft Cheyenne,average,2024,1742799,564243,,1.2,,"EIA-861, Cheyenne Light Fuel & Power (3461), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers"
+2025,Microsoft Cheyenne,average,2025,2231633,564243,,1.2,,"EIA-861, Cheyenne Light Fuel & Power (3461), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers"
+2026,Microsoft Cheyenne,average,2025,2231633,564243,,1.2,,"EIA-861, Cheyenne Light Fuel & Power (3461), industrial sales to 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers; Latest value found, held from 2025"
+2022,Microsoft Mecklenburg County,average,2022,385556,112072,,1.2,,"EIA-861, Mecklenburg Electric Cooperative (12260), industrial sales in 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers. No growth in sales before 2022, so the older Boydton campus is not covered"
+2023,Microsoft Mecklenburg County,average,2023,755147,108633,,1.2,,"EIA-861, Mecklenburg Electric Cooperative (12260), industrial sales in 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers. No growth in sales before 2022, so the older Boydton campus is not covered"
+2024,Microsoft Mecklenburg County,average,2024,1309871,108633,,1.2,,"EIA-861, Mecklenburg Electric Cooperative (12260), industrial sales in 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers. No growth in sales before 2022, so the older Boydton campus is not covered"
+2025,Microsoft Mecklenburg County,average,2025,2268008,108633,,1.2,,"EIA-861, Mecklenburg Electric Cooperative (12260), industrial sales in 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers. No growth in sales before 2022, so the older Boydton campus is not covered"
+2026,Microsoft Mecklenburg County,average,2025,2268008,108633,,1.2,,"EIA-861, Mecklenburg Electric Cooperative (12260), industrial sales in 2022, commercial sales from 2023; Epoch AI default PUE","Estimate: sales less other customers, found from the class change in 2023; may include other data centers. No growth in sales before 2022, so the older Boydton campus is not covered; Latest value found, held from 2025"
+2018,NSA Utah Data Center,capacity,2013,,,,1.4,65,"NPR, 2013-09-23; Epoch AI default PUE",Facility power stated at opening; no later value found
+2019,NSA Utah Data Center,capacity,2013,,,,1.4,65,"NPR, 2013-09-23; Epoch AI default PUE",Facility power stated at opening; no later value found
+2020,NSA Utah Data Center,capacity,2013,,,,1.4,65,"NPR, 2013-09-23; Epoch AI default PUE",Facility power stated at opening; no later value found
+2021,NSA Utah Data Center,capacity,2013,,,,1.4,65,"NPR, 2013-09-23; Epoch AI default PUE",Facility power stated at opening; no later value found
+2022,NSA Utah Data Center,capacity,2013,,,,1.4,65,"NPR, 2013-09-23; Epoch AI default PUE",Facility power stated at opening; no later value found
+2023,NSA Utah Data Center,capacity,2013,,,,1.4,65,"NPR, 2013-09-23; Epoch AI default PUE",Facility power stated at opening; no later value found
+2024,NSA Utah Data Center,capacity,2013,,,,1.4,65,"NPR, 2013-09-23; Epoch AI default PUE",Facility power stated at opening; no later value found
+2025,NSA Utah Data Center,capacity,2013,,,,1.4,65,"NPR, 2013-09-23; Epoch AI default PUE",Facility power stated at opening; no later value found
+2026,NSA Utah Data Center,capacity,2013,,,,1.4,65,"NPR, 2013-09-23; Epoch AI default PUE",Facility power stated at opening; no later value found
+2018,Switch Las Vegas (Core campus),capacity,2017,,,,1.4,275,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit"
+2019,Switch Las Vegas (Core campus),capacity,2017,,,,1.4,275,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit"
+2020,Switch Las Vegas (Core campus),capacity,2017,,,,1.4,275,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit"
+2021,Switch Las Vegas (Core campus),capacity,2021,,,,1.4,311,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit; Later filing; its year was not confirmed"
+2022,Switch Las Vegas (Core campus),capacity,2021,,,,1.4,311,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit; Later filing; its year was not confirmed"
+2023,Switch Las Vegas (Core campus),capacity,2021,,,,1.4,311,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit; Later filing; its year was not confirmed"
+2024,Switch Las Vegas (Core campus),capacity,2021,,,,1.4,311,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit; Later filing; its year was not confirmed"
+2025,Switch Las Vegas (Core campus),capacity,2021,,,,1.4,311,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit; Later filing; its year was not confirmed"
+2026,Switch Las Vegas (Core campus),capacity,2021,,,,1.4,311,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit; Later filing; its year was not confirmed"
+2018,Switch Tahoe Reno (Citadel campus),capacity,2017,,,,1.4,130,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit"
+2019,Switch Tahoe Reno (Citadel campus),capacity,2017,,,,1.4,130,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit"
+2020,Switch Tahoe Reno (Citadel campus),capacity,2017,,,,1.4,130,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit"
+2021,Switch Tahoe Reno (Citadel campus),capacity,2017,,,,1.4,130,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit"
+2022,Switch Tahoe Reno (Citadel campus),capacity,2017,,,,1.4,130,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit"
+2023,Switch Tahoe Reno (Citadel campus),capacity,2017,,,,1.4,130,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit"
+2024,Switch Tahoe Reno (Citadel campus),capacity,2017,,,,1.4,130,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit"
+2025,Switch Tahoe Reno (Citadel campus),capacity,2017,,,,1.4,130,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit"
+2026,Switch Tahoe Reno (Citadel campus),capacity,2017,,,,1.4,130,Switch 10-K for 2017; Epoch AI default PUE,"""Up to"" facility power, so an upper limit"

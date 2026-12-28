@@ -79,3 +79,32 @@ Meta Papillion (original campus),Meta Papillion (original campus),Meta,"Papillio
 Meta Prineville,Meta Prineville,Meta,"Prineville, OR",44.2953,-120.8855,41013,"Census Geocoder, site address (2026-12-28)",Not in Epoch AI; see supplement.csv,,
 Digital Realty Ashburn (ACC campus),Digital Realty Ashburn (ACC campus),Digital Realty,"Ashburn, VA",39.0218,-77.4619,51107,"Census Geocoder, site address (2026-12-28), ACC6",Not in Epoch AI; see supplement.csv,,
 Digital Realty Elk Grove Village,Digital Realty Elk Grove Village,Digital Realty,"Elk Grove Village, IL",41.9956,-87.9595,17031,"Census Geocoder, site address (2026-12-28), CH1",Not in Epoch AI; see supplement.csv,,
+Google Pryor (original campus),Google Pryor (original campus),Google,"Pryor, OK",36.2997,-95.3113,40097,Google Pryor (North) row,Not in Epoch AI; see supplement.csv,water_chiller,"Epoch AI directory, Google Pryor (North) (retrieved 2026-12-25): 64 evaporative cooling tower units; Google 2026 Environmental Report, p. 97: Mayes County OK (whole campus) withdrew 1,396.7 and consumed 1,081.4 million gallons in 2025"
+Meta New Albany (original campus),Meta New Albany (original campus),Meta,"New Albany, OH",40.0817,-82.8071,39049,Meta Prometheus row,Not in Epoch AI; see supplement.csv,,
+Meta Huntsville (original campus),Meta Huntsville (original campus),Meta,"Toney, AL",34.8093,-86.7397,01089,Meta Huntsville row,Not in Epoch AI; see supplement.csv,airside_adiabatic,"Meta Engineering (2024-09-10): most existing Meta data centers use outdoor air and evaporative cooling (fleet statement, not site-specific)"
+Meta Eagle Mountain (original campus),Meta Eagle Mountain (original campus),Meta,"Eagle Mountain, UT",40.3147,-112.0119,49049,Meta Eagle Mountain row,Not in Epoch AI; see supplement.csv,airside_adiabatic,"Meta Engineering (2024-09-10): most existing Meta data centers use outdoor air and evaporative cooling (fleet statement, not site-specific)"
+Meta Gallatin (original campus),Meta Gallatin (original campus),Meta,"Gallatin, TN",36.3815,-86.467,47165,Meta Gallatin row,Not in Epoch AI; see supplement.csv,airside_adiabatic,"Meta Engineering (2024-09-10): most existing Meta data centers use outdoor air and evaporative cooling (fleet statement, not site-specific)"
+Google Berkeley County,Google Berkeley County,Google,"Moncks Corner, SC",33.0721,-80.0391,45015,"Census Geocoder, site address (2026-12-28)",Not in Epoch AI; see supplement.csv,water_chiller,"Google, 'Getting the heat out: a look at evaporative cooling' (2012; fleet statement, not site-specific)"
+Meta Henrico,Meta Henrico,Meta,"Sandston, VA",37.5131,-77.313,51087,Census Gazetteer 2024 place point,Not in Epoch AI; see supplement.csv,,
+Meta DeKalb,Meta DeKalb,Meta,"DeKalb, IL",41.9282,-88.7476,17037,Census Gazetteer 2024 place point,Not in Epoch AI; see supplement.csv,,
+Meta Forest City,Meta Forest City,Meta,"Forest City, NC",35.3347,-81.8708,37161,Census Gazetteer 2024 place point,Not in Epoch AI; see supplement.csv,,
+Meta Stanton Springs,Meta Stanton Springs,Meta,"Social Circle, GA",33.6461,-83.7128,13217,Census Gazetteer 2024 place point,"Not in Epoch AI; see supplement.csv. FIPS set by hand: the site is in Newton County, the place point in Walton County",,
+Apple Maiden,Apple Maiden,Apple,"Maiden, NC",35.5939,-81.2557,37035,"Census Geocoder, site address (2026-12-28)",Not in Epoch AI; see supplement.csv,,
+Apple Mesa,Apple Mesa,Apple,"Mesa, AZ",33.4006,-111.7165,04013,Census Gazetteer 2024 place point,Not in Epoch AI; see supplement.csv,,
+Apple Reno,Apple Reno,Apple,"Sparks, NV",39.5743,-119.7152,32031,Census Gazetteer 2024 place point,Not in Epoch AI; see supplement.csv,,
+Amazon Morrow County,Amazon Morrow County,Amazon,"Boardman, OR",45.8365,-119.6928,41049,Census Gazetteer 2024 place point,Not in Epoch AI; see supplement.csv,,
+Amazon Umatilla County,Amazon Umatilla County,Amazon,"Umatilla, OR",45.9176,-119.332,41059,Census Gazetteer 2024 place point,Not in Epoch AI; see supplement.csv,,
+Microsoft Cheyenne,Microsoft Cheyenne,Microsoft,"Cheyenne, WY",41.1287,-104.7908,56021,Census Gazetteer 2024 place point,Not in Epoch AI; see supplement.csv,,
+Microsoft Mecklenburg County,Microsoft Mecklenburg County,Microsoft,"Boydton, VA",36.6661,-78.3907,51117,Census Gazetteer 2024 place point,Not in Epoch AI; see supplement.csv,,
+CyrusOne Carrollton,CyrusOne Carrollton,CyrusOne,"Carrollton, TX",32.995,-96.9305,48121,"Census Geocoder, site address (2026-12-28)",Not in Epoch AI; see supplement.csv,,
+CyrusOne Chandler,CyrusOne Chandler,CyrusOne,"Chandler, AZ",33.2828,-111.8518,04013,Census Gazetteer 2024 place point,Not in Epoch AI; see supplement.csv,,
+CyrusOne Sterling,CyrusOne Sterling,CyrusOne,"Sterling, VA",39.0247,-77.4138,51107,"Census Geocoder, site address (2026-12-28)",Not in Epoch AI; see supplement.csv,,
+CyrusOne Aurora,CyrusOne Aurora,CyrusOne,"Aurora, IL",41.7981,-88.2434,17043,"Census Geocoder, site address (2026-12-28)",Not in Epoch AI; see supplement.csv,,
+Switch Las Vegas (Core campus),Switch Las Vegas (Core campus),Switch,"Las Vegas, NV",36.0615,-115.2079,32003,"Census Geocoder, site address (2026-12-28)",Not in Epoch AI; see supplement.csv,,
+Switch Tahoe Reno (Citadel campus),Switch Tahoe Reno (Citadel campus),Switch,"Storey County, NV",39.4021,-119.554,32029,Google Storey County row,Not in Epoch AI; see supplement.csv,,
+NSA Utah Data Center,NSA Utah Data Center,National Security Agency,"Bluffdale, UT",40.4264,-111.9332,49049,Approximate site point,Not in Epoch AI; see supplement.csv,,
+CoreWeave Marble NC,CoreWeave Marble NC,CoreWeave,"Marble, NC",35.185,-83.9141,37039,"Census Geocoder, site address (2026-12-28)",,,
+Core42 Lake Mariner,Core42 Lake Mariner,Core42,"Barker, NY",43.3489,-78.6034,36063,"Census Geocoder, site address (2026-12-28)",,,
+Microsoft SAT40,Microsoft SAT40,Microsoft,"San Antonio, TX",29.4628,-98.5246,48029,Census Gazetteer 2024 place point,,,
+Microsoft SAT14,Microsoft SAT14,Microsoft,"San Antonio, TX",29.4732,-98.6815,48029,"Census Geocoder, site address (2026-12-28)",,,
+Microsoft-Nebius New Jersey,Microsoft-Nebius New Jersey,Nebius,"Vineland, NJ",39.4282,-75.0185,34011,"Census Geocoder, site address (2026-12-28)",,,

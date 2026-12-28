@@ -116,32 +116,31 @@ returns a frame that is expected to satisfy:
 What is not promised
 --------------------
 
-  - **Coverage**: the inventories come from Epoch AI's *AI data centers*
-    database, which tracks large AI data centers only, and, for 2018 only,
-    from eight sites with other public sources (`supplement.csv`). They
-    list facilities with more than 75 MW of current or planned IT power;
-    county totals are
-    lower bounds, not a census of US data center load.
+  - **Coverage**: the inventories list facilities with more than 40 MW of
+    current or planned IT power, from Epoch AI's *AI data centers* database,
+    which tracks large AI data centers only, and from public site-level sources
+    for sites that Epoch AI does not track (`supplement.csv`). Sites with no
+    such source are missing, for example most Amazon and Microsoft campuses and
+    Google's Council Bluffs and Lenoir campuses. County totals are lower bounds,
+    not a census of US data center load.
 
-  - **Early years**: the yearly inventories in `datacenters/data/`
-    (`us_2018.csv` to `us_2026.csv`) hold few rows before 2024, because
-    most tracked facilities were built after 2022. The IT load of all
-    counties (`load_factor` 1.0) is 446 MW for 2018, 0 MW for 2019 and
-    2020, 48 MW for 2021 and 2022, 340 MW for 2023, 1,745 MW for 2024, and
-    5,839 MW for 2025. The drop after 2018 is a gap in the data: the sites
-    added for 2018 are not in the later inventories, so 2018 to 2023 is not
-    a trend. A zero load in an early year means that no listed facility had
-    IT power, not that the county had no data center load.
+  - **Totals by year**: the IT load of all counties (`load_factor` 1.0) is
+    1,602 MW for 2018, 1,849 MW for 2019, 2,372 MW for 2020, 2,815 MW for 2021,
+    3,277 MW for 2022, 4,092 MW for 2023, 6,009 MW for 2024, and 10,817 MW for
+    2025. Part of the growth is better coverage of recent years. A zero load
+    means that no listed facility had IT power, not that the county had no data
+    center load.
 
   - **Hindsight**: in the inventories for past years, `Planned Final Power
     MW` and `Expected Completion Year` come from Epoch AI's records and
-    projections as retrieved (2026-12-21), not from what was announced in
+    projections as retrieved (2026-12-28), not from what was announced in
     that year, and a facility appears only from its first Epoch AI record,
     which can be later than the start of the site.
 
   - **Basis**: power is IT power capacity and a capacity, not an average
-    demand, except for six 2018 sites (Google and Meta), whose power is the
-    average IT load of 2018, so a `load_factor` below 1.0 understates them.
+    demand, except for the sites of `supplement.csv` with Basis
+    `average` (Google, Meta, Amazon, Microsoft and Apple), whose power is the
+    average IT load of a year, so a `load_factor` below 1.0 understates them.
     The default `load_factor` of 1.0 is an assumption, and it
     scales the IT load only (cooling follows from the IT load). The
     facility load adds modeled overhead and cooling: a piecewise-linear

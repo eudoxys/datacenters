@@ -4,7 +4,7 @@
 
 Data center industrial loads by US county
 
-`datacenters` tracks the location and size of large (over 75 MW) US data
+`datacenters` tracks the location and size of large (over 40 MW) US data
 centers and provides their electric load by county and year, in the column
 layout of the industrial loads of [`loads`](https://github.com/eudoxys/loads),
 which does not include data centers. It is meant for power-system planning
@@ -12,12 +12,13 @@ studies that need to add large data center loads to county loads.
 
 Load years start in 2018. Each year from 2018 to 2025 uses the inventory of
 that year (power on December 31), and 2026 and later years use the 2026
-inventory. The inventories contain the facilities that Epoch AI tracks and,
-for 2018 only, eight sites from other public sources, such as Google at The
-Dalles. The total IT load is 446 MW for 2018, 0 MW for 2019 and 2020, 48 MW
-for 2021 and 2022, 340 MW for 2023, 1,745 MW for 2024, and 5,839 MW for 2025.
-The drop after 2018 is a gap in the data, not a change in load: do not use
-2018 to 2023 as a trend.
+inventory. The inventories contain the facilities with more
+than 40 MW of IT power that Epoch AI tracks and, from other public sources,
+large sites that it does not track, such as Google at The Dalles. They are
+not a census.
+The total IT load is 1,602 MW for 2018, 1,849 MW for 2019, 2,372 MW for 2020,
+2,815 MW for 2021, 3,277 MW for 2022, 4,092 MW for 2023, 6,009 MW for 2024,
+and 10,817 MW for 2025.
 
 By default the load includes a weather-dependent cooling load: the IT load
 times an hourly PUE driven by the county's weather from
@@ -84,6 +85,10 @@ the coordinates, and run the first command again:
 
     python3 -m datacenters._geocode
 
+Sites that Epoch AI does not track are in
+`datacenters/data/supplement.csv`, one row per site and year. Update it each
+year when the EIA-861 data and the operators' reports are published.
+
 The cooling types of the facilities are curated in the `Cooling` and
 `Cooling Source` columns of `facilities.csv`; check them with
 
@@ -109,14 +114,15 @@ outputs
     county,elec_baseload_MW,elec_net_MW,elec_total_MW,nonelec_baseload_MW,nonelec_total_MW,elec_heating_MW,elec_cooling_MW,elec_dg_MW,nonelec_heating_MW,nonelec_cooling_MW
     Armstrong,1006.0,1006.0,1006.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Bell,178.0,178.0,178.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Bexar,128.0,128.0,128.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Denton,282.0,282.0,282.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Bexar,250.0,250.0,250.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Denton,342.0,342.0,342.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Ellis,257.0,257.0,257.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Hale,168.0,168.0,168.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Milam,857.0,857.0,857.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Mitchell,207.0,207.0,207.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Motley,132.0,132.0,132.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Shackelford,1400.0,1400.0,1400.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Tarrant,128.4,128.4,128.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Taylor,1496.0,1496.0,1496.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 
 Get a past year from the inventory of that year:
@@ -127,8 +133,9 @@ outputs
 
     county,elec_baseload_MW,elec_net_MW,elec_total_MW,nonelec_baseload_MW,nonelec_total_MW,elec_heating_MW,elec_cooling_MW,elec_dg_MW,nonelec_heating_MW,nonelec_cooling_MW
     Chesterfield,27.0,27.0,27.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Henrico,94.0,94.0,94.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    Loudoun,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Henrico,194.0,194.0,194.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Loudoun,374.7,374.7,374.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    Mecklenburg,114.0,114.0,114.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     Prince William,172.0,172.0,172.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 
 Select by balancing authority (`-B`, a FERC market region from
@@ -140,15 +147,20 @@ Select by balancing authority (`-B`, a FERC market region from
 outputs
 
     state,county,elec_baseload_MW,elec_net_MW,elec_total_MW,nonelec_baseload_MW,nonelec_total_MW,elec_heating_MW,elec_cooling_MW,elec_dg_MW,nonelec_heating_MW,nonelec_cooling_MW
+    IL,Cook,93.8,93.8,93.8,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    IL,DeKalb,62.5,62.5,62.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    IL,DuPage,68.0,68.0,68.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    NJ,Cumberland,50.0,50.0,50.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     OH,Fairfield,137.0,137.0,137.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    OH,Franklin,2478.0,2478.0,2478.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    OH,Franklin,2532.9,2532.9,2532.9,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     OH,Trumbull,214.0,214.0,214.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     OH,Wood,422.0,422.0,422.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     PA,Columbia,169.0,169.0,169.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     PA,Lancaster,92.0,92.0,92.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     VA,Chesterfield,113.0,113.0,113.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    VA,Henrico,658.0,658.0,658.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
-    VA,Loudoun,77.0,77.0,77.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Henrico,787.3,787.3,787.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Loudoun,451.7,451.7,451.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+    VA,Mecklenburg,205.4,205.4,205.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0
     VA,Prince William,586.0,586.0,586.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 
 Roll out the loads with a load shape from a CSV file (a date/time column

@@ -7,13 +7,13 @@ this package.
 
 ## What this is
 
-`datacenters` provides the electric load of large (over 75 MW) US data
+`datacenters` provides the electric load of large (over 40 MW) US data
 centers by county and year (2018 on), from checked-in yearly facility
 inventories, in the column layout of `loads.industry.Industry`. Python 3.12,
 pre-alpha (version `0.0.0`). Input: the
 yearly inventories `datacenters/data/us_2018.csv` to `us_2026.csv`, generated from Epoch
 AI's *AI data centers* database (CC BY 4.0) by `datacenters/_history.py`,
-plus the 2018 sites of the curated `datacenters/data/supplement.csv`.
+plus the sites of the curated `datacenters/data/supplement.csv`.
 Output: `Datacenters(state,county,year,load_factor,loadshape,weather)`, a
 `pd.DataFrame`; by default it includes a weather-dependent cooling load
 (`datacenters/cooling.py`).
@@ -103,9 +103,9 @@ CI (`validate.yaml`) installs non-editable and runs all tests with coverage.
 
 ## Known rough edges (don't "fix" silently; mention or ask)
 
-- The inventories cover only facilities tracked by Epoch AI; years before
-  2024 hold few rows, and planned power in past years uses data retrieved
-  2026-12-21 (hindsight). Both are stated in the package docstring.
+- The inventories cover facilities tracked by Epoch AI and the sites of
+  `supplement.csv`; planned power in past years uses data retrieved
+  2026-12-28 (hindsight). Both are stated in the package docstring.
 - Two facilities geocode to a county other than the one reported (Meta
   Hyperion, CoreWeave Helios); `facilities.csv` keeps the geocoded county
   (#4).
@@ -118,7 +118,7 @@ CI (`validate.yaml`) installs non-editable and runs all tests with coverage.
   Epoch AI inconsistency, kept as published (data README) (#5).
 - The default `load_factor` of 1.0 and the step at the completion year are
   assumptions with no authoritative source (#7).
-- Cooling types are curated for 39 of 80 facilities, including all 20 of
+- Cooling types are curated for 44 of 109 facilities, including all 22 of
   Google's (#21); the others borrow the nearest curated type. 23 of them
   now borrow from a Google site, which puts most Ohio and Virginia sites on
   `water_chiller` whatever their operator's design.
@@ -128,16 +128,17 @@ CI (`validate.yaml`) installs non-editable and runs all tests with coverage.
   Google's reported swing (`_validate/README.md`); parameters are not
   fitted (`DESIGN.md` decision 12).
 - Loads of 2018-2025 use December 31 power for the whole year, which
-  overstates the average load of a year of growth. The IT load is zero for
-  2019 and 2020, because no tracked facility had IT power (#6).
-- `supplement.csv` covers 2018 only (#25), so the total IT load falls from
-  446 MW in 2018 to 0 in 2019. Rows for later years need a rule against
-  double counting the Epoch AI buildings, and change the 2026 load.
-- `supplement.csv` mixes bases: average IT load (Google, Meta) and IT
-  capacity (Digital Realty). The Dalles is an estimate from utility sales.
-- Meta Altoona, Fort Worth and Prineville have no curated `Cooling`: a type
-  there would be borrowed by Microsoft Project Osmium, CoreWeave Denton TX
-  and Meta Kuna, and change their loads in other years.
+  overstates the average load of a year of growth (#6).
+- `supplement.csv` mixes bases: average IT load (Google, Meta, Amazon,
+  Microsoft, Apple) and IT capacity (Digital Realty, CyrusOne, Switch, NSA).
+  Google, Amazon and Microsoft values are estimates from utility sales
+  (EIA-861). The data README lists the held values and the known gaps.
+- On campuses with Epoch AI buildings, the supplement holds the older part
+  at its last value before those buildings had power (`DESIGN.md` 17b).
+- Most sites of `supplement.csv` have no curated `Cooling`: a type there
+  would be borrowed by facilities nearby and change their loads.
+- Core42 Lake Mariner has equal IT and facility power in Epoch AI (58 MW), so
+  its facility power is left blank and the default peak PUE applies.
 
 ## Working rules
 
