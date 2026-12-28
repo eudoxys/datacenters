@@ -109,6 +109,8 @@ def main(argv:list[str]|None=None) -> int:
         help="weather of the cooling load: YEAR (NSRDB), reference (COMstock AMY2018), "
             "none (no cooling), or a CSV file of temperature_degF and humidity_pc "
             "(default: NSRDB weather of the year, or of the latest NSRDB year)")
+    parser.add_argument("-r","--refresh",action="store_true",
+        help="calculate the county loads again and replace their cache files (print only)")
     parser.add_argument("-f","--format",choices=["table","csv"],default="table",
         help="output format (default table)")
     parser.add_argument("-d","--debug",action="store_true",help="enable debug logging and traceback on exceptions")
@@ -126,6 +128,8 @@ def main(argv:list[str]|None=None) -> int:
         else:
             if args.loadshape is not None:
                 raise ValueError("loadshape is accepted only by the print command")
+            if args.refresh:
+                raise ValueError("refresh is accepted only by the print command")
             data = _facilities(args,regions)
         if args.format == "csv":
             data.to_csv(sys.stdout)
@@ -169,7 +173,7 @@ def _print(args:argparse.Namespace,regions:dict) -> pd.DataFrame:
     loadshape = None if args.loadshape is None else _loadshape(args.loadshape)
     data = Datacenters(state=args.state,county=args.county,
         year=args.year,load_factor=args.load_factor,loadshape=loadshape,
-        weather=_weather(args.weather))
+        weather=_weather(args.weather),refresh=args.refresh)
     if regions and loadshape is not None:
         names = {Datacenters.column_name(x,y) for x,y in _counties(regions)}
         data = data[[x for x in data.columns if x in names]]

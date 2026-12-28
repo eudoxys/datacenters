@@ -14,7 +14,7 @@ pre-alpha (version `26.12.0`). Input: the
 yearly inventories `datacenters/data/us_2018.csv` to `us_2026.csv`, generated from Epoch
 AI's *AI data centers* database (CC BY 4.0) by `datacenters/_history.py`,
 plus the sites of the curated `datacenters/data/supplement.csv`.
-Output: `Datacenters(state,county,year,load_factor,loadshape,weather)`, a
+Output: `Datacenters(state,county,year,load_factor,loadshape,weather,refresh)`, a
 `pd.DataFrame`; by default it includes a weather-dependent cooling load
 (`datacenters/cooling.py`).
 
@@ -33,7 +33,8 @@ Output: `Datacenters(state,county,year,load_factor,loadshape,weather)`, a
   cooling, weather or PUE, follow its decisions once agreed, and ask
   before departing from one. What exists is described by the docstrings.
 
-Sibling Eudoxys dependencies: `fips` (`Counties()` for county names and
+Sibling Eudoxys dependencies: `cache` (`Cache`, files of the county loads),
+`fips` (`Counties()` for county names and
 FIPS codes) and `weather` (`Weather(state,county,year)` for hourly county
 temperature and humidity; NSRDB years need `~/.nsrdb/credentials.json`). The output is meant to align with `loads` frames, but `loads`
 is not a dependency.
@@ -79,6 +80,13 @@ is not a dependency.
   weather; `False` gives IT only. CLI `-W|--weather`. `load_factor`
   scales IT load only. Weather is downloaded and cached by `weather`,
   only for counties with facilities.
+- Cache: the hourly load of each county (load factor 1.0, weather calendar) is
+  in `ST/COUNTY/D_{year}_W_{weather_year}.csv.gz` (NSRDB) or
+  `D_{year}_W.csv.gz` (reference), package `datacenters`, version
+  `datacenters.datacenters._version` (`DESIGN.md` decisions 19-19d).
+  `weather=False`, caller weather and changed parameters are not cached.
+  A new model input that the name does not identify goes in
+  `Datacenters._model`.
 - Fast tests never download weather: `_test/conftest.py` replaces
   `cooling.get_weather` with synthetic weather unless a test is marked
   `network`. New tests that need the IT-only invariants pass
@@ -94,7 +102,7 @@ is not a dependency.
 ```bash
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install --upgrade pip && pip install -e . pytest
-pytest                     # about 2 s; one test calls the Census geocoder
+pytest                     # under a minute; one test calls the Census geocoder
 pytest -m "not network"    # offline
 pytest --cov      # with coverage (pip install pytest-cov; config in pyproject.toml)
 make docs
@@ -156,6 +164,10 @@ CI (`validate.yaml`) installs non-editable and runs all tests with coverage.
   `supplement.csv` with a public site-level source. Regenerate the yearly files and update the data README
   whenever `facilities.csv` or the Epoch AI download changes. Credit Epoch AI and keep
   the CC BY 4.0 notice in `datacenters/data/README.md`.
+- When an inventory, a cooling type, a cooling parameter or the cache file
+  format changes, increase `_version` in `datacenters/datacenters.py` and
+  update `INPUTS` in `_test/test_cache.py` (its `test_version` fails until
+  then).
 - When a public signature, column, or output changes, update the module
   docstring example, the package docstring, and `README.md` in the same PR.
 - Update `MANIFEST.md` when adding, moving, or deleting files, and run

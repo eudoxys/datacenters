@@ -19,7 +19,10 @@ https://www.eudoxys.com/datacenters/coverage/. Coverage is informational.
 
 Fast tests need no credentials: `conftest.py` replaces
 `datacenters.cooling.get_weather` with synthetic weather (a seasonal and
-daily temperature cycle) for every test not marked `network`. All tests but one use the
+daily temperature cycle) for every test not marked `network`, and gives these
+tests a temporary cache folder and no archive. Set `DATACENTERS_CACHEDIR` to
+the cache folder of the `network` tests (default: the folder of the `cache`
+package). All tests but one use the
 checked-in inventory and run in a few seconds. `test_geocode.py` calls the
 US Census Bureau geocoder once and is marked `network`; skip it offline
 with
@@ -52,6 +55,19 @@ power or the defaults; and a `FIPS` code
 from `fips.Counties` on every row of `us_2018.csv` to `us_2026.csv`.
 
 	pytest datacenters/_test/test_datacenters.py
+
+test_cache.py
+-------------
+
+Fast, offline. Checks the cache of the county loads: file names, content on
+the calendar of the weather year, the same result with an empty cache, a full
+cache and a refresh, no weather read with a full cache, one file for all load
+factors and load shapes, replacement of damaged files, `Datacenters.CACHEDIR`,
+and no file for loads that the name cannot identify. `test_version` fails when
+an input of the cached loads changes: increase
+`datacenters.datacenters._version`, then update `INPUTS`.
+
+	pytest datacenters/_test/test_cache.py
 
 test_cooling.py
 ---------------
@@ -90,7 +106,7 @@ Fast, offline. Checks the `print` and `facilities` commands, the
 `-L|--loadshape` file (one county, one column per county, region
 selection of columns, bad files), the `-W|--weather`
 option (`none`, `reference`, a year, a CSV file, the default, a missing
-file), the `annual_pue` of `facilities`, the CSV and table formats, and the one-line error message and exit code.
+file), the `annual_pue` of `facilities`, `-r|--refresh`, the CSV and table formats, and the one-line error message and exit code.
 
 	pytest datacenters/_test/test_cli.py
 

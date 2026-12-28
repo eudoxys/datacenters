@@ -4,5 +4,6 @@ pandas
 requests
 
 # sibling Eudoxys packages
+cache @ git+https://github.com/eudoxys/cache
 fips @ git+https://github.com/eudoxys/fips
 weather @ git+https://github.com/eudoxys/weather

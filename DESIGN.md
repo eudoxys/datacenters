@@ -77,6 +77,10 @@ reversed decision in place and note the date.
 | 17 | Sites that Epoch AI does not track are added by year from the curated `data/supplement.csv`, each with a public site-level source (#25, 2026-12-28). A row counts only in its own `Year`; a value held from another year is a row of its own with that `Data Year`. Where a source gives electricity use, the power is the average IT load of the year, not a capacity. |
 | 17b | On a campus where Epoch AI tracks new buildings, the supplement covers the older part. From the first year with IT power in an Epoch AI building, the older part is held at its last value before that year, so that no load is counted twice (#25, 2026-12-28). This understates later growth of the older part. |
 | 18 | The listing cutoff is 40 MW of IT power, current or planned (maintainer, 2026-12-28; it was 75 MW). |
+| 19 | The hourly load of each county is cached with `eudoxys/cache` (#30, 2026-12-28), as `ST/COUNTY/D_{year}_W_{weather_year}.csv.gz` for NSRDB weather and `ST/COUNTY/D_{year}_W.csv.gz` for reference weather. The weather year is always in the name, because the default changes when the NSRDB adds a year (decision 1b). |
+| 19b | A file holds `elec_baseload_MW` and `elec_cooling_MW` at a load factor of 1.0, on the calendar of the weather year. The load factor, the load shape and decision 9 apply after the read, so one file serves every `load_factor` and `loadshape`. |
+| 19c | Loads that the name cannot identify are not cached: caller weather (decision 15) and changed parameters (decision 12). `weather=False` is not cached because it needs no weather. |
+| 19d | `_version` in `datacenters.py` increases when the format, an inventory, a cooling type or a parameter changes. A test compares a digest of these inputs, and of the `weather` cache version, with a stored value. |
 
 ## Conventions inherited
 
@@ -97,7 +101,7 @@ results for places without data centers; `COUNTY_ST` column names.
 
 ```
 datacenters/
-  datacenters.py    Datacenters: county loads, Datacenters(state,county,year,load_factor,loadshape,weather)
+  datacenters.py    Datacenters: county loads, Datacenters(state,county,year,load_factor,loadshape,weather,refresh)
   cli.py            datacenters print|facilities
   _history.py       yearly inventories from Epoch AI and data/supplement.csv (decisions 6, 17, 18)
   _geocode.py       county FIPS of each facility
@@ -296,6 +300,7 @@ operator; values are illustrative only):
 | actual weather for a year | `weather.Weather(state,county,year)` ✔ (NSRDB; key required) |
 | actual weather for load years 2026+ | none (NSRDB ends 2024); decision 1b uses the latest NSRDB year |
 | latest year the NSRDB serves | none; `datacenters.cooling.NSRDB_LATEST_YEAR` constant (2024), not probed, so a missing year costs no failed NSRDB request; `weather` could expose it (eudoxys/weather issue to open) |
+| cache of the county loads | `cache.Cache` ✔ (decision 19); `eudoxys/archive` handles only `weather` and `loads` |
 | required dependency | `weather` in `requirements.txt` (decision 8); it brings `matplotlib`, `marimo`, `pvlib` |
 | wet-bulb temperature | none; new `cooling.wetbulb_degF` (could move to `weather` later) |
 | facility power from Epoch AI | `_history.py` writes `Facility Power MW` (decision 6), overlaps #5; regenerated 2026-12-28 |
@@ -322,6 +327,9 @@ operator; values are illustrative only):
   Tests that need weather are marked `network`, and fast tests use
   `weather=False` or a small checked-in weather fixture in
   `_test/data/`.
+- The Eudoxys data archive has no versions. After an increase of `_version`,
+  an archived file of the old version is still used, until the archive is
+  rebuilt. `eudoxys/archive` does not have `datacenters` files yet.
 - The sites of `supplement.csv` have no facility power, so their peak PUE is
   the default of their operator class. Their IT power is an average load or a
   capacity (`Basis`), and some values are held from another year.

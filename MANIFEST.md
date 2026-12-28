@@ -21,6 +21,7 @@ Update this file in the same PR that adds, moves, or deletes a file.
 - Review results by BA, state, county, and year: `marimo run datacenters/_review/review.py`
 - Work on the cooling load, weather, or PUE: `DESIGN.md` first, then `datacenters/cooling.py`; tests in `datacenters/_test/test_cooling.py` (synthetic weather from `datacenters/_test/conftest.py`)
 - Curate cooling types: `Cooling` and `Cooling Source` in `datacenters/data/facilities.csv`, check with `python3 -m datacenters._cooling`
+- Change the cache file name or format, or an input of the cached loads: `datacenters/datacenters.py` (`_version`, `_cache_name`, `_cached_load`, `_model`); `DESIGN.md` decision 19; test in `datacenters/_test/test_cache.py`
 - Validate the cooling model: `python3 datacenters/_validate/cooling.py [reference|YEAR]`, update `datacenters/_validate/README.md`
 - Release: `pyproject.toml` version; see the eudoxys-package skill checklist
 
@@ -30,7 +31,7 @@ Update this file in the same PR that adds, moves, or deletes a file.
 |---|---|---|
 | `datacenters/__init__.py` | package docs, re-exports | pdoc landing page |
 | `datacenters/cli.py` | CLI `main()` | entry point `datacenters`; tested by `_test/test_cli.py` |
-| `datacenters/datacenters.py` | `Datacenters` county loads | tested by `_test/test_datacenters.py` |
+| `datacenters/datacenters.py` | `Datacenters` county loads and their cache | tested by `_test/test_datacenters.py`, `_test/test_cache.py` |
 | `datacenters/cooling.py` | `Cooling` hourly PUE, cooling types, wet bulb, weather | reads `eudoxys/weather`; tested by `_test/test_cooling.py` |
 | `datacenters/_cooling.py` | check of curated cooling types | maintenance `__main__`; tested by `_test/test_history.py` |
 | `datacenters/_history.py` | yearly inventories from Epoch AI | maintenance `__main__`; generates `data/us_YYYY.csv`; tested by `_test/test_history.py` |
@@ -42,8 +43,9 @@ Update this file in the same PR that adds, moves, or deletes a file.
 | Path | Purpose | Notes |
 |---|---|---|
 | `datacenters/_test/README.md` | how to run tests | |
-| `datacenters/_test/conftest.py` | synthetic weather for tests not marked `network` | |
+| `datacenters/_test/conftest.py` | synthetic weather and temporary cache for tests not marked `network` | |
 | `datacenters/_test/test_datacenters.py` | `Datacenters` contract | fast, offline |
+| `datacenters/_test/test_cache.py` | cache of the county loads | fast, offline; stores the digest of the cached inputs |
 | `datacenters/_test/test_cooling.py` | `datacenters.cooling` | fast, offline; two tests marked `network` |
 | `datacenters/_test/test_history.py` | `_history.py` facility power, `_cooling.py` check | fast, offline |
 | `datacenters/_test/test_cli.py` | CLI | fast, offline |
