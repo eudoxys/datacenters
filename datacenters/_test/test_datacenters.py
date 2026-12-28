@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from fips import Counties
-from datacenters import Datacenters, cooling
+from datacenters import Datacenters, cooling, _history
 
 ZERO_COLUMNS = [x for x in Datacenters.COLUMNS
     if x not in ("elec_baseload_MW","elec_net_MW","elec_total_MW")]
@@ -232,6 +232,19 @@ def test_facilities_year_errors(year):
     """Facilities of an unsupported year raise ValueError"""
     with pytest.raises(ValueError):
         Datacenters.facilities(year,weather=False)
+
+def test_2018_supplement():
+    """2018 has the load of the sites that Epoch AI does not track"""
+    data = Datacenters(year=2018,weather=False)["elec_total_MW"]
+    supplement = pd.read_csv(_history.SUPPLEMENT)
+    listed = Datacenters.facilities(2018,weather=False)
+    assert set(supplement["Facility"]) <= set(listed.index)
+    assert supplement["Source"].notna().all()
+    # The Dalles: average MW of the utility's sales above its 2005 sales
+    assert data[("OR","Wasco")] == pytest.approx((625830-93554)/8760/1.11,abs=0.05)
+    assert data[("VA","Loudoun")] > 75
+    assert "Google The Dalles (original campus)" not in \
+        Datacenters.facilities(2026,weather=False).index
 
 def test_past_year_places():
     """A place with no data center in the inventory of the year has no load"""

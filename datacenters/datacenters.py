@@ -226,7 +226,8 @@ Caveats
 
   - Reported power is a capacity, not an average demand. The default load
     factor of 1.0 is an assumption with no authoritative source; set
-    `load_factor` to change it.
+    `load_factor` to change it. The 2018 power of Google and Meta sites is
+    an average IT load instead, to use with a load factor of 1.0.
 
   - No IT load shape of data centers is provided; the `loadshape`
     argument only multiplies the IT load by a shape supplied by the
@@ -248,10 +249,12 @@ Caveats
     power of the year. Years before `Datacenters.FIRST_YEAR` are not
     supported.
 
-  - The inventories cover few facilities before 2024. The IT load is zero
-    for 2018-2020, 48 MW for 2021 and 2022, and 340 MW for 2023. These
-    are the loads of the facilities that Epoch AI tracks, not of all US
-    data centers (see `datacenters/data/README.md`).
+  - The inventories cover few facilities before 2024. The IT load is 446
+    MW for 2018, zero for 2019 and 2020, 48 MW for 2021 and 2022, and 340
+    MW for 2023. These are the loads of the facilities that Epoch AI tracks
+    and, for 2018 only, of eight sites from other sources, not of all US
+    data centers. The drop after 2018 is a gap in the data (see
+    `datacenters/data/README.md`).
 
   - The county of each facility is the curated `FIPS` column of the
     inventory, geocoded from coordinates that locate some facilities only
@@ -262,6 +265,9 @@ References
 
   - Epoch AI, 'AI data centers', https://epoch.ai/data/ai-data-centers,
     retrieved 2026-12-21, CC BY 4.0 (facility inventory).
+
+  - EIA-861, Meta and Google sustainability data, and SEC filings, for eight
+    2018 sites (citations in `datacenters/data/supplement.csv`).
 
   - US Census Bureau geocoder, https://geocoding.geo.census.gov/geocoder/
     (county assignment).

@@ -14,7 +14,11 @@
 
 - [x] Load years 2018-2025 from the yearly inventories, #6 (see `Datacenters.inventory_path`)
 
-- [ ] Curate cooling types for the other 36 facilities (`datacenters/data/README.md`)
+- [x] Add data centers missing from the 2018 inventory, #25 (`datacenters/data/supplement.csv`)
+
+- [ ] Extend `datacenters/data/supplement.csv` to 2019 and later without double counting the Epoch AI buildings
+
+- [ ] Curate cooling types for the other 41 facilities (`datacenters/data/README.md`)
 
 - [ ] First release (`26.12.0` or later) after repository settings: GitHub Pages from Actions, delete branches on merge
 

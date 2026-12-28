@@ -12,10 +12,12 @@ studies that need to add large data center loads to county loads.
 
 Load years start in 2018. Each year from 2018 to 2025 uses the inventory of
 that year (power on December 31), and 2026 and later years use the 2026
-inventory. The inventories contain only the facilities that Epoch AI tracks,
-so the early years are small: the total IT load is 0 MW for 2018-2020,
-48 MW for 2021 and 2022, 340 MW for 2023, 1,745 MW for 2024, and 5,839 MW
-for 2025.
+inventory. The inventories contain the facilities that Epoch AI tracks and,
+for 2018 only, eight sites from other public sources, such as Google at The
+Dalles. The total IT load is 446 MW for 2018, 0 MW for 2019 and 2020, 48 MW
+for 2021 and 2022, 340 MW for 2023, 1,745 MW for 2024, and 5,839 MW for 2025.
+The drop after 2018 is a gap in the data, not a change in load: do not use
+2018 to 2023 as a trend.
 
 By default the load includes a weather-dependent cooling load: the IT load
 times an hourly PUE driven by the county's weather from

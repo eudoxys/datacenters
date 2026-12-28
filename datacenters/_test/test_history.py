@@ -70,3 +70,57 @@ def test_history_writes_nothing_on_bad_source(tmp_path,facilities,timelines,mess
             "--retrieved","2026-12-21","--output",str(output)])
     assert (output / "us_2026.csv").read_text() == "kept\n"
     assert not (output / "us_2025.csv").exists()
+
+SUPPLEMENT = {"Year":2020,"Facility":"Meta Altoona","Basis":"average",
+    "Electricity MWh":878400.0,"Baseline MWh":0.0,"PUE":1.25,"IT MW":None,
+    "Peak Year":2021,"Peak Electricity MWh":1095000.0,"Peak IT MW":None}
+
+def _supplement(tmp_path,**kwargs):
+    """Write a one-row supplement"""
+    path = tmp_path / "supplement.csv"
+    pd.DataFrame([{**SUPPLEMENT,**kwargs}]).to_csv(path,index=False)
+    return path
+
+def test_supplement_average(tmp_path):
+    """Electricity use becomes average IT power over the hours of the year"""
+    path = _supplement(tmp_path)
+    row = _history.supplement(2020,path)["Meta Altoona"]
+    assert row["Current Power MW"] == 80 # 878400 MWh / 8784 h / 1.25
+    assert row["Category"] == _history.OPERATIONAL
+    assert (row["Planned Final Power MW"],row["Expected Completion Year"]) == (100,2021)
+    assert _history.supplement(2021,path) == {} # not carried to another year
+
+def test_supplement_capacity(tmp_path):
+    """Capacity is used as given; the peak decides a site below the threshold"""
+    path = _supplement(tmp_path,**{"Basis":"capacity","IT MW":60.0,
+        "Peak Year":None,"Peak IT MW":90.0})
+    row = _history.supplement(2020,path)["Meta Altoona"]
+    assert (row["Category"],row["Current Power MW"]) == (_history.CONSTRUCTION,60)
+    assert (row["Planned Final Power MW"],row["Expected Completion Year"]) == (90,"")
+
+@pytest.mark.parametrize("kwargs,message",[
+    ({"Basis":"guess"},"Basis 'guess'"),
+    ({"PUE":None},"no IT power"),
+    ({"Electricity MWh":1000.0,"Peak Electricity MWh":2000.0},"never exceeds 75 MW"),
+    ])
+def test_supplement_errors(tmp_path,kwargs,message):
+    """An unusable supplement row is an error"""
+    with pytest.raises(RuntimeError,match=message):
+        _history.supplement(2020,_supplement(tmp_path,**kwargs))
+
+def test_supplement_overlap(tmp_path,monkeypatch):
+    """A site in both Epoch AI and the supplement is an error"""
+    monkeypatch.setattr(_history,"SUPPLEMENT",
+        str(_supplement(tmp_path,Year=2025,Facility="Colossus 1")))
+    source = _source(tmp_path,{"Name":["Colossus 1"]},TIMELINE)
+    with pytest.raises(RuntimeError,match="both Epoch AI and the supplement"):
+        _history.main(["--source",str(source),"--years","2025","2025",
+            "--retrieved","2026-12-21","--output",str(tmp_path)])
+
+def test_supplement_does_not_hide_empty_download(tmp_path):
+    """Supplement rows do not count as a download that yields facilities"""
+    source = _source(tmp_path,{"Name":["Colossus 1"]},TIMELINE)
+    with pytest.raises(RuntimeError,match="no facility is listed in any year"):
+        _history.main(["--source",str(source),"--years","2018","2018",
+            "--retrieved","2026-12-21","--output",str(tmp_path)])
+    assert not (tmp_path / "us_2018.csv").exists()

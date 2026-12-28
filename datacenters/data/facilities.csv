@@ -71,3 +71,11 @@ QTS Richmond 3,QTS Richmond 3,QTS,"Sandston, VA",37.5238,-77.2144,51087,us_2026.
 STACK Infrastructure NVA02,STACK Infrastructure NVA02,STACK Infrastructure,"Manassas, VA",38.7498,-77.5358,51153,"Census Geocoder, Epoch AI address",,,
 Stream Phoenix,Stream Phoenix,Stream,"Goodyear, AZ",33.4793,-112.3593,04013,"Census Geocoder, Epoch AI address",,,
 Vantage TX1,Vantage TX1,Vantage,"San Antonio, TX",29.4167,-98.7886,48029,"Census Geocoder, Epoch AI address",,,
+Google The Dalles (original campus),Google The Dalles (original campus),Google,"The Dalles, OR",45.5946,-121.1787,41065,Google The Dalles row,Not in Epoch AI; see supplement.csv,water_chiller,"Google, The Dalles location page: cooling towers; Google, 'Getting the heat out: a look at evaporative cooling' (2012)"
+Meta Altoona,Meta Altoona,Meta,"Altoona, IA",41.6634,-93.5123,19153,"Census Geocoder, site address (2026-12-28)",Not in Epoch AI; see supplement.csv,,
+Meta Fort Worth,Meta Fort Worth,Meta,"Fort Worth, TX",32.782,-97.3486,48439,Census Gazetteer 2024 place point,Not in Epoch AI; see supplement.csv,,
+Meta Los Lunas (original campus),Meta Los Lunas (original campus),Meta,"Los Lunas, NM",34.8009,-106.7887,35061,Meta Los Lunas row,Not in Epoch AI; see supplement.csv,airside_adiabatic,"Meta Engineering (2024-09-10): most existing Meta data centers use outdoor air and evaporative cooling (fleet statement, not site-specific)"
+Meta Papillion (original campus),Meta Papillion (original campus),Meta,"Papillion, NE",41.1324,-96.1461,31153,"Census Geocoder, site address (2026-12-28)",Not in Epoch AI; see supplement.csv,airside_adiabatic,"Meta Engineering (2024-09-10): most existing Meta data centers use outdoor air and evaporative cooling (fleet statement, not site-specific)"
+Meta Prineville,Meta Prineville,Meta,"Prineville, OR",44.2953,-120.8855,41013,"Census Geocoder, site address (2026-12-28)",Not in Epoch AI; see supplement.csv,,
+Digital Realty Ashburn (ACC campus),Digital Realty Ashburn (ACC campus),Digital Realty,"Ashburn, VA",39.0218,-77.4619,51107,"Census Geocoder, site address (2026-12-28), ACC6",Not in Epoch AI; see supplement.csv,,
+Digital Realty Elk Grove Village,Digital Realty Elk Grove Village,Digital Realty,"Elk Grove Village, IL",41.9956,-87.9595,17031,"Census Geocoder, site address (2026-12-28), CH1",Not in Epoch AI; see supplement.csv,,
