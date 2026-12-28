@@ -30,6 +30,21 @@ default weather is NSRDB actual weather, which needs an NSRDB key in
 (`weather=False`) for the IT load only. The model is described in
 [`DESIGN.md`](DESIGN.md) and `datacenters.cooling`.
 
+## Cache
+
+The hourly county loads are kept in the
+[`cache`](https://github.com/eudoxys/cache) package, in
+`datacenters/VERSION/ST/COUNTY/`:
+
+- `D_YEAR_W_WEATHERYEAR.csv.gz` for NSRDB weather, e.g.,
+  `TN/Shelby/D_2028_W_2024.csv.gz`
+- `D_YEAR_W.csv.gz` for reference weather
+
+A file that is not in the cache folder is downloaded from the Eudoxys data
+archive if the archive has it. In that case no NSRDB key is needed. Otherwise
+the load is calculated and saved. Use `-r` (`refresh=True`) to calculate the
+loads again. Loads with `-W none` or with your own weather are not cached.
+
 ## Use with `loads`
 
 `loads` does not contain the data centers listed here, with two exceptions
@@ -112,6 +127,12 @@ The cooling types of the facilities are curated in the `Cooling` and
     python3 -m datacenters._cooling
 
 Weather is downloaded and cached by the `weather` package.
+
+If an inventory, a cooling type or a cooling parameter changes, the cached
+loads change too. Then increase `_version` in `datacenters/datacenters.py` and
+update `INPUTS` in `datacenters/_test/test_cache.py`, which fails until this is
+done. If the Eudoxys data archive has `datacenters` files, rebuild them for the
+release, because the archive has no versions.
 
 ## Validate the cooling model
 
@@ -247,6 +268,8 @@ outputs the annual averages (IT load 2,116 MW, annual PUE 1.169)
     elec_dg_MW                 0.0
     nonelec_heating_MW         0.0
     nonelec_cooling_MW         0.0
+
+The hourly load of each county is cached (see [Cache](#cache)).
 
 A flat `loadshape` over the hours of the year gives the hourly load, with
 cooling following each hour's weather.

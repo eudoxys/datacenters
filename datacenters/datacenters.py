@@ -213,6 +213,32 @@ which outputs
     Colossus 1     other  water_chiller                  1.250       1.148
     Colossus 2     other    air_chiller                  1.349       1.173
 
+Cache
+-----
+
+The hourly load of each county is kept in the `cache` package
+(github.com/eudoxys/cache), one file for each county, load year and weather:
+
+    CACHEDIR/datacenters/VERSION/ST/COUNTY/D_YEAR_W_WEATHERYEAR.csv.gz
+    CACHEDIR/datacenters/VERSION/ST/COUNTY/D_YEAR_W.csv.gz
+
+The first name is for NSRDB weather, and the second for reference weather.
+For example, the default load of Shelby County TN in 2028 is in
+`TN/Shelby/D_2028_W_2024.csv.gz`. `CACHEDIR` is `Datacenters.CACHEDIR`, or by
+default the folder of the `cache` package. A file that is not there is
+downloaded from the Eudoxys data archive if the archive has it, and then no
+weather and no NSRDB key are needed. Otherwise the load is calculated and
+saved.
+
+A file holds `elec_baseload_MW` and `elec_cooling_MW` for a load factor of 1.0
+and a flat load shape, indexed by `timestamp` (UTC) on the calendar of the
+weather year. `load_factor` and `loadshape` are applied after the file is read.
+
+The cache is not used with `weather=False`, with weather from a frame, a file
+or a dict, after a change of a parameter of `datacenters.cooling` or of an
+inventory path, or by `Datacenters.facilities`. Use `refresh=True` to calculate
+the loads again.
+
 Caveats
 -------
 
@@ -281,6 +307,7 @@ import logging
 import numpy as np
 import pandas as pd
 
+from cache import Cache
 from fips import Counties
 
 from datacenters import cooling as _cooling
@@ -288,6 +315,12 @@ from datacenters import cooling as _cooling
 _logger = logging.getLogger(__file__)
 
 _DATADIR = os.path.join(os.path.dirname(__file__),"data")
+
+# Cache schema version. Increase it when the file format, an inventory, a cooling
+# type, or a cooling parameter changes (_test/test_cache.py checks the inputs).
+_version = 0
+
+_CACHE_COLUMNS = ["elec_baseload_MW","elec_cooling_MW"]
 
 class Datacenters(pd.DataFrame):
     """Data center industrial loads data"""
@@ -307,6 +340,9 @@ class Datacenters(pd.DataFrame):
 
     FACILITIES = os.path.join(_DATADIR,"facilities.csv")
     """Curated facility list, with the `Cooling` type of each facility (see `datacenters/data/README.md`)"""
+
+    CACHEDIR = None
+    """Folder of the cache files (default `None`, the folder of the `cache` package)"""
 
     COLUMNS = [
         "elec_baseload_MW",
@@ -329,6 +365,7 @@ class Datacenters(pd.DataFrame):
         load_factor:float=1.0,
         loadshape:pd.DataFrame|dict|None=None,
         weather:int|str|bool|pd.DataFrame|dict|None=None,
+        refresh:bool=False,
         ):
         """Construct a data center load data frame
 
@@ -380,6 +417,10 @@ class Datacenters(pd.DataFrame):
                 weather by county;
 
               - `False`: no cooling load (IT load only).
+
+          - `refresh`: calculate the county loads again and replace their
+            cache files (default `False`). It does not download the weather
+            again
 
         Returns
         -------
@@ -461,7 +502,8 @@ class Datacenters(pd.DataFrame):
             raise ValueError(f"county '{county}' not found in state '{state}'")
 
         self._check_weather(weather)
-        facilities = self.facilities(year,load_factor,weather=False)
+        # with weather, the load factor applies to the cached loads
+        facilities = self.facilities(year,load_factor if weather is False else 1.0,weather=False)
         if state is not None:
             facilities = facilities[facilities["state"]==state]
         if county is not None:
@@ -473,7 +515,7 @@ class Datacenters(pd.DataFrame):
             hourly = None
         else:
             index = _cooling.year_index(year) if shape is None else shape.index
-            data,hourly = self._cooling_load(facilities,year,weather,index)
+            data,hourly = self._cooling_load(facilities,year,weather,index,load_factor,refresh)
         for column in self.COLUMNS:
             if column not in data.columns:
                 data[column] = 0.0
@@ -530,14 +572,105 @@ class Datacenters(pd.DataFrame):
         return None
 
     @classmethod
+    def _model(cls) -> dict:
+        """@private Get the inputs of the county loads that cache names do not identify"""
+        return {
+            "COOLING_TYPES":dict(_cooling.COOLING_TYPES),
+            "HYPERSCALERS":tuple(_cooling.HYPERSCALERS),
+            "PEAK_PUE":dict(_cooling.PEAK_PUE),
+            "OVERHEAD_PU":dict(_cooling.OVERHEAD_PU),
+            "COOLING_MIN_PU":dict(_cooling.COOLING_MIN_PU),
+            "DESIGN_PERCENTILE":_cooling.DESIGN_PERCENTILE,
+            "VINTAGE":cls.VINTAGE,
+            "INVENTORY":cls.INVENTORY,
+            "HISTORY":cls.HISTORY,
+            "FACILITIES":cls.FACILITIES,
+            }
+
+    @classmethod
+    def _cache_name(cls,year:int,weather) -> str|None:
+        """@private Get the cache file name of a county load
+
+        Returns `None` if the load must not be cached, because the name
+        cannot identify the weather or the model parameters.
+        """
+        if cls._model() != _MODEL:
+            _logger.debug("model inputs are not the defaults: cache not used")
+            return None
+        if isinstance(weather,str) and weather == "reference":
+            return f"D_{int(year)}_W.csv.gz"
+        weather_year = cls._weather_year(year,weather)
+        if weather_year is None:
+            return None
+        return f"D_{int(year)}_W_{weather_year}.csv.gz"
+
+    @classmethod
+    def _county_load(cls,facilities:pd.DataFrame,state:str,county:str,
+            year:int,weather) -> pd.DataFrame:
+        """@private Calculate the hourly load of one county on the calendar of the weather"""
+        source,design,_ = _cooling.load_weather(state,county,year,weather)
+        baseload = 0.0
+        cooling = pd.Series(0.0,index=source.index)
+        for name,row in facilities.iterrows():
+            load = float(row["elec_total_MW"])
+            if load == 0:
+                continue
+            operator = row["operator"]
+            value = _cooling.cooling_pu(
+                _cooling.driver_degF(source,row["cooling"]),
+                _cooling.driver_degF(design,row["cooling"]),
+                row["cooling"],float(row["peak_pue"]),operator)
+            _logger.debug(f"{name}: mean cooling {value.mean():.3f} pu")
+            baseload += load * (1 + _cooling.OVERHEAD_PU[operator])
+            cooling = cooling + load * value
+        return pd.DataFrame({
+            "elec_baseload_MW":baseload,
+            "elec_cooling_MW":cooling,
+            },index=source.index)
+
+    @classmethod
+    def _cached_load(cls,facilities:pd.DataFrame,state:str,county:str,
+            year:int,weather,refresh:bool) -> pd.DataFrame:
+        """@private Get the hourly load of one county from the cache, or calculate it"""
+        name = cls._cache_name(year,weather)
+        if name is None:
+            return cls._county_load(facilities,state,county,year,weather)
+        if cls.CACHEDIR:
+            Cache.CACHEDIR = cls.CACHEDIR
+        cache = Cache([state,county,name],package="datacenters",version=_version)
+
+        # read from cache, downloading it from the archive if it's not local
+        if not refresh and cache.download():
+            try:
+                data = pd.read_csv(cache.pathname,index_col=["timestamp"],
+                    parse_dates=["timestamp"])
+                if data.empty or list(data.columns) != _CACHE_COLUMNS \
+                        or not isinstance(data.index,pd.DatetimeIndex):
+                    raise ValueError("unexpected content")
+                _logger.debug(f"{cache.pathname} ok")
+                if weather is None and _cooling.default_year(year) != year:
+                    _logger.info(f"{state} {county}: no actual weather for {year}; "
+                        f"using NSRDB {_cooling.default_year(year)}")
+                return data
+            except Exception as err: # pylint: disable=broad-exception-caught
+                _logger.debug(f"{cache.pathname} error ({err})")
+                cache.delete()
+
+        _logger.debug(f"{cache.pathname} (re)generation needed")
+        data = cls._county_load(facilities,state,county,year,weather)
+        data.to_csv(cache.pathname,index_label="timestamp",header=True)
+        return data
+
+    @classmethod
     def _cooling_load(cls,facilities:pd.DataFrame,year:int,weather,
-            index:pd.DatetimeIndex) -> tuple[pd.DataFrame,dict]:
+            index:pd.DatetimeIndex,load_factor:float=1.0,
+            refresh:bool=False) -> tuple[pd.DataFrame,dict]:
         """@private Get the county loads with cooling
 
-        Returns the annual-average county frame (`elec_baseload_MW`,
-        `elec_cooling_MW`, `elec_total_MW`, `elec_net_MW`) and a dict of
-        (`state`,`county`) to hourly (`baseload`, `cooling`) series per unit
-        of the load shape.
+        `facilities` holds the loads at a load factor of 1.0. Returns the
+        annual-average county frame (`elec_baseload_MW`, `elec_cooling_MW`,
+        `elec_total_MW`, `elec_net_MW`) and a dict of (`state`,`county`) to
+        hourly (`baseload`, `cooling`) series per unit of the load shape.
         """
         rows = {}
         hourly = {}
@@ -549,22 +682,10 @@ class Datacenters(pd.DataFrame):
                 county_weather = weather[name]
             else:
                 county_weather = weather
-            source,design,_ = _cooling.load_weather(state,county,year,county_weather)
-            source = _cooling.on_calendar(source,index)
-            baseload = 0.0
-            cooling = pd.Series(0.0,index=index)
-            for name,row in group.iterrows():
-                load = float(row["elec_total_MW"])
-                if load == 0:
-                    continue
-                operator = row["operator"]
-                value = _cooling.cooling_pu(
-                    _cooling.driver_degF(source,row["cooling"]),
-                    _cooling.driver_degF(design,row["cooling"]),
-                    row["cooling"],float(row["peak_pue"]),operator)
-                _logger.debug(f"{name}: mean cooling {value.mean():.3f} pu")
-                baseload += load * (1 + _cooling.OVERHEAD_PU[operator])
-                cooling = cooling + load * value
+            load = _cooling.on_calendar(cls._cached_load(group,state,county,
+                year,county_weather,refresh),index) * load_factor
+            baseload = float(load["elec_baseload_MW"].iloc[0]) if len(load) else 0.0
+            cooling = load["elec_cooling_MW"]
             hourly[(state,county)] = (baseload,cooling)
             rows[(state,county)] = {
                 "elec_baseload_MW":baseload,
@@ -894,3 +1015,5 @@ class Datacenters(pd.DataFrame):
                     row["cooling"],float(row["peak_pue"]),row["operator"])
                 result[name] = 1 + _cooling.OVERHEAD_PU[row["operator"]] + float(value.mean())
         return [result[x] for x in data.index]
+
+_MODEL = Datacenters._model() # pylint: disable=protected-access

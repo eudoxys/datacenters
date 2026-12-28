@@ -150,3 +150,13 @@ def test_facilities_weather(capsys):
     assert main(["facilities","-S","TN","-W","none","-f","csv"]) == 0
     data = pd.read_csv(io.StringIO(capsys.readouterr().out),index_col=0)
     assert "annual_pue" not in data.columns
+
+def test_refresh(capsys):
+    """`--refresh` gives the same loads, and is for the print command only"""
+    args = ["print","-S","TN","-y","2028","-f","csv"]
+    assert main(args) == 0
+    first = capsys.readouterr().out
+    assert main(args+["--refresh"]) == 0
+    assert capsys.readouterr().out == first
+    assert main(["facilities","-W","none","-r"]) == 1
+    assert "refresh" in capsys.readouterr().err

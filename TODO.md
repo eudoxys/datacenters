@@ -16,6 +16,8 @@
 
 - [x] Lower the cutoff to 40 MW and add sites that Epoch AI does not track, #25 (`datacenters/data/supplement.csv`)
 
+- [x] Cache of the hourly county loads, #30 (see `datacenters.datacenters`)
+
 - [ ] Fill the gaps of `datacenters/data/supplement.csv` (list in `datacenters/data/README.md`)
 
 - [ ] Curate cooling types for the other 65 facilities (`datacenters/data/README.md`)

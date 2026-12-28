@@ -5,7 +5,8 @@ Syntax
 
     datacenters COMMAND [-h] [-d] [-w] [-S STATE] [-C COUNTY]
                 [-B BALANCING_AUTHORITY] [-I INTERCONNECTION] [-y YEAR]
-                [-l LOAD_FACTOR] [-L LOADSHAPE] [-W WEATHER] [-f {table,csv}]
+                [-l LOAD_FACTOR] [-L LOADSHAPE] [-W WEATHER] [-r]
+                [-f {table,csv}]
 
 Positional arguments
 --------------------
@@ -50,6 +51,9 @@ Optional arguments
     the columns `Datacenters.COLUMNS`; otherwise one `elec_total_MW`
     column per county, named `COUNTY_ST` (e.g., `Shelby_TN`), which `-B`
     and `-I` select.
+
+  - `-r|--refresh`: calculate the county loads again and replace their cache
+    files (`print` only). It does not download the weather again.
 
   - `-S|--state STATE`: state abbreviation, e.g., `TX` (default all states)
 
@@ -111,7 +115,9 @@ returns a frame that is expected to satisfy:
   5. **Repeatability.** The result depends only on the arguments, the
      checked-in inventories, and the weather from `eudoxys/weather`, which
      is downloaded and cached by that package (nothing is downloaded with
-     `weather=False`, or for counties with no data center).
+     `weather=False`, or for counties with no data center). The county loads
+     are also cached, or downloaded from the Eudoxys data archive
+     (`datacenters.datacenters`, Cache section).
 
 ### Power usage effectiveness (PUE)
 
@@ -275,6 +281,7 @@ flowchart LR
     facilitiescsv -->|"Cooling"| facilities
     counties[("fips.Counties")] --> facilities
     weather[("eudoxys/weather")] --> cooling["datacenters.cooling"]
+    Datacenters <--> loadcache[("eudoxys/cache")]
     facilities --> Datacenters --> output["County loads"]
     cooling --> Datacenters
 ```
