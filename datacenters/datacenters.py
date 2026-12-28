@@ -28,15 +28,15 @@ inventory using the command
     from datacenters import Datacenters
     print(Datacenters(year=2026,weather=False)[["elec_total_MW"]].head())
 
-which outputs the first five of the 57 rows
+which outputs the first five of the 74 rows
 
                       elec_total_MW
     state county                   
-    AL    Madison             146.0
+    AL    Madison             267.3
           Montgomery          153.0
-    AZ    Maricopa            449.0
+    AZ    Maricopa            598.6
     GA    Fayette             636.0
-    IA    Linn                  0.0
+          Newton              159.9
 
 Get the 2024 data center load of the Virginia counties, from the inventory
 of that year, using the command
@@ -46,10 +46,11 @@ of that year, using the command
 which outputs the following
 
                     elec_total_MW
-    county
+    county                       
     Chesterfield             27.0
-    Henrico                  94.0
-    Loudoun                   0.0
+    Henrico                 194.0
+    Loudoun                 374.7
+    Mecklenburg             114.0
     Prince William          172.0
 
 Get the 2028 data center load of the Texas counties using the command
@@ -59,17 +60,18 @@ Get the 2028 data center load of the Texas counties using the command
 which outputs the following
 
                  elec_total_MW
-    county
+    county                    
     Armstrong           1006.0
     Bell                 178.0
-    Bexar                128.0
-    Denton               282.0
+    Bexar                250.0
+    Denton               342.0
     Ellis                257.0
     Hale                 168.0
     Milam                857.0
     Mitchell             207.0
     Motley               132.0
     Shackelford         1400.0
+    Tarrant              128.4
     Taylor              1496.0
 
 Get the 2028 data center load of Shelby County TN with a load factor of 0.8
@@ -214,7 +216,7 @@ which outputs
 Caveats
 -------
 
-  - The inventory lists only facilities with more than 75 MW of current or
+  - The inventory lists only facilities with more than 40 MW of current or
     planned power; smaller data centers are not included, so county totals
     are lower bounds.
 
@@ -226,7 +228,9 @@ Caveats
 
   - Reported power is a capacity, not an average demand. The default load
     factor of 1.0 is an assumption with no authoritative source; set
-    `load_factor` to change it.
+    `load_factor` to change it. The power of the Google, Meta, Amazon,
+    Microsoft and Apple sites of `supplement.csv` is an average IT load
+    instead, to use with a load factor of 1.0.
 
   - No IT load shape of data centers is provided; the `loadshape`
     argument only multiplies the IT load by a shape supplied by the
@@ -248,10 +252,9 @@ Caveats
     power of the year. Years before `Datacenters.FIRST_YEAR` are not
     supported.
 
-  - The inventories cover few facilities before 2024. The IT load is zero
-    for 2018-2020, 48 MW for 2021 and 2022, and 340 MW for 2023. These
-    are the loads of the facilities that Epoch AI tracks, not of all US
-    data centers (see `datacenters/data/README.md`).
+  - The inventories hold the facilities that Epoch AI tracks and the sites
+    with public site-level data in `datacenters/data/supplement.csv`, not all
+    US data centers (see `datacenters/data/README.md`).
 
   - The county of each facility is the curated `FIPS` column of the
     inventory, geocoded from coordinates that locate some facilities only
@@ -261,7 +264,10 @@ References
 ----------
 
   - Epoch AI, 'AI data centers', https://epoch.ai/data/ai-data-centers,
-    retrieved 2026-12-21, CC BY 4.0 (facility inventory).
+    retrieved 2026-12-28, CC BY 4.0 (facility inventory).
+
+  - EIA-861, operator sustainability data, and SEC filings, for the sites
+    that Epoch AI does not track (citations in `datacenters/data/supplement.csv`).
 
   - US Census Bureau geocoder, https://geocoding.geo.census.gov/geocoder/
     (county assignment).

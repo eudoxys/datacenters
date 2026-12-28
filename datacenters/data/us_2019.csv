@@ -1,5 +1,30 @@
 Category,Data Center,Owner,Location,Latitude,Longitude,FIPS,Current Power MW,Under Construction / Expanding,Planned Final Power MW,Expected Completion Year,Notes,Facility Power MW,Planned Facility Power MW
-Under Construction (planned >75MW; current below threshold),Google Pryor (North),Google,"Pryor, OK",36.2997,-95.3113,40097,0,Yes,368,2026,Tracked by Epoch AI since 2019-08-01; no IT power yet,0,442
-Under Construction (planned >75MW; current below threshold),STACK Infrastructure NVA02,STACK Infrastructure,"Manassas, VA",38.7498,-77.5358,51153,0,Yes,348,2028,Tracked by Epoch AI since 2019-10-19; no IT power yet,0,487
-Under Construction (planned >75MW; current below threshold),Google Storey County,Google,"Storey County, NV",39.4021,-119.554,32029,0,Yes,300,2027,Tracked by Epoch AI since 2019-03-18; no IT power yet,0,389
-Under Construction (planned >75MW; current below threshold),Microsoft Project Osmium,Microsoft,"Cumming, IA",41.4478,-93.7616,19181,0,Yes,190,2025,Tracked by Epoch AI since 2018-12-18; no IT power yet,0,228
+Operational (>40MW current),Switch Las Vegas (Core campus),Switch,"Las Vegas, NV",36.0615,-115.2079,32003,196.4,Yes,222.1,2021,IT capacity of 2017; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),Digital Realty Ashburn (ACC campus),Digital Realty,"Ashburn, VA",39.0218,-77.4619,51107,164.7,No,,,IT capacity of 2017; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),Google Pryor (original campus),Google,"Pryor, OK",36.2997,-95.3113,40097,163.5,Yes,320.3,2023,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),Google Berkeley County,Google,"Moncks Corner, SC",33.0721,-80.0391,45015,147.4,Yes,340.8,2025,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),Amazon Morrow County,Amazon,"Boardman, OR",45.8365,-119.6928,41049,104,Yes,483.1,2025,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),Digital Realty Elk Grove Village,Digital Realty,"Elk Grove Village, IL",41.9956,-87.9595,17031,93.8,No,,,IT capacity of 2019; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),Switch Tahoe Reno (Citadel campus),Switch,"Storey County, NV",39.4021,-119.554,32029,92.9,No,,,IT capacity of 2017; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),Meta Altoona,Meta,"Altoona, IA",41.6634,-93.5123,19153,87.7,Yes,224.6,2025,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),CyrusOne Chandler,CyrusOne,"Chandler, AZ",33.2828,-111.8518,04013,84,Yes,96,2020,IT capacity of 2020; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),Amazon Umatilla County,Amazon,"Umatilla, OR",45.9176,-119.332,41059,78,Yes,362.4,2025,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),Meta Fort Worth,Meta,"Fort Worth, TX",32.782,-97.3486,48439,71.5,Yes,128.4,2025,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),CyrusOne Aurora,CyrusOne,"Aurora, IL",41.7981,-88.2434,17043,68,No,,,IT capacity of 2020; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),Google The Dalles (original campus),Google,"The Dalles, OR",45.5946,-121.1787,41065,67.7,Yes,122.2,2024,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),Microsoft Cheyenne,Microsoft,"Cheyenne, WY",41.1287,-104.7908,56021,64.7,Yes,158.6,2025,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),Meta Forest City,Meta,"Forest City, NC",35.3347,-81.8708,37161,63.1,Yes,65.9,2025,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),CyrusOne Carrollton,CyrusOne,"Carrollton, TX",32.995,-96.9305,48121,60,No,,,IT capacity of 2020; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),Meta Prineville,Meta,"Prineville, OR",44.2953,-120.8855,41013,58.9,Yes,234.7,2025,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),CyrusOne Sterling,CyrusOne,"Sterling, VA",39.0247,-77.4138,51107,57,Yes,210,2020,IT capacity of 2018; not tracked by Epoch AI (supplement.csv),,
+Operational (>40MW current),NSA Utah Data Center,National Security Agency,"Bluffdale, UT",40.4264,-111.9332,49049,46.4,No,,,IT capacity of 2013; not tracked by Epoch AI (supplement.csv),,
+Under Construction (planned >40MW; current below threshold),Meta Los Lunas (original campus),Meta,"Los Lunas, NM",34.8009,-106.7887,35061,29.7,Yes,148.2,2025,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Under Construction (planned >40MW; current below threshold),Apple Maiden,Apple,"Maiden, NC",35.5939,-81.2557,37035,26,Yes,44.7,2025,Average IT load of 2017; not tracked by Epoch AI (supplement.csv),,
+Under Construction (planned >40MW; current below threshold),Meta Papillion (original campus),Meta,"Papillion, NE",41.1324,-96.1461,31153,18.3,Yes,177,2025,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Under Construction (planned >40MW; current below threshold),Meta New Albany (original campus),Meta,"New Albany, OH",40.0817,-82.8071,39049,3.9,Yes,83.8,2023,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Under Construction (planned >40MW; current below threshold),Meta Henrico,Meta,"Sandston, VA",37.5131,-77.313,51087,1,Yes,129.3,2025,Average IT load of 2019; not tracked by Epoch AI (supplement.csv),,
+Under Construction (planned >40MW; current below threshold),Google Pryor (North),Google,"Pryor, OK",36.2997,-95.3113,40097,0,Yes,368,2026,Tracked by Epoch AI since 2019-08-01; no IT power yet,0,442
+Under Construction (planned >40MW; current below threshold),STACK Infrastructure NVA02,STACK Infrastructure,"Manassas, VA",38.7498,-77.5358,51153,0,Yes,348,2028,Tracked by Epoch AI since 2019-10-19; no IT power yet,0,487
+Under Construction (planned >40MW; current below threshold),Google Storey County,Google,"Storey County, NV",39.4021,-119.554,32029,0,Yes,300,2027,Tracked by Epoch AI since 2019-03-18; no IT power yet,0,389
+Under Construction (planned >40MW; current below threshold),Microsoft Project Osmium,Microsoft,"Cumming, IA",41.4478,-93.7616,19181,0,Yes,190,2025,Tracked by Epoch AI since 2018-12-18; no IT power yet,0,228
+Under Construction (planned >40MW; current below threshold),Microsoft SAT40,Microsoft,"San Antonio, TX",29.4628,-98.5246,48029,0,Yes,75,2025,Tracked by Epoch AI since 2018-12-28; no IT power yet,0,106

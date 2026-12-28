@@ -75,7 +75,9 @@ test_history.py
 Fast, offline. Runs `datacenters._history` on a synthetic Epoch AI folder
 and checks the `Facility Power MW` and `Planned Facility Power MW` columns
 (and blanks when Epoch AI gives no `Power (MW)`), and runs the
-`datacenters._cooling` check of the curated cooling types.
+`datacenters._cooling` check of the curated cooling types. Also checks
+`data/supplement.csv` handling: average and capacity rows, errors, and
+overlap with Epoch AI.
 
 	pytest datacenters/_test/test_history.py
 

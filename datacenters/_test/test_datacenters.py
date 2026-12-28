@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from fips import Counties
-from datacenters import Datacenters, cooling
+from datacenters import Datacenters, cooling, _history
 
 ZERO_COLUMNS = [x for x in Datacenters.COLUMNS
     if x not in ("elec_baseload_MW","elec_net_MW","elec_total_MW")]
@@ -233,6 +233,30 @@ def test_facilities_year_errors(year):
     with pytest.raises(ValueError):
         Datacenters.facilities(year,weather=False)
 
+@pytest.mark.parametrize("year",range(2018,2027))
+def test_supplement_sites(year):
+    """Every supplement row of the year is in the inventory, with a source"""
+    supplement = pd.read_csv(_history.SUPPLEMENT)
+    listed = Datacenters.facilities(year,weather=False)
+    assert set(supplement.loc[supplement["Year"]==year,"Facility"]) <= set(listed.index)
+    assert supplement["Source"].notna().all()
+    # each site stays listed once it has appeared
+    assert set(supplement.loc[supplement["Year"]<year,"Facility"]) <= set(listed.index)
+
+def test_the_dalles():
+    """The Dalles: utility sales above those of 2005, held once Epoch AI's buildings run"""
+    site = "Google The Dalles (original campus)"
+    load = {y:Datacenters.facilities(y,weather=False)["elec_total_MW"][site] for y in range(2018,2027)}
+    assert load[2018] == pytest.approx((625830-93554)/8760/1.11,abs=0.05)
+    assert load[2024] == load[2025] == load[2026]
+
+def test_threshold():
+    """Operational facilities have more than 40 MW of IT power, the others no more"""
+    for year in range(2018,2027):
+        facilities = Datacenters.facilities(year,weather=False)
+        operational = facilities["Category"] == _history.OPERATIONAL
+        assert ((facilities["Current Power MW"] > 40) == operational).all()
+
 def test_past_year_places():
     """A place with no data center in the inventory of the year has no load"""
     assert Datacenters("TN",year=2018).empty
@@ -415,6 +439,7 @@ def test_facility_peak_pue_checked_in():
     """The checked-in inventory gives each facility its facility over IT power"""
     facilities = Datacenters.facilities(2026,weather=False)
     current = facilities[(facilities["Current Power MW"] > 0)
+        & facilities["Facility Power MW"].notna()
         & ~(facilities["Expected Completion Year"] <= 2026)]
     assert current["peak_pue"].values == pytest.approx(
         (current["Facility Power MW"] / current["Current Power MW"]).values)

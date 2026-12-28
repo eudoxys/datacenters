@@ -117,10 +117,10 @@ bulb). The liquid limits are the ASHRAE W45 facility water limit (113 °F)
 minus the LBNL-5128E approaches: dry cooler 10 °F, or cooling tower 7 °F
 plus plate heat exchanger 3 °F."""
 
-HYPERSCALERS = ("Amazon","Google","Meta","Microsoft","Oracle")
+HYPERSCALERS = ("Amazon","Apple","Google","Meta","Microsoft","Oracle")
 """Owners treated as hyperscalers (an owner naming one of them, e.g.
-`QTS / Meta`, counts); all other owners are `other` (`DESIGN.md` decision
-14)"""
+`QTS / Meta`, counts); all other owners are `other` (`DESIGN.md` decisions
+14 and 14b)"""
 
 PEAK_PUE = {"hyperscaler":1.2,"other":1.4}
 """Default peak PUE by operator class, Epoch AI's defaults, used where the

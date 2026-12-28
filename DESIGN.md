@@ -7,13 +7,15 @@ under Cooling types). Agreed (merged in #18) and implemented in
 `datacenters/cooling.py`, 2026-12-21, with one deviation noted in the
 dependency table: the latest NSRDB year is a constant. The inventories
 were regenerated with `Facility Power MW` on 2026-12-25. Load years
-2018-2025 were added on 2026-12-28 (decision 16, #6). The flat load, the `loadshape` argument and the
+2018-2025 were added on 2026-12-28 (decision 16, #6), and sites from
+sources other than Epoch AI and the 40 MW cutoff on the same day (decisions
+17 and 18, #25). The flat load, the `loadshape` argument and the
 `COUNTY_ST` column names (#8 part 1, PR #17) are described in the
 docstrings, which are authoritative for what exists.
 
 ## Purpose
 
-`datacenters` gives the electric load of large (over 75 MW) US data centers
+`datacenters` gives the electric load of large (over 40 MW) US data centers
 by county, from the Epoch AI facility inventory. Today that load is the
 facilities' IT power times a load factor, flat or multiplied by a
 caller-supplied load shape. This design adds the **weather-dependent
@@ -63,8 +65,12 @@ reversed decision in place and note the date.
 | 12b | $f$ and $c_{\min}$ depend on the operator class (hyperscaler or other), like Epoch AI's peak PUE default. The defaults are lower than draft 1's for hyperscalers, with the sources in the defaults table (maintainer, 2026-12-21). |
 | 13 | `load_factor` applies to IT power only. Cooling and overhead follow from IT power, so the total scales with it (maintainer, 2026-12-21). |
 | 14 | Operator class: Amazon, Google, Meta (including QTS / Meta), Microsoft and Oracle are hyperscalers; all other owners are "other". This follows Epoch AI's hyperscaler default. The list is a class attribute and is reported in `Datacenters.facilities`. |
+| 14b | Apple is a hyperscaler too (2026-12-28): it builds and runs its own campuses, and the 40 MW cutoff brings the first Apple sites into the inventory. |
 | 15 | `weather` also accepts weather supplied by the user, for weather scenarios (maintainer, 2026-12-21). It can be a `pd.DataFrame`, or a path to a CSV file, with a date/time index and the `eudoxys/weather` columns `temperature_degF` and `humidity_pc`. One frame or file applies to every county selected. A `dict` maps `COUNTY_ST` names to frames or paths, and a selected county missing from the dict is a `ValueError`. The weather is placed on the load-year calendar by decision 9 and must cover every hour of the output index. |
 | 16 | Load years 2018-2025 use the inventory of that year (`us_YYYY.csv`), and years from 2026 use the 2026 inventory (#6, 2026-12-28). The power of December 31 applies to the whole year, as the 2026 snapshot does for 2026. This is an assumption that overstates the average load of a year of growth. Years before 2018 are a `ValueError`. Weather follows decisions 1 and 1b: the year's own NSRDB weather through 2024, and 2024 weather for 2025. |
+| 17 | Sites that Epoch AI does not track are added by year from the curated `data/supplement.csv`, each with a public site-level source (#25, 2026-12-28). A row counts only in its own `Year`; a value held from another year is a row of its own with that `Data Year`. Where a source gives electricity use, the power is the average IT load of the year, not a capacity. |
+| 17b | On a campus where Epoch AI tracks new buildings, the supplement covers the older part. From the first year with IT power in an Epoch AI building, the older part is held at its last value before that year, so that no load is counted twice (#25, 2026-12-28). This understates later growth of the older part. |
+| 18 | The listing cutoff is 40 MW of IT power, current or planned (maintainer, 2026-12-28; it was 75 MW). |
 
 ## Conventions inherited
 

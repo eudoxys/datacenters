@@ -1,5 +1,7 @@
 r"""@private Generate annual US data center inventories from Epoch AI timelines
 
+Sites that Epoch AI does not track are added from `data/supplement.csv`.
+
 Maintenance script that regenerates `datacenters/data/us_YYYY.csv` from the
 Epoch AI download. Run it from the repository root only when refreshing the
 inventories, after `python3 -m datacenters._geocode` has filled in the FIPS
@@ -39,14 +41,34 @@ one record with $t_k \le d$. Then
 
   - current power $P_i(d)$ is the IT power of the latest record with
     $t_k \le d$, and `Facility Power MW` is that record's total facility
-    power (Epoch AI `Power (MW)`: IT power times Epoch AI's peak PUE);
+    power (Epoch AI `Power (MW)`: IT power times Epoch AI's peak PUE),
+    or blank if it is not more than the IT power;
   - planned final power is $\max_k P_k$ over all records, given only when a
     record after $d$ exceeds $P_i(d)$; its completion year is the year of
     the first record that reaches it, and `Planned Facility Power MW` is
     that record's total facility power;
-  - the category is `Operational (>75MW current)` when $P_i(d) > 75$, and
-    `Under Construction (planned >75MW; current below threshold)` when
-    $P_i(d) \le 75$ and $\max_k P_k > 75$; other facilities are not listed.
+  - the category is `Operational (>40MW current)` when $P_i(d) > 40$, and
+    `Under Construction (planned >40MW; current below threshold)` when
+    $P_i(d) \le 40$ and $\max_k P_k > 40$; other facilities are not listed.
+
+The rows of `data/supplement.csv` for year $y$ are then added. They are
+sites, or parts of sites, that Epoch AI does not track. The IT power $P$ of a
+row depends on its `Basis`:
+
+  - `average`: $P = s (E - B) / (H\,\mathrm{PUE})$, where $E$ is the
+    electricity use in `Data Year` (`Electricity MWh`), $B$ the part of it
+    that is not the data center's (`Baseline MWh`), $s$ the part of the rest
+    that belongs to the site (`Share`, 1 if blank), and $H$ the hours of
+    `Data Year`. This is an average load, not a capacity;
+  - `capacity`: $P$ is `Power MW` over `PUE` (1 if blank: the source gives IT
+    power).
+
+Planned final power is the highest IT power of the site in a later year of
+the supplement, and the category rule is the same. `Facility Power MW` is
+blank, because the sources give no peak PUE. A row counts only in its own
+`Year`; a value held from another year has its own row, with that `Data
+Year`. A facility that is also listed from Epoch AI in that year, or that
+never exceeds 40 MW, stops the script.
 
 Names, owners, locations, coordinates and county FIPS codes come from
 `data/facilities.csv`, keyed by the Epoch AI name. A facility missing from
@@ -62,9 +84,8 @@ What is not promised
 --------------------
 
   - The files cover only facilities in the Epoch AI database, which tracks
-    large AI data centers. They are not a census of US data centers, and the
-    earlier years hold few rows because most tracked facilities were built
-    after 2022.
+    large AI data centers, and the sites in `data/supplement.csv`.
+    They are not a census of US data centers.
   - Planned power and completion years use the database as retrieved, so
     they reflect what is known at retrieval, not what was announced in that
     year.
@@ -73,6 +94,7 @@ What is not promised
 """
 
 import argparse
+import calendar
 import csv
 import datetime
 import io
@@ -89,7 +111,10 @@ FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 SOURCE = "https://epoch.ai/data/data_centers/data_centers.zip"
 """Epoch AI download (CC BY 4.0)"""
 
-THRESHOLD_MW = 75
+SUPPLEMENT = os.path.join(FOLDER, "supplement.csv")
+"""Curated sites that Epoch AI does not track, by year"""
+
+THRESHOLD_MW = 40
 """IT power above which a facility is listed as operational"""
 
 COLUMNS = [
@@ -104,8 +129,9 @@ DESCRIPTION = ["Data Center", "Owner", "Location", "Latitude", "Longitude",
                "FIPS"]
 """Columns taken from `facilities.csv`"""
 
-OPERATIONAL = "Operational (>75MW current)"
-CONSTRUCTION = "Under Construction (planned >75MW; current below threshold)"
+OPERATIONAL = f"Operational (>{THRESHOLD_MW}MW current)"
+CONSTRUCTION = (f"Under Construction (planned >{THRESHOLD_MW}MW; "
+                "current below threshold)")
 
 
 def read_source(source):
@@ -200,7 +226,7 @@ def snapshot(timelines, asof):  # pylint: disable=too-many-locals
             first = records[records["IT power (MW)"] >= peak].iloc[0]
             planned = _number(peak)
             year = first["Date"].year
-            planned_facility = _facility(first["Power (MW)"])
+            planned_facility = _facility(first["Power (MW)"], peak)
         start = records.iloc[0]["Date"].date()
         if current > 0:
             note = f"IT power per Epoch AI record of {last['Date'].date()}"
@@ -213,15 +239,86 @@ def snapshot(timelines, asof):  # pylint: disable=too-many-locals
             "Planned Final Power MW": planned,
             "Expected Completion Year": year,
             "Notes": note,
-            "Facility Power MW": _facility(last["Power (MW)"]),
+            "Facility Power MW": _facility(last["Power (MW)"], current),
             "Planned Facility Power MW": planned_facility,
         }
     return rows
 
 
-def _facility(value):
-    """Format a total facility power, or blank if Epoch AI gives none"""
-    return "" if pd.isna(value) else _number(float(value))
+def _supplement_mw(site):
+    """Return the IT power in MW of a row of the supplement"""
+    def number(column, default):
+        return default if pd.isna(site[column]) else float(site[column])
+    if site["Basis"] == "average":
+        hours = 8784 if calendar.isleap(int(site["Data Year"])) else 8760
+        power = (number("Electricity MWh", float("nan"))
+                 - number("Baseline MWh", 0.0)) / hours
+        result = power * number("Share", 1.0) / number("PUE", float("nan"))
+    elif site["Basis"] == "capacity":
+        result = number("Power MW", float("nan")) / number("PUE", 1.0)
+    else:
+        raise RuntimeError(f"{site['Facility']} has Basis {site['Basis']!r} "
+                           "in the supplement; use 'average' or 'capacity'")
+    if not result > 0:
+        raise RuntimeError(f"{site['Facility']} has no IT power for "
+                           f"{site['Year']} in the supplement")
+    return round(result, 1)
+
+
+def supplement(year, path=None):
+    """Return {facility name: row} of the curated sites for `year`
+
+    Each row holds the inventory columns other than `DESCRIPTION`.
+    """
+    data = pd.read_csv(path or SUPPLEMENT)
+    twice = data[data.duplicated(["Year", "Facility"])]
+    if not twice.empty:
+        raise RuntimeError(f"{twice['Facility'].iloc[0]} is listed twice for "
+                           f"{twice['Year'].iloc[0]} in the supplement")
+    data["MW"] = [_supplement_mw(site) for _, site in data.iterrows()]
+    rows = {}
+    for _, site in data[data["Year"] == year].iterrows():
+        name = site["Facility"]
+        current = site["MW"]
+        records = data[data["Facility"] == name].sort_values("Year")
+        later = records[records["Year"] > year]
+        expanding = not later.empty and later["MW"].max() > current
+        if current > THRESHOLD_MW:
+            category = OPERATIONAL
+        elif records["MW"].max() > THRESHOLD_MW:
+            category = CONSTRUCTION
+        else:
+            raise RuntimeError(f"{name} never exceeds {THRESHOLD_MW} MW of IT "
+                               "power in the supplement")
+        planned = completed = ""
+        if expanding:
+            planned = _number(later["MW"].max())
+            completed = int(later.loc[later["MW"].idxmax(), "Year"])
+        basis = "Average IT load" if site["Basis"] == "average" \
+            else "IT capacity"
+        rows[name] = {
+            "Category": category,
+            "Current Power MW": _number(current),
+            "Under Construction / Expanding": "Yes" if expanding else "No",
+            "Planned Final Power MW": planned,
+            "Expected Completion Year": completed,
+            "Notes": f"{basis} of {int(site['Data Year'])}; not tracked by "
+                     "Epoch AI (supplement.csv)",
+            "Facility Power MW": "",
+            "Planned Facility Power MW": "",
+        }
+    return rows
+
+
+def _facility(value, it_power):
+    """Format a total facility power
+
+    It is blank if Epoch AI gives none, or gives no more than the IT power,
+    which would leave no power for cooling and overhead.
+    """
+    if pd.isna(value) or 0 < float(value) <= it_power:
+        return ""
+    return _number(float(value))
 
 
 def table(rows, facilities):
@@ -274,10 +371,18 @@ def main(argv=None):
     # build every year before writing any, so a failure leaves the files as
     # they were
     tables = {}
+    tracked = {}
     for year in range(args.years[0], args.years[1] + 1):
         asof = min(datetime.date(year, 12, 31), retrieved)
-        tables[year] = (asof, table(snapshot(timelines, asof), facilities))
-    if not any(rows for _, rows in tables.values()):
+        tracked[year] = snapshot(timelines, asof)
+        added = supplement(year)
+        both = sorted(set(tracked[year]) & set(added))
+        if both:
+            raise RuntimeError(f"{both} are in both Epoch AI and the "
+                               f"supplement for {year}")
+        tables[year] = (asof, table({**tracked[year], **added}, facilities))
+    # the supplement must not hide a download that yields nothing
+    if not any(tracked.values()):
         first = timelines["Date"].min().date()
         raise RuntimeError(
             f"no facility is listed in any year {args.years[0]}-{args.years[1]} "
